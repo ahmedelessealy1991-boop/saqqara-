@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>saqqara.eg - متجر ومنصّة سقارة</title>
+  <title>saqqara online - متجر ومنصّة سقارة</title>
   <style>
     :root {
       --amzn-navy: #131921;
@@ -52,17 +52,15 @@
     .fit-btn:hover { filter: brightness(0.97); }
     .fit-btn.yellow { background: var(--amzn-yellow); border-color: #f2c200; color: #0f172a; border-radius: 999px; }
     .fit-btn.orange { background: var(--amzn-orange); border-color: var(--amzn-orange-dark); color: #0f172a; }
-    .fit-btn.buy-now { background: var(--amzn-buy-now); border-color: #ff8f00; color: #0f172a; border-radius: 999px; }
     .fit-btn.green { background: var(--success); border-color: #047857; color: #ffffff; }
-    .fit-btn.whatsapp { background: var(--whatsapp-green); border-color: #15803d; color: #ffffff; border-radius: 999px; }
-    .fit-btn.blue { background: var(--amzn-blue); border-color: #1558b0; color: #ffffff; }
+    .fit-btn.whatsapp { background: var(--whatsapp-green); border-color: #15803d; color: #ffffff; border-radius: 999px; padding: 7px 14px; font-size: 0.82rem; }
     .fit-btn.red { background: var(--danger); border-color: #b91c1c; color: #ffffff; }
     .fit-btn.soft-amber { background: #fffbeb; border-color: #f59e0b; color: #92400e; }
 
     .amzn-header {
       background: linear-gradient(180deg, #131921 0%, #232f3e 100%);
       padding: 8px 10px; display: flex; justify-content: space-between; align-items: center;
-      gap: 6px; position: sticky; top: 0; z-index: 130; color: #ffffff;
+      gap: 6px; position: sticky; top: 0; z-index: 140; color: #ffffff;
     }
     .amzn-header-inner {
       width: 100%; max-width: 1280px; margin: 0 auto;
@@ -76,46 +74,27 @@
     }
     .drawer-trigger-btn span { display: block; height: 2px; width: 100%; background: #ffffff; border-radius: 2px; }
     .pyramid-brand {
-      display: inline-flex; align-items: center; gap: 4px; font-weight: 900;
-      font-size: 0.98rem; color: #ffffff; cursor: pointer; white-space: nowrap; flex-shrink: 0;
+      display: inline-flex; align-items: center; gap: 6px; font-weight: 900;
+      font-size: 0.96rem; color: #ffffff; cursor: pointer; white-space: nowrap; flex-shrink: 0;
+    }
+    .step-pyramid-icon {
+      width: 24px; height: 20px; flex-shrink: 0; display: inline-block;
     }
     .brand-smile {
       display: block; width: 100%; height: 4px; border-bottom: 2.5px solid #ff9900;
-      border-radius: 0 0 50% 50%; margin-top: -2px;
+      border-radius: 0 0 50% 50%; margin-top: -1px;
     }
     .brand-text-wrap { display: inline-flex; flex-direction: column; line-height: 1.05; }
 
-    .amzn-search-bar-wrap { background: var(--amzn-slate); padding: 0 12px 10px; }
-    .amzn-search-box {
-      max-width: 1120px; margin: 0 auto; display: flex; background: #ffffff;
-      border-radius: 8px; overflow: hidden; border: 2px solid #ffffff;
-      box-shadow: 0 2px 5px rgba(15, 23, 42, 0.16); height: 42px;
-    }
-    .amzn-search-input {
-      flex: 1; background: #ffffff; color: #0f172a; border: none;
-      padding: 8px 12px; font-size: 0.88rem; outline: none; min-width: 0;
-    }
-    .amzn-merchant-filter {
-      border: none; border-inline-start: 1px solid #cbd5e1; background: #f1f5f9;
-      color: #0f172a; font-size: 0.78rem; font-weight: 800; padding: 0 8px;
-      max-width: 150px; outline: none; cursor: pointer;
-    }
-    .amzn-search-btn {
-      background: var(--amzn-search-btn); color: #131921; border: none; width: 48px;
-      font-weight: 900; font-size: 1.05rem; cursor: pointer; display: inline-flex;
-      align-items: center; justify-content: center; flex-shrink: 0;
-    }
-
-    /* شريط الأقسام الأفقي الثابت عند التمرير (Sticky) في سطر واحد مع سكرول يمين وشمال */
+    /* شريط الأقسام الأفقي الثابت عند التمرير في سطر واحد مع سكرول يمين وشمال */
     .horizontal-categories-strip {
       position: sticky;
       top: 46px;
-      z-index: 125;
+      z-index: 135;
       background: var(--amzn-slate);
       border-top: 1px solid rgba(255, 255, 255, 0.14);
       border-bottom: 1px solid rgba(255, 255, 255, 0.14);
-      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
-      padding: 7px 10px;
+      padding: 6px 10px;
       overflow-x: auto;
       overflow-y: hidden;
       white-space: nowrap;
@@ -123,41 +102,51 @@
       scrollbar-width: thin;
       scrollbar-color: rgba(255, 255, 255, 0.35) transparent;
     }
-    .horizontal-categories-strip::-webkit-scrollbar {
-      height: 4px;
-    }
+    .horizontal-categories-strip::-webkit-scrollbar { height: 4px; }
     .horizontal-categories-strip::-webkit-scrollbar-thumb {
-      background: rgba(255, 255, 255, 0.35);
-      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.35); border-radius: 999px;
     }
     .horizontal-categories-inner {
-      max-width: 1280px;
-      margin: 0 auto;
-      display: inline-flex;
-      align-items: center;
-      gap: 7px;
-      min-width: 100%;
+      max-width: 1280px; margin: 0 auto; display: inline-flex;
+      align-items: center; gap: 7px; min-width: 100%;
     }
     .top-cat-pill-btn {
-      background: rgba(255, 255, 255, 0.08);
-      border: 1px solid rgba(255, 255, 255, 0.18);
-      color: #ffffff;
-      border-radius: 999px;
-      padding: 5px 11px;
-      font-size: 0.75rem;
-      font-weight: 800;
-      cursor: pointer;
-      white-space: nowrap;
-      flex-shrink: 0;
-      display: inline-flex;
-      align-items: center;
-      gap: 4px;
-      transition: 0.14s;
+      background: rgba(255, 255, 255, 0.08); border: 1px solid rgba(255, 255, 255, 0.18);
+      color: #ffffff; border-radius: 999px; padding: 5px 11px; font-size: 0.75rem;
+      font-weight: 800; cursor: pointer; white-space: nowrap; flex-shrink: 0;
+      display: inline-flex; align-items: center; gap: 4px; transition: 0.14s;
     }
     .top-cat-pill-btn:hover {
-      background: var(--amzn-orange);
-      border-color: var(--amzn-orange);
-      color: #0f172a;
+      background: var(--amzn-orange); border-color: var(--amzn-orange); color: #0f172a;
+    }
+
+    /* شريط البحث وأيقونة البحث الثابتة عند التمرير */
+    .amzn-search-bar-wrap {
+      position: sticky;
+      top: 84px;
+      z-index: 130;
+      background: var(--amzn-slate);
+      padding: 6px 10px 8px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.28);
+    }
+    .amzn-search-box {
+      max-width: 1120px; margin: 0 auto; display: flex; background: #ffffff;
+      border-radius: 8px; overflow: hidden; border: 2px solid #ffffff;
+      box-shadow: 0 2px 5px rgba(15, 23, 42, 0.16); height: 40px;
+    }
+    .amzn-search-input {
+      flex: 1; background: #ffffff; color: #0f172a; border: none;
+      padding: 8px 12px; font-size: 0.88rem; outline: none; min-width: 0;
+    }
+    .amzn-merchant-filter {
+      border: none; border-inline-start: 1px solid #cbd5e1; background: #f1f5f9;
+      color: #0f172a; font-size: 0.76rem; font-weight: 800; padding: 0 8px;
+      max-width: 140px; outline: none; cursor: pointer;
+    }
+    .amzn-search-btn {
+      background: var(--amzn-search-btn); color: #131921; border: none; width: 46px;
+      font-weight: 900; font-size: 1.05rem; cursor: pointer; display: inline-flex;
+      align-items: center; justify-content: center; flex-shrink: 0;
     }
 
     .home-box {
@@ -287,6 +276,11 @@
       background: #ffe4e6; color: var(--deal-crimson); font-size: 0.66rem; font-weight: 900;
       padding: 2px 6px; border-radius: 4px; display: inline-block; width: fit-content;
     }
+    .dept-badge-tag {
+      background: #eff6ff; color: #1e40af; border: 1px solid #bfdbfe;
+      font-size: 0.65rem; font-weight: 800; padding: 2px 6px; border-radius: 999px;
+      display: inline-block; width: fit-content;
+    }
     .condition-badge {
       font-size: 0.66rem; font-weight: 900; padding: 2px 7px; border-radius: 999px;
       display: inline-block; width: fit-content;
@@ -387,11 +381,6 @@
       background: var(--bg-soft); color: var(--text); padding: 9px 11px; border-radius: 9px;
       border: 1px solid var(--border-soft); border-right: 3px solid var(--amzn-orange); font-size: 0.82rem;
     }
-    .disclaimer-box {
-      background: #fffbeb; color: #1e293b; padding: 10px 12px; border-radius: 10px;
-      border: 1.5px solid #f59e0b; border-right: 4px solid #dc2626; font-size: 0.8rem;
-      line-height: 1.55; margin-top: 8px;
-    }
     .toast-banner {
       display: none; position: fixed; top: 10px; left: 10px; right: 10px; z-index: 2500;
       background: #064e3b; border: 2px solid #10b981; color: #fff;
@@ -404,10 +393,7 @@
       overflow-y: auto; box-shadow: 0 18px 40px rgba(15, 23, 42, 0.32);
     }
     .pd-split-top {
-      display: grid;
-      grid-template-columns: 1fr 1.35fr;
-      gap: 14px;
-      align-items: start;
+      display: grid; grid-template-columns: 1fr 1.35fr; gap: 14px; align-items: start;
     }
     @media (max-width: 560px) {
       .pd-split-top { grid-template-columns: 1fr; }
@@ -421,11 +407,10 @@
       background: #f8fafc; border: 1px solid #d5dbdb; border-radius: 10px;
       padding: 10px; margin-top: 8px;
     }
-    .amzn-pd-full-btn { width: 100% !important; padding: 8px 10px !important; font-size: 0.82rem !important; }
     .phone-dial-link {
-      display: inline-flex; align-items: center; gap: 5px; background: #eff6ff;
-      border: 1px solid #93c5fd; color: #1a73e8; font-weight: 900; font-size: 0.8rem;
-      padding: 5px 10px; border-radius: 999px; text-decoration: none; margin-top: 6px; cursor: pointer;
+      display: inline-flex; align-items: center; gap: 6px; background: #eff6ff;
+      border: 1px solid #93c5fd; color: #1a73e8; font-weight: 900; font-size: 0.82rem;
+      padding: 7px 14px; border-radius: 999px; text-decoration: none; cursor: pointer;
     }
     .pd-full-divider {
       border: 0; border-top: 2px solid #cbd5e1; margin: 16px 0 12px; width: 100%;
@@ -458,7 +443,7 @@
       padding: 12px; overflow-y: auto; display: flex; flex-direction: column; gap: 6px;
     }
 
-    #admin-modal, #order-modal, #sell-modal, #product-detail-modal, #my-merchant-products-modal {
+    #admin-modal, #sell-modal, #product-detail-modal, #my-merchant-products-modal {
       display: none; position: fixed; inset: 0; background: rgba(15,23,42,0.68);
       z-index: 1150; align-items: center; justify-content: center; padding: 10px;
     }
@@ -490,7 +475,7 @@
     </div>
   </div>
 
-  <!-- صفحة/نافذة تفاصيل المنتج -->
+  <!-- صفحة/نافذة تفاصيل المنتج (اتصال وواتساب فقط بدون زر طلب) -->
   <div id="product-detail-modal" onclick="if(event.target===this) closeProductDetailModal()">
     <div class="amzn-pd-box" id="product-detail-modal-content"></div>
   </div>
@@ -533,8 +518,8 @@
       <div style="margin-top:8px;">
         <label>حالة توفر المنتج الآن</label>
         <select id="sell-modal-availability">
-          <option value="available">✅ متاح حالياً للطلب</option>
-          <option value="unavailable">⏳ غير متاح حالياً (يُتاح للزبائن حجزه)</option>
+          <option value="available">✅ متاح حالياً</option>
+          <option value="unavailable">⏳ غير متاح حالياً</option>
         </select>
       </div>
 
@@ -562,7 +547,7 @@
   <div id="menu-drawer-overlay" onclick="if(event.target===this) closeSideMenu()">
     <div class="menu-drawer-box">
       <div style="display:flex; justify-content:space-between; align-items:center; border-bottom:1px solid #e2e8f0; padding-bottom:6px;">
-        <strong style="font-size:0.9rem;">☰ قائمة saqqara.eg</strong>
+        <strong style="font-size:0.9rem;">☰ قائمة saqqara online</strong>
         <button type="button" class="fit-btn" onclick="closeSideMenu()">✕</button>
       </div>
       <button type="button" class="fit-btn" onclick="closeSideMenu(); goHome();">🏠 الصفحة الرئيسية</button>
@@ -586,35 +571,6 @@
     </div>
   </div>
 
-  <!-- نافذة إتمام الطلب مع رسالة إخلاء المسؤولية التلقائية -->
-  <div id="order-modal">
-    <div class="modal-box">
-      <div style="display:flex; justify-content:space-between; align-items:center;">
-        <h3 style="margin:0; font-size:0.94rem; color:#b45309;">🛒 طلب المنتج</h3>
-        <button type="button" class="fit-btn" onclick="closeOrderModal()">✕</button>
-      </div>
-
-      <div id="order-disclaimer-banner" class="disclaimer-box">
-        <div style="font-weight:900; color:#b91c1c; margin-bottom:4px;">⚠️ إخلاء مسؤولية هام</div>
-        <div>
-          تُخلي منصة <strong>saqqara.eg</strong> مسؤوليتها الكاملة عن أي معاملات مالية أو اتفاقات تتم بين المشتري والتاجر، حيث إن المنصة هي <strong>وسيلة عرض مجانية فقط</strong> لتسهيل البحث ومعرفة التاجر، ويُعد <strong>التاجر هو المسؤول الأول</strong> عن المنتج وحالته ومطابقته للمواصفات.
-          <br />
-          <strong>تنبيه:</strong> يجب عدم دفع أي مبالغ مالية تحت أي مسمى إلا بعد معاينة المنتج والتأكد من حالته ومطابقته للمطلوب.
-        </div>
-        <button type="button" id="ack-disclaimer-btn" class="fit-btn green" style="margin-top:7px;" onclick="acknowledgeDisclaimerStep()">✅ موافق ومتابعة الطلب</button>
-      </div>
-
-      <div id="order-form-fields-wrap" style="display:none; margin-top:8px;">
-        <div id="order-modal-product-info" class="info-box"></div>
-        <div style="margin-top:8px;"><label>الكمية</label><input type="number" id="order-qty" min="1" value="1" /></div>
-        <div style="margin-top:7px;"><label>اسمك</label><input type="text" id="order-buyer-name" placeholder="اسمك" /></div>
-        <div style="margin-top:7px;"><label>العنوان في سقارة</label><input type="text" id="order-address" placeholder="مثلاً: شارع الجامع - سقارة" /></div>
-        <div style="margin-top:7px;"><label>رقم موبايلك</label><input type="tel" id="order-phone" placeholder="01xxxxxxxxx" /></div>
-        <button class="fit-btn buy-now amzn-pd-full-btn" style="margin-top:10px;" onclick="submitProductOrder()">✅ تأكيد الطلب الآن</button>
-      </div>
-    </div>
-  </div>
-
   <!-- 1. شاشة البداية -->
   <div id="screen-home" class="screen active">
     <header class="amzn-header">
@@ -624,8 +580,13 @@
             <span></span><span></span><span></span>
           </button>
           <div class="pyramid-brand" onclick="goHome()">
+            <svg class="step-pyramid-icon" viewBox="0 0 32 24" aria-hidden="true">
+              <rect x="11" y="2" width="10" height="5" rx="1" fill="#ff9900" />
+              <rect x="7" y="8" width="18" height="6" rx="1" fill="#febd69" />
+              <rect x="3" y="15" width="26" height="7" rx="1" fill="#ffffff" />
+            </svg>
             <span class="brand-text-wrap">
-              <span id="header-brand-title">saqqara.eg</span>
+              <span id="header-brand-title">saqqara online</span>
               <span class="brand-smile"></span>
             </span>
           </div>
@@ -634,24 +595,26 @@
       </div>
     </header>
 
+    <!-- شريط الأقسام الأفقي الثابت في سطر واحد مع سكرول يمين وشمال -->
+    <nav class="horizontal-categories-strip" id="top-horizontal-categories-strip" aria-label="أقسام الموقع الأفقية">
+      <div class="horizontal-categories-inner" id="top-horizontal-categories-row"></div>
+    </nav>
+
+    <!-- شريط البحث وأيقونة البحث الثابتة عند التمرير -->
     <div class="amzn-search-bar-wrap" id="home-search-wrap">
       <div class="amzn-search-box">
         <input type="text" id="home-search-query" class="amzn-search-input" placeholder="ابحث عن منتج، تاجر، أو محل في سقارة..." oninput="renderSearchResults()" />
         <select id="home-merchant-filter" class="amzn-merchant-filter" onchange="renderSearchResults()" title="تصفية حسب التاجر أو المحل">
           <option value="الكل">كل التجار</option>
         </select>
-        <button type="button" class="amzn-search-btn" onclick="renderSearchResults()">🔍</button>
+        <button type="button" class="amzn-search-btn" onclick="renderSearchResults()" aria-label="بحث">🔍</button>
       </div>
     </div>
-
-    <!-- شريط الأقسام الأفقي الثابت عند التمرير في سطر واحد مع سكرول يمين وشمال -->
-    <nav class="horizontal-categories-strip" id="top-horizontal-categories-strip" aria-label="أقسام الموقع الأفقية">
-      <div class="horizontal-categories-inner" id="top-horizontal-categories-row"></div>
-    </nav>
 
     <div class="home-box">
       <div class="search-results-container page-container" id="home-search-results"></div>
 
+      <!-- منطقة الإعلانات -->
       <div class="hero-carousel-box" id="home-hero-carousel">
         <div class="hero-carousel-track" id="hero-carousel-track"></div>
         <div class="hero-carousel-controls">
@@ -662,6 +625,15 @@
           <div class="hero-dots-wrap" id="hero-carousel-dots"></div>
           <span style="font-size:0.7rem; font-weight:800; color:#475569;">إعلانات وعروض</span>
         </div>
+      </div>
+
+      <!-- كل منتجات كل الأقسام تبدأ بالأحدث أسفل منطقة الإعلان مباشرة -->
+      <div class="discover-section-box" id="home-all-latest-section">
+        <div class="section-header-row">
+          <span style="font-size:0.98rem; font-weight:900; color:#0f172a;">🆕 أحدث منتجات كل الأقسام</span>
+          <span style="font-size:0.74rem; color:#475569; font-weight:800;" id="latest-all-count-label"></span>
+        </div>
+        <div class="discover-grid" id="latest-all-products-grid"></div>
       </div>
 
       <div class="budget-section-box" id="home-budget-section">
@@ -705,7 +677,14 @@
       <div class="amzn-header-inner">
         <div class="amzn-header-right">
           <button type="button" class="drawer-trigger-btn" onclick="openSideMenu()"><span></span><span></span><span></span></button>
-          <div class="pyramid-brand" onclick="goHome()"><span class="brand-text-wrap"><span>saqqara.eg</span></span></div>
+          <div class="pyramid-brand" onclick="goHome()">
+            <svg class="step-pyramid-icon" viewBox="0 0 32 24" aria-hidden="true">
+              <rect x="11" y="2" width="10" height="5" rx="1" fill="#ff9900" />
+              <rect x="7" y="8" width="18" height="6" rx="1" fill="#febd69" />
+              <rect x="3" y="15" width="26" height="7" rx="1" fill="#ffffff" />
+            </svg>
+            <span class="brand-text-wrap"><span>saqqara online</span></span>
+          </div>
         </div>
         <button type="button" class="fit-btn yellow" onclick="openSellModal('sell')">⚡ أضف منتج</button>
       </div>
@@ -729,7 +708,14 @@
       <div class="amzn-header-inner">
         <div class="amzn-header-right">
           <button type="button" class="drawer-trigger-btn" onclick="openSideMenu()"><span></span><span></span><span></span></button>
-          <div class="pyramid-brand" onclick="goHome()"><span class="brand-text-wrap"><span>saqqara.eg</span></span></div>
+          <div class="pyramid-brand" onclick="goHome()">
+            <svg class="step-pyramid-icon" viewBox="0 0 32 24" aria-hidden="true">
+              <rect x="11" y="2" width="10" height="5" rx="1" fill="#ff9900" />
+              <rect x="7" y="8" width="18" height="6" rx="1" fill="#febd69" />
+              <rect x="3" y="15" width="26" height="7" rx="1" fill="#ffffff" />
+            </svg>
+            <span class="brand-text-wrap"><span>saqqara online</span></span>
+          </div>
         </div>
         <button type="button" class="fit-btn" onclick="goHome()">خروج</button>
       </div>
@@ -739,7 +725,7 @@
       <div style="font-weight:900; font-size:0.96rem; color:#b45309;">⚙️ لوحة الإدارة والإعلانات والتحكم الكامل — سقارة</div>
       <div class="admin-tabs-bar">
         <button type="button" class="admin-tab-btn active" id="tab-btn-ads" onclick="switchAdminTab('ads')">📢 إدارة الإعلانات والعروض</button>
-        <button type="button" class="admin-tab-btn" id="tab-btn-content" onclick="switchAdminTab('content')">🗑️ المنتجات والطلبات</button>
+        <button type="button" class="admin-tab-btn" id="tab-btn-content" onclick="switchAdminTab('content')">🗑️ المنتجات</button>
         <button type="button" class="admin-tab-btn" id="tab-btn-settings" onclick="switchAdminTab('settings')">⚙️ إعدادات الموقع</button>
         <button type="button" class="admin-tab-btn" id="tab-btn-depts" onclick="switchAdminTab('depts')">🗂️ الأقسام</button>
         <button type="button" class="admin-tab-btn" id="tab-btn-users" onclick="switchAdminTab('users')">📞 سجل الموبايلات</button>
@@ -762,7 +748,7 @@
           <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-top:8px;">
             <div>
               <label>وصف العرض أو الإعلان</label>
-              <input type="text" id="ad-subtitle-input" placeholder="مثال: خصم حتى 25% وتوصيل سريع في سقارة" />
+              <input type="text" id="ad-subtitle-input" placeholder="مثال: خصم حتى 25% داخل سقارة" />
             </div>
             <div>
               <label>لون خلفية الإعلان</label>
@@ -791,18 +777,13 @@
       <div id="admin-tab-content" style="display:none; flex-direction:column; gap:8px;">
         <h3 style="margin:4px 0 2px; font-size:0.88rem; color:#b45309;">🏷️ المنتجات المنشورة حالياً</h3>
         <div id="admin-approved-products"></div>
-        <h3 style="margin:6px 0 2px; font-size:0.88rem; color:#0f172a;">🛍️ طلبات وحجوزات العملاء</h3>
-        <div id="admin-product-orders-list"></div>
-        <div style="display:flex; gap:6px; flex-wrap:wrap; margin-top:4px;">
-          <button type="button" class="fit-btn red" onclick="clearAllOrdersAdmin()">🗑️ مسح سجل الطلبات</button>
-        </div>
       </div>
 
       <div id="admin-tab-settings" style="display:none; flex-direction:column; gap:8px;">
         <div class="info-box" style="border-right-color:#1a73e8;">
           <div style="font-weight:900; margin-bottom:6px;">🌐 إعدادات الموقع الأساسية</div>
-          <div><label>اسم المنصة / الموقع</label><input type="text" id="cfg-site-name" placeholder="saqqara.eg" /></div>
-          <div style="margin-top:6px;"><label>نص الفوتر السفلي</label><input type="text" id="cfg-footer-copy" placeholder="حقوق الطبع والنشر © 2026 محفوظة لمنصة saqqara.eg" /></div>
+          <div><label>اسم المنصة / الموقع</label><input type="text" id="cfg-site-name" placeholder="saqqara online" /></div>
+          <div style="margin-top:6px;"><label>نص الفوتر السفلي</label><input type="text" id="cfg-footer-copy" placeholder="حقوق الطبع والنشر © 2026 محفوظة لمنصة saqqara online" /></div>
           <button type="button" class="fit-btn green" style="margin-top:8px;" onclick="saveSiteSettingsFromAdmin()">💾 حفظ إعدادات الموقع</button>
         </div>
       </div>
@@ -951,8 +932,6 @@
   let activeDept = MEGA_STORE_DEPARTMENTS[0].key;
   let activeBudgetMax = null;
   let activeDiscoverFilter = 'الكل';
-  let activeOrderProductId = null;
-  let disclaimerAcceptedForCurrentOrder = false;
   let sellModalPhotoData = getDefaultPhotoForDept(activeDept);
   let adminAdPhotoData = PRESET_PHOTOS.product;
   let heroSlideIndex = 0;
@@ -970,12 +949,17 @@
     return c === 'مستعمل' ? 'مستعمل' : 'جديد';
   }
 
+  function extractTimestampFromId(idStr) {
+    const m = String(idStr || '').match(/(\d{10,})/);
+    return m ? Number(m[1]) : 0;
+  }
+
   function createDefaultState() {
     return {
       adminPass: '1234',
       settings: {
-        siteName: 'saqqara.eg',
-        footerCopyright: 'حقوق الطبع والنشر © 2026 محفوظة لمنصة saqqara.eg',
+        siteName: 'saqqara online',
+        footerCopyright: 'حقوق الطبع والنشر © 2026 محفوظة لمنصة saqqara online',
         dealsHeading: 'عروض حصرية عند تجار سقارة',
         dealsSub: 'خصومات وعروض مميزة متاحة الآن داخل سقارة'
       },
@@ -1002,14 +986,13 @@
       seeker: { name: '', phone: '', address: '' },
       phoneLogs: [],
       departments: MEGA_STORE_DEPARTMENTS.map(d => ({ ...d })),
-      products: [],
-      productOrders: []
+      products: []
     };
   }
 
   let state;
   try {
-    state = JSON.parse(localStorage.getItem('saqqara_live_v5'));
+    state = JSON.parse(localStorage.getItem('saqqara_live_v6'));
   } catch (e) { state = null; }
 
   if (!state) {
@@ -1022,9 +1005,11 @@
   function sanitizeStateShape() {
     const base = createDefaultState();
     state.settings = Object.assign({}, base.settings, state.settings || {});
+    if (!state.settings.siteName || state.settings.siteName === 'saqqara.eg') {
+      state.settings.siteName = 'saqqara online';
+    }
     state.seeker = Object.assign({}, base.seeker, state.seeker || {});
     state.phoneLogs = Array.isArray(state.phoneLogs) ? state.phoneLogs : [];
-    state.productOrders = Array.isArray(state.productOrders) ? state.productOrders : [];
     state.departments = (Array.isArray(state.departments) && state.departments.length ? state.departments : MEGA_STORE_DEPARTMENTS.map(d => ({ ...d })))
       .filter(d => !isBannedOrRemovedDept(d.key) && !isBannedOrRemovedDept(d.label));
     if (!state.departments.length) {
@@ -1036,8 +1021,19 @@
     });
     state.products = (Array.isArray(state.products) ? state.products : [])
       .filter(p => p && !isBannedOrRemovedDept(p.dept))
-      .map(p => Object.assign({}, p, { condition: normalizeCondition(p.condition) }));
+      .map(p => Object.assign({}, p, {
+        condition: normalizeCondition(p.condition),
+        createdAt: Number(p.createdAt) || extractTimestampFromId(p.id) || 0
+      }));
     if (!Array.isArray(state.promoBanners)) state.promoBanners = base.promoBanners;
+  }
+
+  function getProductsNewestFirst() {
+    return [...state.products].sort((a, b) => {
+      const ta = Number(a.createdAt) || extractTimestampFromId(a.id) || 0;
+      const tb = Number(b.createdAt) || extractTimestampFromId(b.id) || 0;
+      return tb - ta;
+    });
   }
 
   activeDept = (state.departments.find(d => d.enabled !== false) || state.departments[0]).key;
@@ -1049,7 +1045,6 @@
       promoBanners: state.promoBanners,
       departments: state.departments,
       products: state.products,
-      productOrders: state.productOrders,
       phoneLogs: state.phoneLogs,
       updatedAt: Date.now()
     };
@@ -1063,7 +1058,7 @@
   }
 
   function saveState(syncCloud = true) {
-    try { localStorage.setItem('saqqara_live_v5', JSON.stringify(state)); } catch (e) {}
+    try { localStorage.setItem('saqqara_live_v6', JSON.stringify(state)); } catch (e) {}
     if (syncCloud) {
       pushSharedCloudData();
     }
@@ -1075,6 +1070,7 @@
     renderAllFooters();
     renderTopHorizontalCategoriesStrip();
     renderHeroCarousel();
+    renderLatestAllProductsGrid();
     renderBudgetTiers();
     renderEmeraldDealsZone();
     renderDiscoverFilterChips();
@@ -1100,7 +1096,6 @@
       if (Array.isArray(remote.promoBanners)) state.promoBanners = remote.promoBanners;
       if (Array.isArray(remote.departments) && remote.departments.length) state.departments = remote.departments;
       if (Array.isArray(remote.products)) state.products = remote.products;
-      if (Array.isArray(remote.productOrders)) state.productOrders = remote.productOrders;
       if (Array.isArray(remote.phoneLogs)) state.phoneLogs = remote.phoneLogs;
 
       sanitizeStateShape();
@@ -1122,7 +1117,7 @@
   }
 
   function applySiteSettingsToUi() {
-    const siteName = state.settings?.siteName || 'saqqara.eg';
+    const siteName = state.settings?.siteName || 'saqqara online';
     document.title = `${siteName} - متجر ومنصّة سقارة`;
     document.querySelectorAll('.pyramid-brand .brand-text-wrap > span:first-child').forEach(el => {
       el.textContent = siteName;
@@ -1158,7 +1153,7 @@
   }
 
   function renderSiteFooterHtml() {
-    const copyText = escapeHtml(state.settings?.footerCopyright || 'حقوق الطبع والنشر © 2026 محفوظة لمنصة saqqara.eg');
+    const copyText = escapeHtml(state.settings?.footerCopyright || 'حقوق الطبع والنشر © 2026 محفوظة لمنصة saqqara online');
     return `
       <footer class="amzn-site-footer">
         <button type="button" class="back-to-top-bar" onclick="window.scrollTo({ top: 0, behavior: 'smooth' })">
@@ -1197,7 +1192,7 @@
     });
   }
 
-  function recordPhoneEntry(phone, sourceLabel = 'إضافة منتج/طلب') {
+  function recordPhoneEntry(phone, sourceLabel = 'إضافة منتج') {
     const clean = String(phone || '').trim();
     if (!clean) return;
     const now = new Date().toLocaleString('ar-EG', { hour: '2-digit', minute: '2-digit', day: 'numeric', month: 'short' });
@@ -1312,6 +1307,50 @@
     }
   }
 
+  function renderProductCardHtml(p) {
+    const pr = getProductPricingInfo(p);
+    const cond = normalizeCondition(p.condition);
+    const condClass = cond === 'مستعمل' ? 'used' : 'new';
+    const condIcon = cond === 'مستعمل' ? '♻️' : '✨';
+    const infoText = (p.desc || '').trim();
+
+    return `
+      <div class="discover-card" onclick="openProductDetailModal('${escapeHtml(p.id)}')">
+        <div class="discover-img-box">
+          <img src="${p.photo || getDefaultPhotoForDept(p.dept)}" alt="${escapeHtml(p.name)}" />
+        </div>
+        <div class="discover-title">${escapeHtml(p.name)}</div>
+        ${p.dept ? `<span class="dept-badge-tag">${escapeHtml(p.dept)}</span>` : ''}
+        ${infoText ? `<div class="discover-info-snippet">${escapeHtml(infoText)}</div>` : ''}
+        <div style="display:flex; align-items:center; gap:5px; flex-wrap:wrap;">
+          <span class="condition-badge ${condClass}">${condIcon} ${escapeHtml(cond)}</span>
+          ${pr.isOfferActive ? `<span class="emerald-offer-tag">عرض حصري</span>` : ''}
+        </div>
+        <div class="discover-price-row">
+          <span class="discover-price">${pr.currentPrice} ج.م</span>
+          ${pr.isOfferActive ? `<span class="discount-pct-text">-${pr.discountPercent}%</span>` : ''}
+          ${pr.isOfferActive ? `<span class="old-price-strike">${pr.originalPrice} ج.م</span>` : ''}
+        </div>
+      </div>
+    `;
+  }
+
+  function renderLatestAllProductsGrid() {
+    const grid = document.getElementById('latest-all-products-grid');
+    const countEl = document.getElementById('latest-all-count-label');
+    if (!grid) return;
+
+    const newestList = getProductsNewestFirst();
+    if (countEl) countEl.innerText = `${newestList.length} منتج`;
+
+    if (!newestList.length) {
+      grid.innerHTML = `<div class="info-box" style="grid-column:1/-1; text-align:center;">لا توجد منتجات مضافة بعد في أي قسم. اضغط «⚡ أضف منتج» لإضافة أول منتج.</div>`;
+      return;
+    }
+
+    grid.innerHTML = newestList.map(p => renderProductCardHtml(p)).join('');
+  }
+
   function renderBudgetTiers() {
     const row = document.getElementById('budget-tiers-row');
     const clearBtn = document.getElementById('clear-budget-filter-btn');
@@ -1344,38 +1383,12 @@
     }
   }
 
-  function renderProductCardHtml(p) {
-    const pr = getProductPricingInfo(p);
-    const cond = normalizeCondition(p.condition);
-    const condClass = cond === 'مستعمل' ? 'used' : 'new';
-    const condIcon = cond === 'مستعمل' ? '♻️' : '✨';
-    const infoText = (p.desc || p.dept || '').trim();
-
-    return `
-      <div class="discover-card" onclick="openProductDetailModal('${escapeHtml(p.id)}')">
-        <div class="discover-img-box">
-          <img src="${p.photo || getDefaultPhotoForDept(p.dept)}" alt="${escapeHtml(p.name)}" />
-        </div>
-        <div class="discover-title">${escapeHtml(p.name)}</div>
-        ${infoText ? `<div class="discover-info-snippet">${escapeHtml(infoText)}</div>` : ''}
-        <div style="display:flex; align-items:center; gap:5px; flex-wrap:wrap;">
-          <span class="condition-badge ${condClass}">${condIcon} ${escapeHtml(cond)}</span>
-          ${pr.isOfferActive ? `<span class="emerald-offer-tag">عرض حصري</span>` : ''}
-        </div>
-        <div class="discover-price-row">
-          <span class="discover-price">${pr.currentPrice} ج.م</span>
-          ${pr.isOfferActive ? `<span class="discount-pct-text">-${pr.discountPercent}%</span>` : ''}
-          ${pr.isOfferActive ? `<span class="old-price-strike">${pr.originalPrice} ج.م</span>` : ''}
-        </div>
-      </div>
-    `;
-  }
-
   function renderEmeraldDealsZone() {
     const row = document.getElementById('emerald-deals-row');
     if (!row) return;
-    const deals = state.products.filter(p => getProductPricingInfo(p).isOfferActive);
-    const sourceList = deals.length ? deals : state.products.slice(0, 8);
+    const sorted = getProductsNewestFirst();
+    const deals = sorted.filter(p => getProductPricingInfo(p).isOfferActive);
+    const sourceList = deals.length ? deals : sorted.slice(0, 8);
     if (!sourceList.length) {
       row.innerHTML = `<div style="font-size:0.8rem; color:#d1fae5; padding:10px;">لا توجد عروض مضافة بعد. اضغط «+ أضف منتج» لنشر عرض فوراً.</div>`;
       return;
@@ -1430,7 +1443,7 @@
     const countEl = document.getElementById('discover-count-label');
     if (!grid) return;
 
-    let list = [...state.products];
+    let list = getProductsNewestFirst();
 
     if (activeBudgetMax) {
       list = list.filter(p => getProductPricingInfo(p).currentPrice <= activeBudgetMax);
@@ -1592,8 +1605,11 @@
       state.seeker.address = sellerAddress;
     }
 
+    const nowTs = Date.now();
     const newItem = {
-      id: 'item_' + Date.now(), dept, condition, sellerName, shopName, sellerPhone, sellerAddress,
+      id: 'item_' + nowTs,
+      createdAt: nowTs,
+      dept, condition, sellerName, shopName, sellerPhone, sellerAddress,
       name, price: finalPrice, originalPrice, discountAmount, offerEndsAt, available, desc,
       photo: sellModalPhotoData || getDefaultPhotoForDept(dept)
     };
@@ -1609,6 +1625,7 @@
     closeSellModal();
 
     populateDeptAndMerchantSelects();
+    renderLatestAllProductsGrid();
     renderEmeraldDealsZone();
     renderDiscoverProducts();
     if (document.getElementById('screen-store').classList.contains('active')) renderStoreDepartment();
@@ -1625,12 +1642,12 @@
     } else if (digits.startsWith('00')) {
       digits = digits.slice(2);
     }
-    const msg = encodeURIComponent(`مرحباً، أستفسر عن المنتج: ${productName || ''} على منصة saqqara.eg`);
+    const msg = encodeURIComponent(`مرحباً، أستفسر عن المنتج: ${productName || ''} على منصة saqqara online`);
     return `https://wa.me/${digits}?text=${msg}`;
   }
 
   function getSimilarProducts(currentProd) {
-    const others = state.products.filter(p => p.id !== currentProd.id);
+    const others = getProductsNewestFirst().filter(p => p.id !== currentProd.id);
     if (!others.length) return [];
 
     const sameDept = others.filter(p => p.dept === currentProd.dept);
@@ -1654,10 +1671,6 @@
     const isAvailable = (prod.available !== false);
     const waUrl = formatWhatsAppUrl(sellerPhone, prod.name);
     const similarList = getSimilarProducts(prod);
-
-    const primaryActionHtml = isAvailable
-      ? `<button type="button" class="fit-btn buy-now amzn-pd-full-btn" onclick="closeProductDetailModal(); openOrderModal('${escapeHtml(prod.id)}');">⚡ طلب الآن</button>`
-      : `<button type="button" class="fit-btn soft-amber amzn-pd-full-btn" onclick="reserveUnavailableProduct('${escapeHtml(prod.id)}')">🔔 احجزه فور توفره</button>`;
 
     const similarHtml = similarList.length
       ? `<div class="similar-products-grid">${similarList.map(sp => renderProductCardHtml(sp)).join('')}</div>`
@@ -1702,21 +1715,17 @@
             <div style="font-size:0.78rem; color:#047857; font-weight:800; margin-top:3px;">🏪 المحل: <span>${escapeHtml(shopName)}</span></div>
             ${sellerAddress ? `<div style="font-size:0.76rem; color:#334155; font-weight:700; margin-top:3px;">📍 العنوان: <span>${escapeHtml(sellerAddress)}</span></div>` : ''}
 
-            ${sellerPhone ? `
-              <div style="display:flex; gap:6px; flex-wrap:wrap; align-items:center; margin-top:7px;">
+            <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center; margin-top:10px;">
+              ${sellerPhone ? `
                 <a class="phone-dial-link" dir="ltr" href="tel:${escapeHtml(sellerPhone)}">
-                  <span>📞</span><span>${escapeHtml(sellerPhone)}</span>
+                  <span>📞</span><span>اتصال: ${escapeHtml(sellerPhone)}</span>
                 </a>
-                ${waUrl ? `
-                  <a class="fit-btn whatsapp" href="${waUrl}" target="_blank" rel="noopener noreferrer">
-                    <span>💬</span><span>تواصل واتساب</span>
-                  </a>
-                ` : ''}
-              </div>
-            ` : ''}
-
-            <div style="display:flex; flex-direction:column; gap:6px; margin-top:10px;">
-              ${primaryActionHtml}
+              ` : ''}
+              ${waUrl ? `
+                <a class="fit-btn whatsapp" href="${waUrl}" target="_blank" rel="noopener noreferrer">
+                  <span>💬</span><span>واتساب</span>
+                </a>
+              ` : ''}
             </div>
           </div>
         </div>
@@ -1758,7 +1767,7 @@
     const q = (document.getElementById('home-search-query')?.value || '').trim().toLowerCase();
     const selectedMerchant = document.getElementById('home-merchant-filter')?.value || 'الكل';
     const resultsEl = document.getElementById('home-search-results');
-    const sectionsToToggle = ['home-hero-carousel', 'home-budget-section', 'home-deals-zone', 'home-discover-section'];
+    const sectionsToToggle = ['home-hero-carousel', 'home-all-latest-section', 'home-budget-section', 'home-deals-zone', 'home-discover-section'];
     if (!resultsEl) return;
 
     const isFiltered = Boolean(q) || (selectedMerchant !== 'الكل');
@@ -1769,7 +1778,7 @@
 
     if (!isFiltered) { resultsEl.innerHTML = ''; return; }
 
-    const prods = state.products.filter(p => {
+    const prods = getProductsNewestFirst().filter(p => {
       const merchantKey = (p.shopName || p.sellerName || '').trim();
       const matchMerchant = (selectedMerchant === 'الكل') || (merchantKey === selectedMerchant);
       const matchQuery = !q
@@ -1809,6 +1818,7 @@
       populateDeptAndMerchantSelects();
       renderTopHorizontalCategoriesStrip();
       renderHeroCarousel();
+      renderLatestAllProductsGrid();
       renderBudgetTiers();
       renderEmeraldDealsZone();
       renderDiscoverFilterChips();
@@ -1842,82 +1852,13 @@
     if (titleEl) titleEl.innerText = `${(deptObj && deptObj.icon) || '🏷️'} ${(deptObj && deptObj.label) || activeDept}`;
 
     const grid = document.getElementById('dept-products-grid');
-    const filtered = state.products.filter(p => p.dept === activeDept);
+    const filtered = getProductsNewestFirst().filter(p => p.dept === activeDept);
     if (!filtered.length) {
       grid.innerHTML = `<div class="info-box" style="grid-column:1/-1; text-align:center;">لا توجد منتجات في هذا القسم حالياً. اضغط «⚡ أضف منتج» لإضافة أول منتج فوراً.</div>`;
       return;
     }
 
     grid.innerHTML = filtered.map(p => renderProductCardHtml(p)).join('');
-  }
-
-  function openOrderModal(productId) {
-    const prod = state.products.find(p => p.id === productId);
-    if (!prod) return;
-    const pricing = getProductPricingInfo(prod);
-    activeOrderProductId = productId;
-    disclaimerAcceptedForCurrentOrder = false;
-    document.getElementById('order-disclaimer-banner').style.display = 'block';
-    document.getElementById('order-form-fields-wrap').style.display = 'none';
-    document.getElementById('order-modal-product-info').innerHTML = `
-      <div><strong>${escapeHtml(prod.name)}</strong> (${escapeHtml(normalizeCondition(prod.condition))})</div>
-      <div>السعر: <strong>${pricing.currentPrice} ج.م</strong> • التاجر: <strong>${escapeHtml(prod.sellerName || '')}</strong></div>
-    `;
-    document.getElementById('order-qty').value = '1';
-    document.getElementById('order-buyer-name').value = state.seeker?.name || '';
-    document.getElementById('order-address').value = state.seeker?.address || '';
-    document.getElementById('order-phone').value = state.seeker?.phone || '';
-    document.getElementById('order-modal').style.display = 'flex';
-  }
-
-  function acknowledgeDisclaimerStep() {
-    disclaimerAcceptedForCurrentOrder = true;
-    document.getElementById('order-disclaimer-banner').style.display = 'none';
-    document.getElementById('order-form-fields-wrap').style.display = 'block';
-  }
-
-  function closeOrderModal() {
-    document.getElementById('order-modal').style.display = 'none';
-    activeOrderProductId = null;
-    disclaimerAcceptedForCurrentOrder = false;
-  }
-
-  function submitProductOrder() {
-    if (!disclaimerAcceptedForCurrentOrder) { alert('يرجى الموافقة على رسالة إخلاء المسؤولية أولاً'); return; }
-    const prod = state.products.find(p => p.id === activeOrderProductId);
-    if (!prod) return;
-    const pricing = getProductPricingInfo(prod);
-    const qty = Math.max(1, parseInt(document.getElementById('order-qty').value, 10) || 1);
-    const buyerName = (document.getElementById('order-buyer-name').value || '').trim() || 'زبون';
-    const address = document.getElementById('order-address').value.trim();
-    const phone = document.getElementById('order-phone').value.trim();
-    if (!address || !phone) { alert('أكمل العنوان ورقم الموبايل'); return; }
-    recordPhoneEntry(phone, `طلب: ${prod.name}`);
-    state.seeker = { name: buyerName, phone, address };
-    const total = pricing.currentPrice * qty;
-    state.productOrders.unshift({
-      id: 'ord_' + Date.now(), productId: prod.id, productName: prod.name,
-      sellerName: prod.sellerName, buyerName, qty, total, address, phone,
-      time: new Date().toLocaleTimeString('ar-EG', { hour: '2-digit', minute: '2-digit' })
-    });
-    saveState();
-    closeOrderModal();
-    triggerCustomerNotification('✅ تم تسجيل طلبك', `${prod.name} × ${qty}`);
-  }
-
-  function reserveUnavailableProduct(productId) {
-    const prod = state.products.find(p => p.id === productId);
-    if (!prod) return;
-    const buyerName = (state.seeker?.name || '').trim() || 'زبون';
-    state.productOrders.unshift({
-      id: 'ord_res_' + Date.now(), productId: prod.id, productName: `[حجز] ${prod.name}`,
-      sellerName: prod.sellerName, buyerName, qty: 1, total: Number(prod.price),
-      address: state.seeker?.address || 'سقارة', phone: state.seeker?.phone || '-',
-      time: new Date().toLocaleTimeString('ar-EG', { hour: '2-digit', minute: '2-digit' })
-    });
-    saveState();
-    closeProductDetailModal();
-    triggerCustomerNotification('🔔 تم تسجيل حجزك', `سنُعلمك فور توفر «${prod.name}»`);
   }
 
   function openMyMerchantProductsModal() {
@@ -1932,7 +1873,8 @@
     const listBox = document.getElementById('my-merchant-products-list');
     if (!listBox) return;
     const queryName = (document.getElementById('merchant-filter-name-input')?.value || '').trim().toLowerCase();
-    const mine = queryName ? state.products.filter(p => ((p.sellerName || '') + ' ' + (p.shopName || '')).toLowerCase().includes(queryName)) : state.products;
+    const baseList = getProductsNewestFirst();
+    const mine = queryName ? baseList.filter(p => ((p.sellerName || '') + ' ' + (p.shopName || '')).toLowerCase().includes(queryName)) : baseList;
     if (!mine.length) {
       listBox.innerHTML = `<div class="info-box" style="text-align:center;">لا توجد منتجات مطابقة.</div>`;
       return;
@@ -1960,6 +1902,7 @@
     prod.available = (prod.available === false);
     saveState();
     renderMyMerchantProductsList();
+    renderLatestAllProductsGrid();
     renderEmeraldDealsZone();
     renderDiscoverProducts();
     if (document.getElementById('screen-store').classList.contains('active')) renderStoreDepartment();
@@ -1972,6 +1915,7 @@
     saveState();
     populateDeptAndMerchantSelects();
     renderMyMerchantProductsList();
+    renderLatestAllProductsGrid();
     renderEmeraldDealsZone();
     renderDiscoverProducts();
     if (document.getElementById('screen-store').classList.contains('active')) renderStoreDepartment();
@@ -2085,13 +2029,13 @@
   }
 
   function loadSiteSettingsIntoForm() {
-    document.getElementById('cfg-site-name').value = state.settings?.siteName || 'saqqara.eg';
-    document.getElementById('cfg-footer-copy').value = state.settings?.footerCopyright || 'حقوق الطبع والنشر © 2026 محفوظة لمنصة saqqara.eg';
+    document.getElementById('cfg-site-name').value = state.settings?.siteName || 'saqqara online';
+    document.getElementById('cfg-footer-copy').value = state.settings?.footerCopyright || 'حقوق الطبع والنشر © 2026 محفوظة لمنصة saqqara online';
   }
 
   function saveSiteSettingsFromAdmin() {
-    state.settings.siteName = (document.getElementById('cfg-site-name').value || '').trim() || 'saqqara.eg';
-    state.settings.footerCopyright = (document.getElementById('cfg-footer-copy').value || '').trim() || 'حقوق الطبع والنشر © 2026 محفوظة لمنصة saqqara.eg';
+    state.settings.siteName = (document.getElementById('cfg-site-name').value || '').trim() || 'saqqara online';
+    state.settings.footerCopyright = (document.getElementById('cfg-footer-copy').value || '').trim() || 'حقوق الطبع والنشر © 2026 محفوظة لمنصة saqqara online';
     saveState();
     applySiteSettingsToUi();
     renderAllFooters();
@@ -2207,21 +2151,9 @@
 
   function renderAdminDashboard() {
     const appProdEl = document.getElementById('admin-approved-products');
-    appProdEl.innerHTML = state.products.length
-      ? state.products.map(p => `<div class="admin-control-row"><div><strong>${escapeHtml(p.name)}</strong> (${escapeHtml(normalizeCondition(p.condition))} • ${p.price} ج.م) — ${escapeHtml(p.shopName || p.sellerName)} • ${escapeHtml(p.dept || '')}</div><button class="fit-btn red" onclick="deleteProductByMerchant('${escapeHtml(p.id)}')">🗑️ حذف</button></div>`).join('')
+    appProdEl.innerHTML = getProductsNewestFirst().length
+      ? getProductsNewestFirst().map(p => `<div class="admin-control-row"><div><strong>${escapeHtml(p.name)}</strong> (${escapeHtml(normalizeCondition(p.condition))} • ${p.price} ج.م) — ${escapeHtml(p.shopName || p.sellerName)} • ${escapeHtml(p.dept || '')}</div><button class="fit-btn red" onclick="deleteProductByMerchant('${escapeHtml(p.id)}')">🗑️ حذف</button></div>`).join('')
       : `<div class="info-box" style="color:var(--muted);">لا توجد منتجات منشورة حالياً.</div>`;
-
-    const ordEl = document.getElementById('admin-product-orders-list');
-    ordEl.innerHTML = state.productOrders.length
-      ? state.productOrders.map(o => `<div class="admin-control-row"><div><strong>${escapeHtml(o.productName)}</strong> × ${o.qty} — <strong>${o.total} ج.م</strong> • ${escapeHtml(o.buyerName || '')} • ${escapeHtml(o.address || '')}</div></div>`).join('')
-      : `<div class="info-box" style="color:var(--muted);">لا توجد طلبات.</div>`;
-  }
-
-  function clearAllOrdersAdmin() {
-    if (!confirm('مسح جميع الطلبات؟')) return;
-    state.productOrders = [];
-    saveState();
-    renderAdminDashboard();
   }
 
   refreshAllVisibleViews();
