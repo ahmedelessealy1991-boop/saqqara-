@@ -9,23 +9,24 @@
       --amzn-navy: #131921;
       --amzn-slate: #232f3e;
       --amzn-orange: #ff9900;
-      --amzn-orange-dark: #f08804;
-      --amzn-search-btn: #febd69;
+      --amzn-orange-dark: #e67e00;
+      --amzn-orange-soft: #fff4e0;
+      --amzn-orange-card: #ff9900;
+      --amzn-search-btn: #f08804;
       --amzn-yellow: #ffd814;
-      --amzn-buy-now: #ffa41c;
       --amzn-blue: #1a73e8;
       --bg-page: linear-gradient(180deg, #131921 0%, #232f3e 100%);
-      --bg-surface: #ffffff;
-      --bg-card: #ffffff;
-      --bg-soft: #f8fafc;
-      --border-soft: #d5dbdb;
+      --bg-surface: #ff9900;
+      --bg-card: #ff9900;
+      --bg-soft: #fff4e0;
+      --border-soft: #d97706;
       --text: #0f172a;
-      --muted: #565959;
+      --muted: #334155;
       --success: #059669;
       --danger: #dc2626;
       --emerald-banner: #064e3b;
       --deal-crimson: #c81e3a;
-      --whatsapp-green: #16a34a;
+      --whatsapp-green: #15803d;
     }
 
     * { box-sizing: border-box; font-family: 'Segoe UI', Tahoma, sans-serif; }
@@ -42,25 +43,25 @@
     .screen.active { display: flex; }
 
     .fit-btn {
-      width: fit-content; max-width: 100%; border: 1px solid #cbd5e1;
-      background: #ffffff; color: #0f172a;
+      width: fit-content; max-width: 100%; border: 1px solid #d97706;
+      background: #ff9900; color: #0f172a;
       padding: 5px 10px; border-radius: 7px; font-weight: 800; font-size: 0.76rem;
       line-height: 1.25; cursor: pointer; white-space: nowrap;
       display: inline-flex; align-items: center; justify-content: center; gap: 4px;
       text-decoration: none; transition: 0.14s;
     }
-    .fit-btn:hover { filter: brightness(0.97); }
-    .fit-btn.yellow { background: var(--amzn-yellow); border-color: #f2c200; color: #0f172a; border-radius: 999px; }
+    .fit-btn:hover { filter: brightness(0.96); }
+    .fit-btn.yellow { background: var(--amzn-yellow); border-color: #d97706; color: #0f172a; border-radius: 999px; }
     .fit-btn.orange { background: var(--amzn-orange); border-color: var(--amzn-orange-dark); color: #0f172a; }
-    .fit-btn.green { background: var(--success); border-color: #047857; color: #ffffff; }
-    .fit-btn.whatsapp { background: var(--whatsapp-green); border-color: #15803d; color: #ffffff; border-radius: 999px; padding: 7px 14px; font-size: 0.82rem; }
-    .fit-btn.red { background: var(--danger); border-color: #b91c1c; color: #ffffff; }
-    .fit-btn.soft-amber { background: #fffbeb; border-color: #f59e0b; color: #92400e; }
+    .fit-btn.green { background: var(--success); border-color: #047857; color: #ff9900; }
+    .fit-btn.whatsapp { background: var(--whatsapp-green); border-color: #166534; color: #ff9900; border-radius: 999px; padding: 7px 14px; font-size: 0.82rem; }
+    .fit-btn.red { background: var(--danger); border-color: #b91c1c; color: #ff9900; }
+    .fit-btn.soft-amber { background: #fff4e0; border-color: #d97706; color: #7c2d12; }
 
     .amzn-header {
       background: linear-gradient(180deg, #131921 0%, #232f3e 100%);
       padding: 8px 10px; display: flex; justify-content: space-between; align-items: center;
-      gap: 6px; position: sticky; top: 0; z-index: 140; color: #ffffff;
+      gap: 6px; position: sticky; top: 0; z-index: 140; color: #ff9900;
     }
     .amzn-header-inner {
       width: 100%; max-width: 1280px; margin: 0 auto;
@@ -68,14 +69,14 @@
     }
     .amzn-header-right { display: inline-flex; align-items: center; gap: 8px; min-width: 0; }
     .drawer-trigger-btn {
-      background: transparent; border: 1px solid rgba(255, 255, 255, 0.25); color: #ffffff;
+      background: transparent; border: 1px solid rgba(255, 153, 0, 0.45); color: #ff9900;
       border-radius: 6px; width: 32px; height: 30px; display: inline-flex; flex-direction: column;
       justify-content: center; gap: 3.5px; padding: 5px; cursor: pointer; flex-shrink: 0;
     }
-    .drawer-trigger-btn span { display: block; height: 2px; width: 100%; background: #ffffff; border-radius: 2px; }
+    .drawer-trigger-btn span { display: block; height: 2px; width: 100%; background: #ff9900; border-radius: 2px; }
     .pyramid-brand {
       display: inline-flex; align-items: center; gap: 6px; font-weight: 900;
-      font-size: 0.96rem; color: #ffffff; cursor: pointer; white-space: nowrap; flex-shrink: 0;
+      font-size: 0.96rem; color: #ff9900; cursor: pointer; white-space: nowrap; flex-shrink: 0;
     }
     .step-pyramid-icon {
       width: 24px; height: 20px; flex-shrink: 0; display: inline-block;
@@ -86,33 +87,32 @@
     }
     .brand-text-wrap { display: inline-flex; flex-direction: column; line-height: 1.05; }
 
-    /* شريط الأقسام الأفقي الثابت عند التمرير في سطر واحد مع سكرول يمين وشمال */
     .horizontal-categories-strip {
       position: sticky;
       top: 46px;
       z-index: 135;
       background: var(--amzn-slate);
-      border-top: 1px solid rgba(255, 255, 255, 0.14);
-      border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+      border-top: 1px solid rgba(255, 153, 0, 0.25);
+      border-bottom: 1px solid rgba(255, 153, 0, 0.25);
       padding: 6px 10px;
       overflow-x: auto;
       overflow-y: hidden;
       white-space: nowrap;
       -webkit-overflow-scrolling: touch;
       scrollbar-width: thin;
-      scrollbar-color: rgba(255, 255, 255, 0.35) transparent;
+      scrollbar-color: rgba(255, 153, 0, 0.5) transparent;
     }
     .horizontal-categories-strip::-webkit-scrollbar { height: 4px; }
     .horizontal-categories-strip::-webkit-scrollbar-thumb {
-      background: rgba(255, 255, 255, 0.35); border-radius: 999px;
+      background: rgba(255, 153, 0, 0.55); border-radius: 999px;
     }
     .horizontal-categories-inner {
       max-width: 1280px; margin: 0 auto; display: inline-flex;
       align-items: center; gap: 7px; min-width: 100%;
     }
     .top-cat-pill-btn {
-      background: rgba(255, 255, 255, 0.08); border: 1px solid rgba(255, 255, 255, 0.18);
-      color: #ffffff; border-radius: 999px; padding: 5px 11px; font-size: 0.75rem;
+      background: rgba(255, 153, 0, 0.14); border: 1px solid rgba(255, 153, 0, 0.45);
+      color: #ff9900; border-radius: 999px; padding: 5px 11px; font-size: 0.75rem;
       font-weight: 800; cursor: pointer; white-space: nowrap; flex-shrink: 0;
       display: inline-flex; align-items: center; gap: 4px; transition: 0.14s;
     }
@@ -120,7 +120,6 @@
       background: var(--amzn-orange); border-color: var(--amzn-orange); color: #0f172a;
     }
 
-    /* شريط البحث وأيقونة البحث الثابتة عند التمرير */
     .amzn-search-bar-wrap {
       position: sticky;
       top: 84px;
@@ -130,21 +129,22 @@
       box-shadow: 0 4px 12px rgba(0, 0, 0, 0.28);
     }
     .amzn-search-box {
-      max-width: 1120px; margin: 0 auto; display: flex; background: #ffffff;
-      border-radius: 8px; overflow: hidden; border: 2px solid #ffffff;
-      box-shadow: 0 2px 5px rgba(15, 23, 42, 0.16); height: 40px;
+      max-width: 1120px; margin: 0 auto; display: flex; background: #ff9900;
+      border-radius: 8px; overflow: hidden; border: 2px solid #ff9900;
+      box-shadow: 0 2px 5px rgba(15, 23, 42, 0.2); height: 40px;
     }
     .amzn-search-input {
-      flex: 1; background: #ffffff; color: #0f172a; border: none;
-      padding: 8px 12px; font-size: 0.88rem; outline: none; min-width: 0;
+      flex: 1; background: #ff9900; color: #0f172a; border: none;
+      padding: 8px 12px; font-size: 0.88rem; font-weight: 700; outline: none; min-width: 0;
     }
+    .amzn-search-input::placeholder { color: #1e293b; opacity: 0.85; }
     .amzn-merchant-filter {
-      border: none; border-inline-start: 1px solid #cbd5e1; background: #f1f5f9;
+      border: none; border-inline-start: 1px solid #d97706; background: #ffa726;
       color: #0f172a; font-size: 0.76rem; font-weight: 800; padding: 0 8px;
       max-width: 140px; outline: none; cursor: pointer;
     }
     .amzn-search-btn {
-      background: var(--amzn-search-btn); color: #131921; border: none; width: 46px;
+      background: #e67e00; color: #0f172a; border: none; width: 46px;
       font-weight: 900; font-size: 1.05rem; cursor: pointer; display: inline-flex;
       align-items: center; justify-content: center; flex-shrink: 0;
     }
@@ -158,7 +158,7 @@
 
     .hero-carousel-box {
       position: relative; width: calc(100% - 16px); max-width: 1280px;
-      background: #ffffff; border: 1px solid #cbd5e1; border-radius: 12px;
+      background: #ff9900; border: 1px solid #d97706; border-radius: 12px;
       padding: 8px; overflow: hidden; box-shadow: 0 4px 14px rgba(0, 0, 0, 0.22);
     }
     .hero-carousel-track {
@@ -167,7 +167,7 @@
     }
     .hero-carousel-track::-webkit-scrollbar { display: none; }
     .hero-slide-card {
-      min-width: 100%; border-radius: 10px; padding: 14px 16px; color: #ffffff;
+      min-width: 100%; border-radius: 10px; padding: 14px 16px; color: #ff9900;
       display: flex; align-items: center; justify-content: space-between; gap: 12px;
       text-align: right; cursor: pointer; position: relative; overflow: hidden;
       min-height: 132px;
@@ -177,7 +177,7 @@
     }
     .hero-slide-content { flex: 1; z-index: 2; }
     .hero-slide-tag {
-      display: inline-block; background: rgba(255,255,255,0.22);
+      display: inline-block; background: rgba(255, 153, 0, 0.22); border: 1px solid rgba(255, 153, 0, 0.45);
       padding: 2px 8px; border-radius: 999px; font-size: 0.68rem; font-weight: 800; margin-bottom: 5px;
     }
     .hero-slide-title { font-size: 1.05rem; font-weight: 900; line-height: 1.25; margin-bottom: 4px; }
@@ -185,16 +185,16 @@
     .hero-slide-sub { font-size: 0.76rem; opacity: 0.95; line-height: 1.35; }
     .hero-slide-img {
       width: 105px; height: 105px; object-fit: cover; border-radius: 10px;
-      border: 2px solid rgba(255,255,255,0.45); flex-shrink: 0; background: rgba(255,255,255,0.15); z-index: 2;
+      border: 2px solid #ff9900; flex-shrink: 0; background: #ffa726; z-index: 2;
     }
     .hero-carousel-controls {
       display: flex; justify-content: space-between; align-items: center; margin-top: 7px; padding: 0 2px;
     }
     .hero-dots-wrap { display: flex; gap: 5px; align-items: center; }
     .hero-dot-btn {
-      width: 8px; height: 8px; border-radius: 50%; border: none; background: #cbd5e1; cursor: pointer; padding: 0;
+      width: 8px; height: 8px; border-radius: 50%; border: none; background: #d97706; cursor: pointer; padding: 0;
     }
-    .hero-dot-btn.active { width: 20px; border-radius: 999px; background: var(--amzn-orange-dark); }
+    .hero-dot-btn.active { width: 20px; border-radius: 999px; background: #131921; }
 
     .section-header-row {
       font-size: 0.94rem; font-weight: 900; color: #0f172a; margin: 0 2px 8px;
@@ -203,7 +203,7 @@
 
     .budget-section-box {
       width: calc(100% - 16px); max-width: 1280px;
-      background: #ffffff; border: 1px solid var(--border-soft); border-radius: 12px;
+      background: #ff9900; border: 1px solid var(--border-soft); border-radius: 12px;
       padding: 10px; text-align: right; box-shadow: 0 4px 14px rgba(0, 0, 0, 0.2);
     }
     .budget-cards-scroll {
@@ -211,11 +211,11 @@
     }
     .budget-pill-card {
       min-width: 118px; width: 118px; height: 146px; flex-shrink: 0;
-      border-radius: 12px; padding: 10px 8px; color: #ffffff; cursor: pointer;
+      border-radius: 12px; padding: 10px 8px; color: #ff9900; cursor: pointer;
       display: flex; flex-direction: column; align-items: center; justify-content: center;
       text-align: center; gap: 3px; position: relative; overflow: hidden;
       background:
-        repeating-linear-gradient(90deg, rgba(255,255,255,0.06) 0px, rgba(255,255,255,0.06) 3px, transparent 3px, transparent 11px),
+        repeating-linear-gradient(90deg, rgba(255,153,0,0.08) 0px, rgba(255,153,0,0.08) 3px, transparent 3px, transparent 11px),
         linear-gradient(160deg, #0b5345 0%, #064e3b 100%);
       border: 2px solid transparent; transition: transform 0.14s ease, border-color 0.14s ease;
     }
@@ -223,44 +223,44 @@
       .budget-pill-card { min-width: 145px; width: 145px; height: 162px; }
     }
     .budget-pill-card:hover { transform: translateY(-2px); }
-    .budget-pill-card.active-budget { border-color: #ff9900; box-shadow: 0 0 0 2px rgba(255, 153, 0, 0.35); }
+    .budget-pill-card.active-budget { border-color: #131921; box-shadow: 0 0 0 2px rgba(19, 25, 33, 0.35); }
     .budget-ring {
       width: 92px; height: 92px; border-radius: 50%;
-      border: 2.5px solid rgba(255, 255, 255, 0.85);
+      border: 2.5px solid #ff9900;
       display: flex; flex-direction: column; align-items: center; justify-content: center;
-      background: rgba(0, 0, 0, 0.16);
+      background: rgba(0, 0, 0, 0.18);
     }
     .budget-ring-prefix { font-size: 0.72rem; font-weight: 800; line-height: 1.1; }
-    .budget-ring-num { font-size: 1.35rem; font-weight: 900; line-height: 1.15; color: #ffffff; }
+    .budget-ring-num { font-size: 1.35rem; font-weight: 900; line-height: 1.15; color: #ff9900; }
     .budget-ring-unit { font-size: 0.72rem; font-weight: 800; line-height: 1.1; }
     .budget-caption { font-size: 0.74rem; font-weight: 800; color: #0f172a; margin-top: 4px; }
 
     .emerald-deals-zone {
       width: calc(100% - 16px); max-width: 1280px;
       background: var(--emerald-banner); border-radius: 12px;
-      padding: 12px 10px 14px; text-align: right; color: #ffffff;
+      padding: 12px 10px 14px; text-align: right; color: #ff9900;
       box-shadow: 0 4px 14px rgba(0, 0, 0, 0.22);
     }
     .emerald-zone-header {
       display: flex; justify-content: space-between; align-items: center; gap: 8px;
       flex-wrap: wrap; margin-bottom: 10px;
     }
-    .emerald-zone-title { font-size: 1.02rem; font-weight: 900; color: #ffffff; }
-    .emerald-zone-sub { font-size: 0.76rem; color: #d1fae5; font-weight: 700; }
+    .emerald-zone-title { font-size: 1.02rem; font-weight: 900; color: #ff9900; }
+    .emerald-zone-sub { font-size: 0.76rem; color: #fde68a; font-weight: 700; }
     .emerald-cards-scroll {
       display: flex; gap: 10px; overflow-x: auto; padding-bottom: 4px; scrollbar-width: thin;
     }
     .emerald-deal-card {
       min-width: 175px; width: 175px; flex-shrink: 0;
-      background: #ffffff; color: #0f172a; border-radius: 10px; padding: 8px;
+      background: #ff9900; color: #0f172a; border-radius: 10px; padding: 8px;
       display: flex; flex-direction: column; justify-content: space-between; gap: 5px;
-      cursor: pointer; border: 1px solid #cbd5e1;
+      cursor: pointer; border: 1px solid #d97706;
     }
     @media (min-width: 768px) {
       .emerald-deal-card { min-width: 215px; width: 215px; }
     }
     .emerald-deal-img-wrap {
-      width: 100%; height: 125px; background: #f8fafc; border-radius: 8px;
+      width: 100%; height: 125px; background: #ffa726; border-radius: 8px;
       overflow: hidden; display: flex; align-items: center; justify-content: center;
     }
     .emerald-deal-img-wrap img { width: 100%; height: 100%; object-fit: cover; display: block; }
@@ -269,15 +269,16 @@
       white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
     }
     .crimson-tag {
-      background: var(--deal-crimson); color: #ffffff; font-size: 0.66rem; font-weight: 900;
+      background: var(--deal-crimson); color: #ff9900; font-size: 0.66rem; font-weight: 900;
       padding: 2px 6px; border-radius: 4px; display: inline-block; width: fit-content;
     }
     .emerald-offer-tag {
-      background: #ffe4e6; color: var(--deal-crimson); font-size: 0.66rem; font-weight: 900;
-      padding: 2px 6px; border-radius: 4px; display: inline-block; width: fit-content;
+      background: #fff4e0; color: var(--deal-crimson); border: 1px solid #d97706;
+      font-size: 0.66rem; font-weight: 900; padding: 2px 6px; border-radius: 4px;
+      display: inline-block; width: fit-content;
     }
     .dept-badge-tag {
-      background: #eff6ff; color: #1e40af; border: 1px solid #bfdbfe;
+      background: #fff4e0; color: #1e293b; border: 1px solid #d97706;
       font-size: 0.65rem; font-weight: 800; padding: 2px 6px; border-radius: 999px;
       display: inline-block; width: fit-content;
     }
@@ -285,37 +286,37 @@
       font-size: 0.66rem; font-weight: 900; padding: 2px 7px; border-radius: 999px;
       display: inline-block; width: fit-content;
     }
-    .condition-badge.new { background: #dcfce7; color: #166534; border: 1px solid #86efac; }
-    .condition-badge.used { background: #fef3c7; color: #92400e; border: 1px solid #fcd34d; }
+    .condition-badge.new { background: #fff4e0; color: #14532d; border: 1px solid #d97706; }
+    .condition-badge.used { background: #fff4e0; color: #7c2d12; border: 1px solid #d97706; }
 
     .discover-section-box {
       width: calc(100% - 16px); max-width: 1280px;
-      background: #ffffff; border: 1px solid var(--border-soft); border-radius: 12px;
+      background: #ff9900; border: 1px solid var(--border-soft); border-radius: 12px;
       padding: 12px 10px; text-align: right; box-shadow: 0 4px 14px rgba(0, 0, 0, 0.2);
     }
     .discover-filter-chips {
       display: flex; gap: 7px; overflow-x: auto; padding: 4px 0 8px; scrollbar-width: thin;
     }
     .discover-chip-btn {
-      background: #ffffff; border: 1px solid #cbd5e1; color: #0f172a;
+      background: #ffa726; border: 1px solid #d97706; color: #0f172a;
       border-radius: 999px; padding: 6px 12px; font-size: 0.76rem; font-weight: 800;
       cursor: pointer; white-space: nowrap; flex-shrink: 0;
     }
-    .discover-chip-btn.active { background: #131921; color: #ffffff; border-color: #131921; }
+    .discover-chip-btn.active { background: #131921; color: #ff9900; border-color: #131921; }
     .discover-grid {
       display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px;
     }
     @media (min-width: 640px) { .discover-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
     @media (min-width: 1024px) { .discover-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; } }
     .discover-card {
-      background: #ffffff; border: 1px solid #e2e8f0; border-radius: 10px;
+      background: #ff9900; border: 1.5px solid #d97706; border-radius: 10px;
       padding: 8px; display: flex; flex-direction: column; justify-content: space-between;
       gap: 5px; text-align: right; cursor: pointer; position: relative;
       transition: transform 0.14s ease, box-shadow 0.14s ease;
     }
-    .discover-card:hover { transform: translateY(-2px); box-shadow: 0 6px 16px rgba(15,23,42,0.08); }
+    .discover-card:hover { transform: translateY(-2px); box-shadow: 0 6px 16px rgba(15,23,42,0.16); }
     .discover-img-box {
-      position: relative; width: 100%; height: 155px; background: #f8fafc;
+      position: relative; width: 100%; height: 155px; background: #ffa726;
       border-radius: 8px; overflow: hidden; display: flex; align-items: center; justify-content: center;
     }
     .discover-img-box img { width: 100%; height: 100%; object-fit: cover; display: block; }
@@ -324,17 +325,17 @@
       display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
     }
     .discover-info-snippet {
-      font-size: 0.72rem; color: #475569; font-weight: 700; line-height: 1.35;
+      font-size: 0.72rem; color: #1e293b; font-weight: 700; line-height: 1.35;
       display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
     }
     .discover-price-row { display: flex; align-items: center; gap: 5px; flex-wrap: wrap; }
     .discover-price { font-size: 0.94rem; font-weight: 900; color: #0f172a; }
     .discount-pct-text { color: var(--deal-crimson); font-size: 0.76rem; font-weight: 900; }
-    .old-price-strike { text-decoration: line-through; color: #64748b; font-size: 0.72rem; font-weight: 700; }
+    .old-price-strike { text-decoration: line-through; color: #334155; font-size: 0.72rem; font-weight: 700; }
 
-    .amzn-site-footer { width: 100%; margin-top: 12px; text-align: right; color: #ffffff; }
+    .amzn-site-footer { width: 100%; margin-top: 12px; text-align: right; color: #ff9900; }
     .back-to-top-bar {
-      width: 100%; background: #37475a; color: #ffffff; border: none; padding: 10px 12px;
+      width: 100%; background: #37475a; color: #ff9900; border: none; padding: 10px 12px;
       font-size: 0.82rem; font-weight: 800; cursor: pointer; display: flex; flex-direction: column;
       align-items: center; justify-content: center; gap: 2px;
     }
@@ -342,17 +343,17 @@
     .footer-mid-grid { max-width: 1120px; margin: 0 auto; display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px 20px; }
     @media (min-width: 768px) { .footer-mid-grid { grid-template-columns: repeat(4, 1fr); } }
     .footer-link-btn {
-      background: transparent; border: none; color: #f1f5f9; font-size: 0.8rem;
+      background: transparent; border: none; color: #ff9900; font-size: 0.8rem;
       font-weight: 700; text-align: right; padding: 3px 0; cursor: pointer; display: block; width: fit-content;
     }
-    .footer-link-btn:hover { color: #ff9900; text-decoration: underline; }
+    .footer-link-btn:hover { color: #ffd814; text-decoration: underline; }
     .footer-bottom-dark {
       background: #131921; padding: 16px 12px 22px; display: flex;
       flex-direction: column; align-items: center; gap: 10px; text-align: center;
     }
-    .footer-locale-row { display: flex; gap: 12px; font-size: 0.76rem; color: #e2e8f0; font-weight: 700; }
-    .footer-locale-pill { border: 1px solid #475569; border-radius: 4px; padding: 4px 10px; }
-    .footer-copyright { font-size: 0.72rem; color: #94a3b8; }
+    .footer-locale-row { display: flex; gap: 12px; font-size: 0.76rem; color: #ff9900; font-weight: 700; }
+    .footer-locale-pill { border: 1px solid #d97706; border-radius: 4px; padding: 4px 10px; }
+    .footer-copyright { font-size: 0.72rem; color: #ffa726; }
 
     .panel {
       flex: 1; background: var(--bg-surface); padding: 12px;
@@ -361,17 +362,17 @@
     }
     .flat-panel { max-width: 1120px; width: calc(100% - 16px); margin: 10px auto; }
     input, select, textarea {
-      width: 100%; padding: 8px 10px; border-radius: 8px; border: 1px solid #cbd5e1;
-      background: var(--bg-surface); color: var(--text); font-size: 0.86rem;
+      width: 100%; padding: 8px 10px; border-radius: 8px; border: 1px solid #d97706;
+      background: #ffa726; color: #0f172a; font-weight: 700; font-size: 0.86rem;
     }
-    label { font-size: 0.78rem; color: #475569; font-weight: 700; display: block; margin-bottom: 3px; }
-    .admin-tabs-bar { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 8px; border-bottom: 1px solid #e2e8f0; }
+    label { font-size: 0.78rem; color: #0f172a; font-weight: 800; display: block; margin-bottom: 3px; }
+    .admin-tabs-bar { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 8px; border-bottom: 1px solid #d97706; }
     .admin-tab-btn {
-      background: #f8fafc; border: 1px solid #cbd5e1; color: #0f172a;
+      background: #ffa726; border: 1px solid #d97706; color: #0f172a;
       padding: 6px 10px; border-radius: 8px; font-size: 0.75rem; font-weight: 800;
       cursor: pointer; white-space: nowrap; flex-shrink: 0;
     }
-    .admin-tab-btn.active { background: var(--amzn-orange); border-color: var(--amzn-orange-dark); color: #0f172a; }
+    .admin-tab-btn.active { background: #131921; border-color: #131921; color: #ff9900; }
     .admin-control-row {
       background: var(--bg-soft); border: 1px solid var(--border-soft); border-radius: 9px;
       padding: 8px 10px; display: flex; justify-content: space-between; align-items: center;
@@ -379,16 +380,16 @@
     }
     .info-box {
       background: var(--bg-soft); color: var(--text); padding: 9px 11px; border-radius: 9px;
-      border: 1px solid var(--border-soft); border-right: 3px solid var(--amzn-orange); font-size: 0.82rem;
+      border: 1px solid var(--border-soft); border-right: 3px solid #131921; font-size: 0.82rem;
     }
     .toast-banner {
       display: none; position: fixed; top: 10px; left: 10px; right: 10px; z-index: 2500;
-      background: #064e3b; border: 2px solid #10b981; color: #fff;
+      background: #064e3b; border: 2px solid #ff9900; color: #ff9900;
       padding: 9px 12px; border-radius: 10px; box-shadow: 0 10px 25px rgba(0,0,0,0.35);
     }
 
     .amzn-pd-box {
-      background: #ffffff; color: #0f172a; border: 1px solid #cbd5e1; border-radius: 12px;
+      background: #ff9900; color: #0f172a; border: 1.5px solid #d97706; border-radius: 12px;
       padding: 14px; width: 100%; max-width: 820px; text-align: right; max-height: 92vh;
       overflow-y: auto; box-shadow: 0 18px 40px rgba(15, 23, 42, 0.32);
     }
@@ -399,21 +400,21 @@
       .pd-split-top { grid-template-columns: 1fr; }
     }
     .amzn-pd-main-img {
-      width: 100%; height: 230px; object-fit: cover; background: #f8fafc;
-      border: 1px solid #e2e8f0; border-radius: 10px; display: block;
+      width: 100%; height: 230px; object-fit: cover; background: #ffa726;
+      border: 1px solid #d97706; border-radius: 10px; display: block;
     }
     .amzn-pd-price-main { font-size: 1.3rem; font-weight: 900; color: #0f172a; }
     .amzn-pd-buy-panel {
-      background: #f8fafc; border: 1px solid #d5dbdb; border-radius: 10px;
+      background: #fff4e0; border: 1px solid #d97706; border-radius: 10px;
       padding: 10px; margin-top: 8px;
     }
     .phone-dial-link {
-      display: inline-flex; align-items: center; gap: 6px; background: #eff6ff;
-      border: 1px solid #93c5fd; color: #1a73e8; font-weight: 900; font-size: 0.82rem;
+      display: inline-flex; align-items: center; gap: 6px; background: #131921;
+      border: 1px solid #131921; color: #ff9900; font-weight: 900; font-size: 0.82rem;
       padding: 7px 14px; border-radius: 999px; text-decoration: none; cursor: pointer;
     }
     .pd-full-divider {
-      border: 0; border-top: 2px solid #cbd5e1; margin: 16px 0 12px; width: 100%;
+      border: 0; border-top: 2px solid #d97706; margin: 16px 0 12px; width: 100%;
     }
     .similar-products-grid {
       display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin-top: 8px;
@@ -424,15 +425,15 @@
 
     .amzn-bottom-nav {
       position: fixed; bottom: 0; left: 0; right: 0; height: 58px;
-      background: #ffffff; border-top: 1px solid var(--border-soft);
+      background: #ff9900; border-top: 1px solid var(--border-soft);
       display: flex; justify-content: space-around; align-items: center; z-index: 900;
     }
     .bottom-nav-item {
-      flex: 1; height: 100%; background: transparent; border: none; color: #334155;
+      flex: 1; height: 100%; background: transparent; border: none; color: #0f172a;
       display: flex; flex-direction: column; align-items: center; justify-content: center;
       gap: 2px; cursor: pointer; font-size: 0.72rem; font-weight: 800; position: relative;
     }
-    .bottom-nav-item.active { color: #0f172a; border-top: 2.5px solid #ff9900; }
+    .bottom-nav-item.active { color: #0f172a; background: #ffa726; border-top: 3px solid #131921; }
 
     #menu-drawer-overlay {
       display: none; position: fixed; inset: 0; background: rgba(15, 23, 42, 0.55);
@@ -448,7 +449,7 @@
       z-index: 1150; align-items: center; justify-content: center; padding: 10px;
     }
     .modal-box {
-      background: var(--bg-surface); color: var(--text); border: 1.5px solid var(--amzn-orange); border-radius: 13px;
+      background: var(--bg-surface); color: var(--text); border: 1.5px solid #d97706; border-radius: 13px;
       padding: 14px; width: 100%; max-width: 500px; text-align: right; max-height: 90vh; overflow-y: auto;
     }
   </style>
@@ -456,15 +457,15 @@
 <body>
 
   <div id="toast-notification" class="toast-banner" onclick="this.style.display='none'">
-    <div id="toast-title" style="font-weight:bold; font-size:0.88rem; color:#6ee7b7;"></div>
+    <div id="toast-title" style="font-weight:bold; font-size:0.88rem; color:#ffd814;"></div>
     <div id="toast-body" style="font-size:0.78rem; margin-top:2px;"></div>
   </div>
 
   <!-- نافذة إدارة منتجات التاجر -->
   <div id="my-merchant-products-modal" onclick="if(event.target===this) closeMyMerchantProductsModal()">
     <div class="modal-box">
-      <div style="display:flex; justify-content:space-between; align-items:center; border-bottom:1px solid #e2e8f0; padding-bottom:6px;">
-        <h3 style="margin:0; font-size:0.94rem; color:#b45309;">📦 منتجاتي وإدارة التوفر</h3>
+      <div style="display:flex; justify-content:space-between; align-items:center; border-bottom:1px solid #d97706; padding-bottom:6px;">
+        <h3 style="margin:0; font-size:0.94rem; color:#0f172a;">📦 منتجاتي وإدارة التوفر</h3>
         <button type="button" class="fit-btn" onclick="closeMyMerchantProductsModal()">✕</button>
       </div>
       <div style="margin-top:8px;">
@@ -483,8 +484,8 @@
   <!-- نافذة أضف منتج -->
   <div id="sell-modal" onclick="if(event.target===this) closeSellModal()">
     <div class="modal-box">
-      <div style="display:flex; justify-content:space-between; align-items:center; border-bottom:1px solid #e2e8f0; padding-bottom:6px;">
-        <h3 style="margin:0; font-size:0.94rem; color:#b45309;">🛍️ أضف منتج</h3>
+      <div style="display:flex; justify-content:space-between; align-items:center; border-bottom:1px solid #d97706; padding-bottom:6px;">
+        <h3 style="margin:0; font-size:0.94rem; color:#0f172a;">🛍️ أضف منتج</h3>
         <button type="button" class="fit-btn" onclick="closeSellModal()">✕</button>
       </div>
       <div style="margin-top:8px;"><label>القسم</label><select id="sell-modal-dept" onchange="onSellModalDeptChange()"></select></div>
@@ -502,7 +503,7 @@
       </div>
 
       <div class="info-box" style="margin-top:8px; border-right-color:#dc2626;">
-        <label style="display:flex; align-items:center; gap:6px; cursor:pointer; color:#b91c1c;">
+        <label style="display:flex; align-items:center; gap:6px; cursor:pointer; color:#991b1b;">
           <input type="checkbox" id="sell-has-offer" style="width:auto;" onchange="toggleOfferFields()" />
           <span>🔥 تفعيل عرض وخصم على السعر</span>
         </label>
@@ -511,7 +512,7 @@
             <div><label>قيمة الخصم (ج.م)</label><input type="number" id="sell-discount-amount" placeholder="مثلاً: 100" oninput="updateSellOfferPreview()" /></div>
             <div><label>مدة العرض (ساعة)</label><input type="number" id="sell-offer-duration" min="1" value="48" /></div>
           </div>
-          <div id="sell-offer-calc-preview" style="font-size:0.74rem; font-weight:800; color:#047857; margin-top:5px;"></div>
+          <div id="sell-offer-calc-preview" style="font-size:0.74rem; font-weight:800; color:#065f46; margin-top:5px;"></div>
         </div>
       </div>
 
@@ -546,7 +547,7 @@
   <!-- قائمة الثلاث شرط -->
   <div id="menu-drawer-overlay" onclick="if(event.target===this) closeSideMenu()">
     <div class="menu-drawer-box">
-      <div style="display:flex; justify-content:space-between; align-items:center; border-bottom:1px solid #e2e8f0; padding-bottom:6px;">
+      <div style="display:flex; justify-content:space-between; align-items:center; border-bottom:1px solid #d97706; padding-bottom:6px;">
         <strong style="font-size:0.9rem;">☰ قائمة saqqara online</strong>
         <button type="button" class="fit-btn" onclick="closeSideMenu()">✕</button>
       </div>
@@ -554,7 +555,7 @@
       <button type="button" class="fit-btn" onclick="closeSideMenu(); openMyMerchantProductsModal();">📦 إدارة منتجاتي</button>
       <button type="button" class="fit-btn yellow" onclick="closeSideMenu(); openSellModal('sell');">⚡ أضف منتج</button>
       <button type="button" class="fit-btn orange" onclick="closeSideMenu(); openAdminModal();">🔒 الإدارة والإعلانات والتحكم</button>
-      <div style="font-size:0.75rem; font-weight:800; color:#b45309; margin-top:4px;">الأقسام:</div>
+      <div style="font-size:0.75rem; font-weight:800; color:#0f172a; margin-top:4px;">الأقسام:</div>
       <div id="drawer-departments-list" style="display:flex; flex-direction:column; gap:4px;"></div>
     </div>
   </div>
@@ -562,7 +563,7 @@
   <!-- نافذة دخول الإدارة -->
   <div id="admin-modal">
     <div class="modal-box" style="text-align:center;">
-      <h3 style="margin-top:0; font-size:0.96rem; color:#b45309;">🔒 الإدارة والإعلانات والتحكم الكامل</h3>
+      <h3 style="margin-top:0; font-size:0.96rem; color:#0f172a;">🔒 الإدارة والإعلانات والتحكم الكامل</h3>
       <input type="password" id="admin-pass-input" placeholder="Password" style="margin-bottom:10px; text-align:center;" onkeydown="if(event.key==='Enter') verifyAdminPass()" />
       <div style="display:flex; gap:8px; justify-content:center;">
         <button class="fit-btn orange" onclick="verifyAdminPass()">دخول</button>
@@ -583,7 +584,7 @@
             <svg class="step-pyramid-icon" viewBox="0 0 32 24" aria-hidden="true">
               <rect x="11" y="2" width="10" height="5" rx="1" fill="#ff9900" />
               <rect x="7" y="8" width="18" height="6" rx="1" fill="#febd69" />
-              <rect x="3" y="15" width="26" height="7" rx="1" fill="#ffffff" />
+              <rect x="3" y="15" width="26" height="7" rx="1" fill="#ffd814" />
             </svg>
             <span class="brand-text-wrap">
               <span id="header-brand-title">saqqara online</span>
@@ -595,12 +596,10 @@
       </div>
     </header>
 
-    <!-- شريط الأقسام الأفقي الثابت في سطر واحد مع سكرول يمين وشمال -->
     <nav class="horizontal-categories-strip" id="top-horizontal-categories-strip" aria-label="أقسام الموقع الأفقية">
       <div class="horizontal-categories-inner" id="top-horizontal-categories-row"></div>
     </nav>
 
-    <!-- شريط البحث وأيقونة البحث الثابتة عند التمرير -->
     <div class="amzn-search-bar-wrap" id="home-search-wrap">
       <div class="amzn-search-box">
         <input type="text" id="home-search-query" class="amzn-search-input" placeholder="ابحث عن منتج، تاجر، أو محل في سقارة..." oninput="renderSearchResults()" />
@@ -614,7 +613,6 @@
     <div class="home-box">
       <div class="search-results-container page-container" id="home-search-results"></div>
 
-      <!-- منطقة الإعلانات -->
       <div class="hero-carousel-box" id="home-hero-carousel">
         <div class="hero-carousel-track" id="hero-carousel-track"></div>
         <div class="hero-carousel-controls">
@@ -623,15 +621,14 @@
             <button type="button" class="fit-btn" onclick="stepHeroSlide(1)">التالي ◀</button>
           </div>
           <div class="hero-dots-wrap" id="hero-carousel-dots"></div>
-          <span style="font-size:0.7rem; font-weight:800; color:#475569;">إعلانات وعروض</span>
+          <span style="font-size:0.7rem; font-weight:800; color:#0f172a;">إعلانات وعروض</span>
         </div>
       </div>
 
-      <!-- كل منتجات كل الأقسام تبدأ بالأحدث أسفل منطقة الإعلان مباشرة -->
       <div class="discover-section-box" id="home-all-latest-section">
         <div class="section-header-row">
           <span style="font-size:0.98rem; font-weight:900; color:#0f172a;">🆕 أحدث منتجات كل الأقسام</span>
-          <span style="font-size:0.74rem; color:#475569; font-weight:800;" id="latest-all-count-label"></span>
+          <span style="font-size:0.74rem; color:#1e293b; font-weight:800;" id="latest-all-count-label"></span>
         </div>
         <div class="discover-grid" id="latest-all-products-grid"></div>
       </div>
@@ -640,7 +637,7 @@
         <div class="section-header-row">
           <div>
             <div style="font-size:0.96rem; font-weight:900; color:#0f172a;">اختر اللي يناسب ميزانيتك!</div>
-            <div style="font-size:0.74rem; color:#475569; font-weight:700;">عروض ومنتجات سقارة حسب الميزانية</div>
+            <div style="font-size:0.74rem; color:#1e293b; font-weight:700;">عروض ومنتجات سقارة حسب الميزانية</div>
           </div>
           <button type="button" class="fit-btn" id="clear-budget-filter-btn" style="display:none;" onclick="selectBudgetTier(null)">إلغاء تحديد الميزانية ✕</button>
         </div>
@@ -661,7 +658,7 @@
       <div class="discover-section-box" id="home-discover-section">
         <div class="section-header-row">
           <span style="font-size:0.98rem; font-weight:900; color:#0f172a;">اكتشف المنتجات المناسبة لك</span>
-          <span style="font-size:0.74rem; color:#475569; font-weight:800;" id="discover-count-label"></span>
+          <span style="font-size:0.74rem; color:#1e293b; font-weight:800;" id="discover-count-label"></span>
         </div>
         <div class="discover-filter-chips" id="discover-filter-chips"></div>
         <div class="discover-grid" id="discover-products-grid"></div>
@@ -681,7 +678,7 @@
             <svg class="step-pyramid-icon" viewBox="0 0 32 24" aria-hidden="true">
               <rect x="11" y="2" width="10" height="5" rx="1" fill="#ff9900" />
               <rect x="7" y="8" width="18" height="6" rx="1" fill="#febd69" />
-              <rect x="3" y="15" width="26" height="7" rx="1" fill="#ffffff" />
+              <rect x="3" y="15" width="26" height="7" rx="1" fill="#ffd814" />
             </svg>
             <span class="brand-text-wrap"><span>saqqara online</span></span>
           </div>
@@ -712,7 +709,7 @@
             <svg class="step-pyramid-icon" viewBox="0 0 32 24" aria-hidden="true">
               <rect x="11" y="2" width="10" height="5" rx="1" fill="#ff9900" />
               <rect x="7" y="8" width="18" height="6" rx="1" fill="#febd69" />
-              <rect x="3" y="15" width="26" height="7" rx="1" fill="#ffffff" />
+              <rect x="3" y="15" width="26" height="7" rx="1" fill="#ffd814" />
             </svg>
             <span class="brand-text-wrap"><span>saqqara online</span></span>
           </div>
@@ -722,7 +719,7 @@
     </header>
 
     <div class="panel flat-panel">
-      <div style="font-weight:900; font-size:0.96rem; color:#b45309;">⚙️ لوحة الإدارة والإعلانات والتحكم الكامل — سقارة</div>
+      <div style="font-weight:900; font-size:0.96rem; color:#0f172a;">⚙️ لوحة الإدارة والإعلانات والتحكم الكامل — سقارة</div>
       <div class="admin-tabs-bar">
         <button type="button" class="admin-tab-btn active" id="tab-btn-ads" onclick="switchAdminTab('ads')">📢 إدارة الإعلانات والعروض</button>
         <button type="button" class="admin-tab-btn" id="tab-btn-content" onclick="switchAdminTab('content')">🗑️ المنتجات</button>
@@ -775,7 +772,7 @@
       </div>
 
       <div id="admin-tab-content" style="display:none; flex-direction:column; gap:8px;">
-        <h3 style="margin:4px 0 2px; font-size:0.88rem; color:#b45309;">🏷️ المنتجات المنشورة حالياً</h3>
+        <h3 style="margin:4px 0 2px; font-size:0.88rem; color:#0f172a;">🏷️ المنتجات المنشورة حالياً</h3>
         <div id="admin-approved-products"></div>
       </div>
 
@@ -851,7 +848,7 @@
       </linearGradient></defs>
       <rect width="640" height="360" rx="22" fill="url(#g)"/>
       <text x="320" y="148" font-size="96" text-anchor="middle" dominant-baseline="middle">${emoji}</text>
-      <text x="320" y="268" font-size="28" font-family="Tahoma, sans-serif" font-weight="bold" fill="#ffffff" text-anchor="middle">${title}</text>
+      <text x="320" y="268" font-size="28" font-family="Tahoma, sans-serif" font-weight="bold" fill="#ff9900" text-anchor="middle">${title}</text>
     </svg>`;
     return svgToBase64DataUri(svg);
   }
@@ -992,7 +989,7 @@
 
   let state;
   try {
-    state = JSON.parse(localStorage.getItem('saqqara_live_v6'));
+    state = JSON.parse(localStorage.getItem('saqqara_live_v7'));
   } catch (e) { state = null; }
 
   if (!state) {
@@ -1058,7 +1055,7 @@
   }
 
   function saveState(syncCloud = true) {
-    try { localStorage.setItem('saqqara_live_v6', JSON.stringify(state)); } catch (e) {}
+    try { localStorage.setItem('saqqara_live_v7', JSON.stringify(state)); } catch (e) {}
     if (syncCloud) {
       pushSharedCloudData();
     }
@@ -1390,7 +1387,7 @@
     const deals = sorted.filter(p => getProductPricingInfo(p).isOfferActive);
     const sourceList = deals.length ? deals : sorted.slice(0, 8);
     if (!sourceList.length) {
-      row.innerHTML = `<div style="font-size:0.8rem; color:#d1fae5; padding:10px;">لا توجد عروض مضافة بعد. اضغط «+ أضف منتج» لنشر عرض فوراً.</div>`;
+      row.innerHTML = `<div style="font-size:0.8rem; color:#fde68a; padding:10px;">لا توجد عروض مضافة بعد. اضغط «+ أضف منتج» لنشر عرض فوراً.</div>`;
       return;
     }
 
@@ -1674,10 +1671,10 @@
 
     const similarHtml = similarList.length
       ? `<div class="similar-products-grid">${similarList.map(sp => renderProductCardHtml(sp)).join('')}</div>`
-      : `<div class="info-box" style="text-align:center; color:#64748b;">لا توجد منتجات مشابهة مضافة حالياً.</div>`;
+      : `<div class="info-box" style="text-align:center; color:#1e293b;">لا توجد منتجات مشابهة مضافة حالياً.</div>`;
 
     document.getElementById('product-detail-modal-content').innerHTML = `
-      <div style="display:flex; justify-content:space-between; align-items:center; border-bottom:1px solid #e2e8f0; padding-bottom:6px; margin-bottom:10px;">
+      <div style="display:flex; justify-content:space-between; align-items:center; border-bottom:1px solid #d97706; padding-bottom:6px; margin-bottom:10px;">
         <span style="color:#0f172a; font-weight:900; font-size:0.9rem;">صفحة تفاصيل المنتج</span>
         <button type="button" class="fit-btn" onclick="closeProductDetailModal()">✕</button>
       </div>
@@ -1693,27 +1690,27 @@
 
         <div>
           <h3 style="margin:0 0 4px; font-size:1.05rem; font-weight:900; color:#0f172a;">${escapeHtml(prod.name)}</h3>
-          <div style="font-size:0.74rem; color:#64748b; font-weight:700;">القسم: ${escapeHtml(prod.dept || '')}</div>
+          <div style="font-size:0.74rem; color:#1e293b; font-weight:700;">القسم: ${escapeHtml(prod.dept || '')}</div>
 
           <div style="margin:6px 0; display:flex; align-items:baseline; gap:6px; flex-wrap:wrap;">
             <span class="amzn-pd-price-main">${pricing.currentPrice} ج.م</span>
             ${pricing.isOfferActive ? `<span class="old-price-strike">${pricing.originalPrice} ج.م</span>` : ''}
           </div>
 
-          <div style="font-size:0.76rem; color:${isAvailable ? '#059669' : '#dc2626'}; font-weight:800;">
+          <div style="font-size:0.76rem; color:${isAvailable ? '#065f46' : '#991b1b'}; font-weight:800;">
             ${isAvailable ? '✅ متاح الآن' : '⏳ غير متاح حالياً'}
           </div>
 
           ${prod.desc ? `
-            <div style="background:#f8fafc; border:1px solid #e2e8f0; border-radius:8px; padding:8px; margin-top:7px; font-size:0.8rem; color:#1e293b; line-height:1.45; white-space:pre-line;">
+            <div style="background:#fff4e0; border:1px solid #d97706; border-radius:8px; padding:8px; margin-top:7px; font-size:0.8rem; color:#0f172a; line-height:1.45; white-space:pre-line;">
               ${escapeHtml(prod.desc)}
             </div>
           ` : ''}
 
           <div class="amzn-pd-buy-panel">
             <div style="font-size:0.78rem; color:#0f172a; font-weight:800;">👤 التاجر: <span>${escapeHtml(sellerName)}</span></div>
-            <div style="font-size:0.78rem; color:#047857; font-weight:800; margin-top:3px;">🏪 المحل: <span>${escapeHtml(shopName)}</span></div>
-            ${sellerAddress ? `<div style="font-size:0.76rem; color:#334155; font-weight:700; margin-top:3px;">📍 العنوان: <span>${escapeHtml(sellerAddress)}</span></div>` : ''}
+            <div style="font-size:0.78rem; color:#065f46; font-weight:800; margin-top:3px;">🏪 المحل: <span>${escapeHtml(shopName)}</span></div>
+            ${sellerAddress ? `<div style="font-size:0.76rem; color:#1e293b; font-weight:700; margin-top:3px;">📍 العنوان: <span>${escapeHtml(sellerAddress)}</span></div>` : ''}
 
             <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center; margin-top:10px;">
               ${sellerPhone ? `
@@ -1885,7 +1882,7 @@
         <div class="admin-control-row">
           <div>
             <strong>${escapeHtml(p.name)}</strong> (${escapeHtml(normalizeCondition(p.condition))}) — <strong>${p.price} ج.م</strong>
-            <div style="font-size:0.7rem; color:#475569;">${escapeHtml(p.shopName || p.sellerName || '')} • ${escapeHtml(p.dept || '')}</div>
+            <div style="font-size:0.7rem; color:#1e293b;">${escapeHtml(p.shopName || p.sellerName || '')} • ${escapeHtml(p.dept || '')}</div>
           </div>
           <div style="display:flex; gap:4px;">
             <button type="button" class="fit-btn ${isAvail ? 'soft-amber' : 'green'}" onclick="toggleProductAvailability('${escapeHtml(p.id)}')">${isAvail ? 'غير متاح' : 'متاح'}</button>
@@ -2019,8 +2016,8 @@
         <div class="admin-control-row">
           <div>
             <strong>${escapeHtml(b.title)}</strong>
-            ${b.merchantName ? `<span style="color:#047857; font-weight:800;"> • 🏪 ${escapeHtml(b.merchantName)}</span>` : ''}
-            <div style="font-size:0.72rem; color:#475569;">${escapeHtml(b.subtitle || '')}</div>
+            ${b.merchantName ? `<span style="color:#065f46; font-weight:800;"> • 🏪 ${escapeHtml(b.merchantName)}</span>` : ''}
+            <div style="font-size:0.72rem; color:#1e293b;">${escapeHtml(b.subtitle || '')}</div>
           </div>
           <button type="button" class="fit-btn red" onclick="deletePromoBanner('${escapeHtml(b.id)}')">🗑️ حذف</button>
         </div>
@@ -2049,7 +2046,7 @@
       ? state.phoneLogs.map(p => `
         <div class="admin-control-row">
           <div><strong dir="ltr">${escapeHtml(p.phone)}</strong> — ${escapeHtml(p.source)}</div>
-          <span style="font-size:0.7rem; color:#64748b;">${escapeHtml(p.time)}</span>
+          <span style="font-size:0.7rem; color:#1e293b;">${escapeHtml(p.time)}</span>
         </div>
       `).join('')
       : `<div class="info-box" style="color:var(--muted);">لا توجد أرقام موبايلات مسجلة بعد.</div>`;
