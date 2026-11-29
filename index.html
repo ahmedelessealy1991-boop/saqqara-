@@ -10,7 +10,7 @@
       --amzn-slate: #232f3e;
       --amzn-orange: #ff9900;
       --amzn-orange-dark: #f08804;
-      --amzn-search-btn: #febd69;
+      --amzn-search-btn: #ff9900;
       --amzn-yellow: #ffd814;
       --amzn-buy-now: #ffa41c;
       --amzn-blue: #1a73e8;
@@ -86,14 +86,48 @@
     }
     .brand-text-wrap { display: inline-flex; flex-direction: column; line-height: 1.05; }
 
-    /* شريط الأقسام الأفقي الثابت عند التمرير في سطر واحد مع سكرول يمين وشمال */
-    .horizontal-categories-strip {
+    /* شريط البحث أولاً ثم الأقسام تحته مباشرة */
+    .amzn-search-bar-wrap {
       position: sticky;
       top: 46px;
       z-index: 135;
       background: var(--amzn-slate);
+      padding: 7px 10px 6px;
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.22);
+    }
+    .amzn-search-box {
+      max-width: 1120px; margin: 0 auto; display: flex;
+      background: #e2e8f0;
+      border-radius: 8px; overflow: hidden; border: 2px solid #94a3b8;
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.2); height: 40px;
+    }
+    .amzn-search-input {
+      flex: 1;
+      background: #f1f5f9;
+      color: #0f172a; border: none;
+      padding: 8px 12px; font-size: 0.88rem; font-weight: 600; outline: none; min-width: 0;
+    }
+    .amzn-search-input::placeholder { color: #475569; }
+    .amzn-merchant-filter {
+      border: none; border-inline-start: 1px solid #cbd5e1;
+      background: #dbeafe;
+      color: #0f172a; font-size: 0.76rem; font-weight: 800; padding: 0 8px;
+      max-width: 140px; outline: none; cursor: pointer;
+    }
+    .amzn-search-btn {
+      background: var(--amzn-search-btn); color: #0f172a; border: none; width: 46px;
+      font-weight: 900; font-size: 1.05rem; cursor: pointer; display: inline-flex;
+      align-items: center; justify-content: center; flex-shrink: 0;
+    }
+
+    /* شريط الأقسام الأفقي الثابت أسفل البحث مباشرة */
+    .horizontal-categories-strip {
+      position: sticky;
+      top: 97px;
+      z-index: 130;
+      background: #1e293b;
       border-top: 1px solid rgba(255, 255, 255, 0.14);
-      border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.16);
       padding: 6px 10px;
       overflow-x: auto;
       overflow-y: hidden;
@@ -101,6 +135,7 @@
       -webkit-overflow-scrolling: touch;
       scrollbar-width: thin;
       scrollbar-color: rgba(255, 255, 255, 0.35) transparent;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.28);
     }
     .horizontal-categories-strip::-webkit-scrollbar { height: 4px; }
     .horizontal-categories-strip::-webkit-scrollbar-thumb {
@@ -118,35 +153,6 @@
     }
     .top-cat-pill-btn:hover {
       background: var(--amzn-orange); border-color: var(--amzn-orange); color: #0f172a;
-    }
-
-    /* شريط البحث وأيقونة البحث الثابتة عند التمرير */
-    .amzn-search-bar-wrap {
-      position: sticky;
-      top: 84px;
-      z-index: 130;
-      background: var(--amzn-slate);
-      padding: 6px 10px 8px;
-      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.28);
-    }
-    .amzn-search-box {
-      max-width: 1120px; margin: 0 auto; display: flex; background: #ffffff;
-      border-radius: 8px; overflow: hidden; border: 2px solid #ffffff;
-      box-shadow: 0 2px 5px rgba(15, 23, 42, 0.16); height: 40px;
-    }
-    .amzn-search-input {
-      flex: 1; background: #ffffff; color: #0f172a; border: none;
-      padding: 8px 12px; font-size: 0.88rem; outline: none; min-width: 0;
-    }
-    .amzn-merchant-filter {
-      border: none; border-inline-start: 1px solid #cbd5e1; background: #f1f5f9;
-      color: #0f172a; font-size: 0.76rem; font-weight: 800; padding: 0 8px;
-      max-width: 140px; outline: none; cursor: pointer;
-    }
-    .amzn-search-btn {
-      background: var(--amzn-search-btn); color: #131921; border: none; width: 46px;
-      font-weight: 900; font-size: 1.05rem; cursor: pointer; display: inline-flex;
-      align-items: center; justify-content: center; flex-shrink: 0;
     }
 
     .home-box {
@@ -235,9 +241,12 @@
     .budget-ring-unit { font-size: 0.72rem; font-weight: 800; line-height: 1.1; }
     .budget-caption { font-size: 0.74rem; font-weight: 800; color: #0f172a; margin-top: 4px; }
 
+    /* قسم العروض الحصرية: خلفية دافئة متناسقة مع ألوان نصوص واضحة */
     .emerald-deals-zone {
       width: calc(100% - 16px); max-width: 1280px;
-      background: var(--emerald-banner); border-radius: 12px;
+      background: linear-gradient(135deg, #064e3b 0%, #0f766e 100%);
+      border: 1px solid #14b8a6;
+      border-radius: 12px;
       padding: 12px 10px 14px; text-align: right; color: #ffffff;
       box-shadow: 0 4px 14px rgba(0, 0, 0, 0.22);
     }
@@ -245,35 +254,43 @@
       display: flex; justify-content: space-between; align-items: center; gap: 8px;
       flex-wrap: wrap; margin-bottom: 10px;
     }
-    .emerald-zone-title { font-size: 1.02rem; font-weight: 900; color: #ffffff; }
-    .emerald-zone-sub { font-size: 0.76rem; color: #d1fae5; font-weight: 700; }
+    .emerald-zone-title { font-size: 1.02rem; font-weight: 900; color: #fef08a; }
+    .emerald-zone-sub { font-size: 0.76rem; color: #ecfdf5; font-weight: 700; }
     .emerald-cards-scroll {
       display: flex; gap: 10px; overflow-x: auto; padding-bottom: 4px; scrollbar-width: thin;
     }
     .emerald-deal-card {
       min-width: 175px; width: 175px; flex-shrink: 0;
-      background: #ffffff; color: #0f172a; border-radius: 10px; padding: 8px;
+      background: linear-gradient(180deg, #fffbeb 0%, #fef3c7 100%);
+      color: #1e293b; border-radius: 10px; padding: 8px;
       display: flex; flex-direction: column; justify-content: space-between; gap: 5px;
-      cursor: pointer; border: 1px solid #cbd5e1;
+      cursor: pointer; border: 1.5px solid #f59e0b;
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.14);
+      transition: transform 0.14s ease;
     }
+    .emerald-deal-card:hover { transform: translateY(-2px); }
     @media (min-width: 768px) {
       .emerald-deal-card { min-width: 215px; width: 215px; }
     }
     .emerald-deal-img-wrap {
-      width: 100%; height: 125px; background: #f8fafc; border-radius: 8px;
+      width: 100%; height: 125px; background: #fef9c3; border-radius: 8px;
+      border: 1px solid #fde68a;
       overflow: hidden; display: flex; align-items: center; justify-content: center;
     }
     .emerald-deal-img-wrap img { width: 100%; height: 100%; object-fit: cover; display: block; }
     .emerald-deal-title {
-      font-size: 0.78rem; font-weight: 900; color: #0f172a; line-height: 1.25;
+      font-size: 0.8rem; font-weight: 900; color: #1e1b4b; line-height: 1.25;
       white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
     }
+    .emerald-deal-price {
+      font-size: 0.9rem; font-weight: 900; color: #9a3412;
+    }
     .crimson-tag {
-      background: var(--deal-crimson); color: #ffffff; font-size: 0.66rem; font-weight: 900;
+      background: #be123c; color: #fef08a; font-size: 0.66rem; font-weight: 900;
       padding: 2px 6px; border-radius: 4px; display: inline-block; width: fit-content;
     }
     .emerald-offer-tag {
-      background: #ffe4e6; color: var(--deal-crimson); font-size: 0.66rem; font-weight: 900;
+      background: #ffedd5; color: #9a3412; border: 1px solid #fdba74; font-size: 0.66rem; font-weight: 900;
       padding: 2px 6px; border-radius: 4px; display: inline-block; width: fit-content;
     }
     .dept-badge-tag {
@@ -324,7 +341,7 @@
       display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
     }
     .discover-info-snippet {
-      font-size: 0.72rem; color: #475569; font-weight: 700; line-height: 1.35;
+      font-size: 0.72rem; color: #334155; font-weight: 700; line-height: 1.35;
       display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
     }
     .discover-price-row { display: flex; align-items: center; gap: 5px; flex-wrap: wrap; }
@@ -595,12 +612,7 @@
       </div>
     </header>
 
-    <!-- شريط الأقسام الأفقي الثابت في سطر واحد مع سكرول يمين وشمال -->
-    <nav class="horizontal-categories-strip" id="top-horizontal-categories-strip" aria-label="أقسام الموقع الأفقية">
-      <div class="horizontal-categories-inner" id="top-horizontal-categories-row"></div>
-    </nav>
-
-    <!-- شريط البحث وأيقونة البحث الثابتة عند التمرير -->
+    <!-- شريط البحث أولاً -->
     <div class="amzn-search-bar-wrap" id="home-search-wrap">
       <div class="amzn-search-box">
         <input type="text" id="home-search-query" class="amzn-search-input" placeholder="ابحث عن منتج، تاجر، أو محل في سقارة..." oninput="renderSearchResults()" />
@@ -610,6 +622,11 @@
         <button type="button" class="amzn-search-btn" onclick="renderSearchResults()" aria-label="بحث">🔍</button>
       </div>
     </div>
+
+    <!-- شريط الأقسام أسفل البحث مباشرة -->
+    <nav class="horizontal-categories-strip" id="top-horizontal-categories-strip" aria-label="أقسام الموقع الأفقية">
+      <div class="horizontal-categories-inner" id="top-horizontal-categories-row"></div>
+    </nav>
 
     <div class="home-box">
       <div class="search-results-container page-container" id="home-search-results"></div>
@@ -627,10 +644,10 @@
         </div>
       </div>
 
-      <!-- كل منتجات كل الأقسام تبدأ بالأحدث أسفل منطقة الإعلان مباشرة -->
+      <!-- أحدث المنتجات -->
       <div class="discover-section-box" id="home-all-latest-section">
         <div class="section-header-row">
-          <span style="font-size:0.98rem; font-weight:900; color:#0f172a;">🆕 أحدث منتجات كل الأقسام</span>
+          <span style="font-size:0.98rem; font-weight:900; color:#0f172a;">🆕 أحدث المنتجات</span>
           <span style="font-size:0.74rem; color:#475569; font-weight:800;" id="latest-all-count-label"></span>
         </div>
         <div class="discover-grid" id="latest-all-products-grid"></div>
@@ -1390,7 +1407,7 @@
     const deals = sorted.filter(p => getProductPricingInfo(p).isOfferActive);
     const sourceList = deals.length ? deals : sorted.slice(0, 8);
     if (!sourceList.length) {
-      row.innerHTML = `<div style="font-size:0.8rem; color:#d1fae5; padding:10px;">لا توجد عروض مضافة بعد. اضغط «+ أضف منتج» لنشر عرض فوراً.</div>`;
+      row.innerHTML = `<div style="font-size:0.8rem; color:#fef08a; padding:10px;">لا توجد عروض مضافة بعد. اضغط «+ أضف منتج» لنشر عرض فوراً.</div>`;
       return;
     }
 
@@ -1410,7 +1427,7 @@
             <span class="condition-badge ${condClass}">${escapeHtml(cond)}</span>
             ${pr.isOfferActive ? `<span class="crimson-tag">خصم ${pr.discountPercent}%</span>` : ''}
           </div>
-          <div style="font-size:0.88rem; font-weight:900; color:#0f172a;">
+          <div class="emerald-deal-price">
             ${pr.currentPrice} ج.م
             ${pr.isOfferActive ? `<span class="old-price-strike">${pr.originalPrice} ج.م</span>` : ''}
           </div>
