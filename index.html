@@ -150,7 +150,6 @@
     }
     .page-container { width: calc(100% - 16px); max-width: 1280px; margin: 0 auto; }
 
-    /* الشريط المتحرك للإعلانات والعروض فوق الأقسام */
     .hero-carousel-box {
       position: relative; width: calc(100% - 16px); max-width: 1280px;
       background: #ffffff; border: 1px solid #cbd5e1; border-radius: 12px;
@@ -191,7 +190,6 @@
     }
     .hero-dot-btn.active { width: 20px; border-radius: 999px; background: var(--amzn-orange-dark); }
 
-    /* الأقسام بستايل الصورة المرفقة مع خلفية شيك متناسقة للموقع */
     .horizontal-depts-section {
       max-width: 1280px;
       background:
@@ -234,7 +232,6 @@
       max-width: 84px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
     }
 
-    /* "اختر اللي يناسب ميزانيتك" */
     .budget-section-box {
       width: calc(100% - 16px); max-width: 1280px;
       background: #ffffff; border: 1px solid var(--border-soft); border-radius: 12px;
@@ -269,7 +266,6 @@
     .budget-ring-unit { font-size: 0.72rem; font-weight: 800; line-height: 1.1; }
     .budget-caption { font-size: 0.74rem; font-weight: 800; color: #0f172a; margin-top: 4px; }
 
-    /* منطقة العروض الحصرية */
     .emerald-deals-zone {
       width: calc(100% - 16px); max-width: 1280px;
       background: var(--emerald-banner); border-radius: 12px;
@@ -311,7 +307,6 @@
       padding: 2px 6px; border-radius: 4px; display: inline-block; width: fit-content;
     }
 
-    /* "اكتشف المنتجات المناسبة لك" */
     .discover-section-box {
       width: calc(100% - 16px); max-width: 1280px;
       background: #ffffff; border: 1px solid var(--border-soft); border-radius: 12px;
@@ -532,7 +527,7 @@
     <div class="amzn-pd-box" id="product-detail-modal-content"></div>
   </div>
 
-  <!-- نافذة أضف منتج (نشر فوري + عنوان واسم المحل ورقم الموبايل) -->
+  <!-- نافذة أضف منتج -->
   <div id="sell-modal" onclick="if(event.target===this) closeSellModal()">
     <div class="modal-box">
       <div style="display:flex; justify-content:space-between; align-items:center; border-bottom:1px solid #e2e8f0; padding-bottom:6px;">
@@ -692,10 +687,8 @@
     </div>
 
     <div class="home-box">
-      <!-- نتائج البحث الفوري -->
       <div class="search-results-container page-container" id="home-search-results"></div>
 
-      <!-- 1. الشريط المتحرك للإعلانات والعروض فوق الأقسام -->
       <div class="hero-carousel-box" id="home-hero-carousel">
         <div class="hero-carousel-track" id="hero-carousel-track"></div>
         <div class="hero-carousel-controls">
@@ -708,7 +701,6 @@
         </div>
       </div>
 
-      <!-- 2. الأقسام بنفس ستايل الصورة المرفقة مع خلفية شيك متناسقة -->
       <div class="horizontal-depts-section" id="home-store-circles-section">
         <div class="section-header-row">
           <span>أقسام سقارة</span>
@@ -717,7 +709,6 @@
         <div class="two-row-depts-grid" id="home-departments-circles-row"></div>
       </div>
 
-      <!-- 3. "اختر اللي يناسب ميزانيتك" -->
       <div class="budget-section-box" id="home-budget-section">
         <div class="section-header-row">
           <div>
@@ -729,7 +720,6 @@
         <div class="budget-cards-scroll" id="budget-tiers-row"></div>
       </div>
 
-      <!-- 4. مساحة العروض الحصرية -->
       <div class="emerald-deals-zone" id="home-deals-zone">
         <div class="emerald-zone-header">
           <div>
@@ -741,7 +731,6 @@
         <div class="emerald-cards-scroll" id="emerald-deals-row"></div>
       </div>
 
-      <!-- 5. "اكتشف المنتجات المناسبة لك" -->
       <div class="discover-section-box" id="home-discover-section">
         <div class="section-header-row">
           <span style="font-size:0.98rem; font-weight:900; color:#0f172a;">اكتشف المنتجات المناسبة لك</span>
@@ -969,6 +958,8 @@
   </nav>
 
 <script>
+  const FIREBASE_DB_URL = 'https://saqqara-store-default-rtdb.europe-west1.firebasedatabase.app';
+
   function escapeHtml(str) {
     return String(str ?? '')
       .replace(/&/g, '&amp;')
@@ -1077,6 +1068,7 @@
   let activeHeaderDropdownType = null;
   let heroSlideIndex = 0;
   let heroAutoTimer = null;
+  let isSyncingFromCloud = false;
 
   function isBannedOrRemovedDept(name) {
     const clean = String(name || '').trim();
@@ -1084,13 +1076,8 @@
       || clean.includes('أخبار') || clean.includes('اخبار') || clean.includes('وظائف') || clean.includes('وظيف');
   }
 
-  let state;
-  try {
-    state = JSON.parse(localStorage.getItem('saqqara_live_v4'));
-  } catch (e) { state = null; }
-
-  if (!state) {
-    state = {
+  function createDefaultState() {
+    return {
       adminPass: '1234',
       settings: {
         siteName: 'saqqara.eg',
@@ -1128,9 +1115,30 @@
       cart: [],
       productOrders: []
     };
-    saveState();
+  }
+
+  let state;
+  try {
+    state = JSON.parse(localStorage.getItem('saqqara_live_v4'));
+  } catch (e) { state = null; }
+
+  if (!state) {
+    state = createDefaultState();
+    saveState(false);
   } else {
-    state.departments = (state.departments || MEGA_STORE_DEPARTMENTS.map(d => ({ ...d })))
+    sanitizeStateShape();
+  }
+
+  function sanitizeStateShape() {
+    const base = createDefaultState();
+    state.settings = Object.assign({}, base.settings, state.settings || {});
+    state.seeker = Object.assign({}, base.seeker, state.seeker || {});
+    state.phoneLogs = Array.isArray(state.phoneLogs) ? state.phoneLogs : [];
+    state.directMessages = Array.isArray(state.directMessages) ? state.directMessages : [];
+    state.notifications = Array.isArray(state.notifications) ? state.notifications : [];
+    state.cart = Array.isArray(state.cart) ? state.cart : [];
+    state.productOrders = Array.isArray(state.productOrders) ? state.productOrders : [];
+    state.departments = (Array.isArray(state.departments) && state.departments.length ? state.departments : MEGA_STORE_DEPARTMENTS.map(d => ({ ...d })))
       .filter(d => !isBannedOrRemovedDept(d.key) && !isBannedOrRemovedDept(d.label));
     if (!state.departments.length) {
       state.departments = MEGA_STORE_DEPARTMENTS.map(d => ({ ...d }));
@@ -1139,15 +1147,100 @@
       const preset = MEGA_STORE_DEPARTMENTS.find(m => m.key === d.key);
       if (!d.photo) d.photo = (preset && preset.photo) || getDefaultPhotoForDept(d.key);
     });
-    state.products = (state.products || []).filter(p => !isBannedOrRemovedDept(p.dept));
-    if (!Array.isArray(state.promoBanners)) state.promoBanners = [];
-    saveState();
+    state.products = (Array.isArray(state.products) ? state.products : []).filter(p => p && !isBannedOrRemovedDept(p.dept));
+    if (!Array.isArray(state.promoBanners)) state.promoBanners = base.promoBanners;
   }
 
   activeDept = (state.departments.find(d => d.enabled !== false) || state.departments[0]).key;
 
-  function saveState() {
+  async function pushSharedCloudData() {
+    if (!FIREBASE_DB_URL || isSyncingFromCloud) return;
+    const payload = {
+      settings: state.settings,
+      promoBanners: state.promoBanners,
+      departments: state.departments,
+      products: state.products,
+      productOrders: state.productOrders,
+      directMessages: state.directMessages,
+      phoneLogs: state.phoneLogs,
+      updatedAt: Date.now()
+    };
+    try {
+      await fetch(`${FIREBASE_DB_URL}/saqqara_shared.json`, {
+        method: 'PUT',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload)
+      });
+    } catch (err) {
+      // يعتمد على النسخة المحلية في حال عدم توفر اتصال مؤقت
+    }
+  }
+
+  function saveState(syncCloud = true) {
     try { localStorage.setItem('saqqara_live_v4', JSON.stringify(state)); } catch (e) {}
+    if (syncCloud) {
+      pushSharedCloudData();
+    }
+  }
+
+  function refreshAllVisibleViews() {
+    populateDeptAndMerchantSelects();
+    renderHeaderAuthBlock();
+    renderHeroCarousel();
+    renderHomeDepartmentsTwoRows();
+    renderBudgetTiers();
+    renderEmeraldDealsZone();
+    renderDiscoverFilterChips();
+    renderDiscoverProducts();
+    updateCartBadges();
+    if (document.getElementById('screen-store')?.classList.contains('active')) renderStoreDepartment();
+    if (document.getElementById('screen-cart')?.classList.contains('active')) renderCartScreen();
+    if (document.getElementById('screen-admin')?.classList.contains('active')) renderAdminDashboard();
+    if (document.getElementById('send-dm-modal')?.style.display === 'flex') renderPrivateConversationThread();
+    if (document.getElementById('my-merchant-products-modal')?.style.display === 'flex') renderMyMerchantProductsList();
+    renderSearchResults();
+  }
+
+  async function pullSharedCloudData(showToastOnNewProduct = false) {
+    if (!FIREBASE_DB_URL) return;
+    try {
+      const res = await fetch(`${FIREBASE_DB_URL}/saqqara_shared.json?t=${Date.now()}`, { cache: 'no-store' });
+      if (!res.ok) return;
+      const remote = await res.json();
+      if (!remote || typeof remote !== 'object') return;
+
+      isSyncingFromCloud = true;
+      const prevProductIds = new Set((state.products || []).map(p => p.id));
+
+      if (remote.settings) state.settings = Object.assign({}, state.settings, remote.settings);
+      if (Array.isArray(remote.promoBanners)) state.promoBanners = remote.promoBanners;
+      if (Array.isArray(remote.departments) && remote.departments.length) state.departments = remote.departments;
+      if (Array.isArray(remote.products)) state.products = remote.products;
+      if (Array.isArray(remote.productOrders)) state.productOrders = remote.productOrders;
+      if (Array.isArray(remote.directMessages)) state.directMessages = remote.directMessages;
+      if (Array.isArray(remote.phoneLogs)) state.phoneLogs = remote.phoneLogs;
+
+      sanitizeStateShape();
+      saveState(false);
+      refreshAllVisibleViews();
+
+      if (showToastOnNewProduct) {
+        const addedItems = state.products.filter(p => !prevProductIds.has(p.id));
+        if (addedItems.length > 0) {
+          pushNotification({
+            icon: '🆕',
+            title: `منتج جديد: ${addedItems[0].name}`,
+            sub: `${addedItems[0].shopName || addedItems[0].sellerName || ''} • ${addedItems[0].dept || ''}`,
+            targetType: 'product',
+            targetId: addedItems[0].id
+          });
+        }
+      }
+    } catch (err) {
+      // تجاهل أخطاء الشبكة العابرة
+    } finally {
+      isSyncingFromCloud = false;
+    }
   }
 
   function applySiteSettingsToUi() {
@@ -1285,7 +1378,7 @@
       icon, title, sub, targetType, targetId, read: false,
       time: new Date().toLocaleTimeString('ar-EG', { hour: '2-digit', minute: '2-digit' })
     });
-    saveState();
+    saveState(false);
     renderHeaderAuthBlock();
   }
 
@@ -1294,7 +1387,7 @@
     const item = state.notifications.find(n => n.id === notifId);
     if (!item) return;
     item.read = true;
-    saveState();
+    saveState(false);
     closeTopHeaderDropdown();
     renderHeaderAuthBlock();
     if (item.targetType === 'product' && item.targetId && state.products.some(p => p.id === item.targetId)) {
@@ -1308,7 +1401,7 @@
   function deleteSingleNotification(notifId, event) {
     if (event) event.stopPropagation();
     state.notifications = state.notifications.filter(n => n.id !== notifId);
-    saveState();
+    saveState(false);
     renderHeaderAuthBlock();
     renderTopHeaderDropdown();
   }
@@ -1316,7 +1409,7 @@
   function clearAllNotifications(event) {
     if (event) event.stopPropagation();
     state.notifications = [];
-    saveState();
+    saveState(false);
     renderHeaderAuthBlock();
     renderTopHeaderDropdown();
   }
@@ -2096,7 +2189,7 @@
     const ex = state.cart.find(c => c.productId === productId);
     if (ex) ex.qty = Number(ex.qty || 1) + 1;
     else state.cart.push({ productId: prod.id, name: prod.name, price: pricing.currentPrice, sellerName: prod.sellerName, dept: prod.dept, qty: 1 });
-    saveState();
+    saveState(false);
     updateCartBadges();
     triggerCustomerNotification('🛒 تمت الإضافة للسلة', prod.name);
   }
@@ -2107,7 +2200,7 @@
     const next = Number(state.cart[idx].qty || 1) + delta;
     if (next <= 0) state.cart.splice(idx, 1);
     else state.cart[idx].qty = next;
-    saveState();
+    saveState(false);
     updateCartBadges();
     renderCartScreen();
   }
@@ -2292,7 +2385,7 @@
     const address = document.getElementById('seeker-address').value.trim();
     if (phone) recordPhoneEntry(phone, 'بيانات التوصيل');
     state.seeker = { name, phone, address };
-    saveState();
+    saveState(false);
     goHome();
   }
 
@@ -2684,7 +2777,7 @@
     if (!nw || nw.length < 4) { alert('Password must be at least 4 characters'); return; }
     if (nw !== cf) { alert('Passwords do not match'); return; }
     state.adminPass = nw;
-    saveState();
+    saveState(false);
     document.getElementById('sec-current-pass').value = '';
     document.getElementById('sec-new-pass').value = '';
     document.getElementById('sec-confirm-pass').value = '';
@@ -2725,15 +2818,11 @@
     window.history.replaceState({ screen: 'screen-home', dept: activeDept }, '', '#screen-home');
   } catch (e) {}
 
-  populateDeptAndMerchantSelects();
-  renderHeaderAuthBlock();
-  renderHeroCarousel();
-  renderHomeDepartmentsTwoRows();
-  renderBudgetTiers();
-  renderEmeraldDealsZone();
-  renderDiscoverFilterChips();
-  renderDiscoverProducts();
-  updateCartBadges();
+  refreshAllVisibleViews();
+  pullSharedCloudData(false);
+  setInterval(() => {
+    pullSharedCloudData(true);
+  }, 8000);
 </script>
 </body>
 </html>
