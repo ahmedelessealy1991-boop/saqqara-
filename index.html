@@ -25,6 +25,7 @@
       --danger: #dc2626;
       --emerald-banner: #064e3b;
       --deal-crimson: #c81e3a;
+      --whatsapp-green: #16a34a;
     }
 
     * { box-sizing: border-box; font-family: 'Segoe UI', Tahoma, sans-serif; }
@@ -45,6 +46,7 @@
     .fit-btn.orange { background: var(--amzn-orange); border-color: var(--amzn-orange-dark); color: #0f172a; }
     .fit-btn.buy-now { background: var(--amzn-buy-now); border-color: #ff8f00; color: #0f172a; border-radius: 999px; }
     .fit-btn.green { background: var(--success); border-color: #047857; color: #ffffff; }
+    .fit-btn.whatsapp { background: var(--whatsapp-green); border-color: #15803d; color: #ffffff; border-radius: 999px; }
     .fit-btn.blue { background: var(--amzn-blue); border-color: #1558b0; color: #ffffff; }
     .fit-btn.red { background: var(--danger); border-color: #b91c1c; color: #ffffff; }
     .fit-btn.soft-amber { background: #fffbeb; border-color: #f59e0b; color: #92400e; }
@@ -135,12 +137,53 @@
       align-items: center; justify-content: center; flex-shrink: 0;
     }
 
-    .amzn-location-strip {
-      background: #37475a; color: #ffffff; padding: 6px 12px; font-size: 0.78rem;
-      font-weight: 700; cursor: pointer;
+    /* شريط الأقسام الأفقي في سطر واحد مع سكرول يمين وشمال بنفس لون الخلفية */
+    .horizontal-categories-strip {
+      background: var(--amzn-slate);
+      border-top: 1px solid rgba(255, 255, 255, 0.12);
+      padding: 7px 10px;
+      overflow-x: auto;
+      overflow-y: hidden;
+      white-space: nowrap;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: thin;
+      scrollbar-color: rgba(255, 255, 255, 0.3) transparent;
     }
-    .amzn-location-inner {
-      max-width: 1280px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 8px;
+    .horizontal-categories-strip::-webkit-scrollbar {
+      height: 4px;
+    }
+    .horizontal-categories-strip::-webkit-scrollbar-thumb {
+      background: rgba(255, 255, 255, 0.3);
+      border-radius: 999px;
+    }
+    .horizontal-categories-inner {
+      max-width: 1280px;
+      margin: 0 auto;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      min-width: 100%;
+    }
+    .top-cat-pill-btn {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      color: #ffffff;
+      border-radius: 999px;
+      padding: 5px 11px;
+      font-size: 0.75rem;
+      font-weight: 800;
+      cursor: pointer;
+      white-space: nowrap;
+      flex-shrink: 0;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      transition: 0.14s;
+    }
+    .top-cat-pill-btn:hover {
+      background: var(--amzn-orange);
+      border-color: var(--amzn-orange);
+      color: #0f172a;
     }
 
     .home-box {
@@ -306,6 +349,12 @@
       background: #ffe4e6; color: var(--deal-crimson); font-size: 0.66rem; font-weight: 900;
       padding: 2px 6px; border-radius: 4px; display: inline-block; width: fit-content;
     }
+    .condition-badge {
+      font-size: 0.66rem; font-weight: 900; padding: 2px 7px; border-radius: 999px;
+      display: inline-block; width: fit-content;
+    }
+    .condition-badge.new { background: #dcfce7; color: #166534; border: 1px solid #86efac; }
+    .condition-badge.used { background: #fef3c7; color: #92400e; border: 1px solid #fcd34d; }
 
     .discover-section-box {
       width: calc(100% - 16px); max-width: 1280px;
@@ -346,14 +395,17 @@
       box-shadow: 0 2px 6px rgba(0,0,0,0.2);
     }
     .discover-title {
-      font-size: 0.8rem; font-weight: 900; color: #0f172a; line-height: 1.3;
+      font-size: 0.82rem; font-weight: 900; color: #0f172a; line-height: 1.3;
+      display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+    }
+    .discover-info-snippet {
+      font-size: 0.72rem; color: #475569; font-weight: 700; line-height: 1.35;
       display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
     }
     .discover-price-row { display: flex; align-items: center; gap: 5px; flex-wrap: wrap; }
-    .discover-price { font-size: 0.92rem; font-weight: 900; color: #0f172a; }
+    .discover-price { font-size: 0.94rem; font-weight: 900; color: #0f172a; }
     .discount-pct-text { color: var(--deal-crimson); font-size: 0.76rem; font-weight: 900; }
     .old-price-strike { text-decoration: line-through; color: #64748b; font-size: 0.72rem; font-weight: 700; }
-    .social-proof-txt { font-size: 0.68rem; color: #475569; font-weight: 700; }
 
     .amzn-site-footer { width: 100%; margin-top: 12px; text-align: right; color: #ffffff; }
     .back-to-top-bar {
@@ -416,22 +468,41 @@
 
     .amzn-pd-box {
       background: #ffffff; color: #0f172a; border: 1px solid #cbd5e1; border-radius: 12px;
-      padding: 14px; width: 100%; max-width: 720px; text-align: right; max-height: 92vh;
+      padding: 14px; width: 100%; max-width: 820px; text-align: right; max-height: 92vh;
       overflow-y: auto; box-shadow: 0 18px 40px rgba(15, 23, 42, 0.32);
     }
-    .pd-split-top { display: grid; grid-template-columns: 1fr 1.25fr; gap: 12px; align-items: start; }
-    @media (max-width: 480px) { .pd-split-top { grid-template-columns: 1fr; } }
+    .pd-split-top {
+      display: grid;
+      grid-template-columns: 1fr 1.35fr;
+      gap: 14px;
+      align-items: start;
+    }
+    @media (max-width: 560px) {
+      .pd-split-top { grid-template-columns: 1fr; }
+    }
     .amzn-pd-main-img {
-      width: 100%; height: 210px; object-fit: cover; background: #f8fafc;
+      width: 100%; height: 230px; object-fit: cover; background: #f8fafc;
       border: 1px solid #e2e8f0; border-radius: 10px; display: block;
     }
-    .amzn-pd-price-main { font-size: 1.25rem; font-weight: 900; color: #0f172a; }
-    .amzn-pd-buy-panel { background: #f8fafc; border: 1px solid #d5dbdb; border-radius: 10px; padding: 10px; margin-top: 8px; }
-    .amzn-pd-full-btn { width: 100% !important; padding: 8px 10px !important; font-size: 0.8rem !important; }
+    .amzn-pd-price-main { font-size: 1.3rem; font-weight: 900; color: #0f172a; }
+    .amzn-pd-buy-panel {
+      background: #f8fafc; border: 1px solid #d5dbdb; border-radius: 10px;
+      padding: 10px; margin-top: 8px;
+    }
+    .amzn-pd-full-btn { width: 100% !important; padding: 8px 10px !important; font-size: 0.82rem !important; }
     .phone-dial-link {
-      display: inline-flex; align-items: center; gap: 4px; background: #eff6ff;
-      border: 1px solid #93c5fd; color: #1a73e8; font-weight: 900; font-size: 0.76rem;
-      padding: 3px 8px; border-radius: 999px; text-decoration: none; margin-top: 5px; cursor: pointer;
+      display: inline-flex; align-items: center; gap: 5px; background: #eff6ff;
+      border: 1px solid #93c5fd; color: #1a73e8; font-weight: 900; font-size: 0.8rem;
+      padding: 5px 10px; border-radius: 999px; text-decoration: none; margin-top: 6px; cursor: pointer;
+    }
+    .pd-full-divider {
+      border: 0; border-top: 2px solid #cbd5e1; margin: 16px 0 12px; width: 100%;
+    }
+    .similar-products-grid {
+      display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin-top: 8px;
+    }
+    @media (min-width: 640px) {
+      .similar-products-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
     }
 
     .amzn-bottom-nav {
@@ -461,7 +532,7 @@
       padding: 12px; overflow-y: auto; display: flex; flex-direction: column; gap: 6px;
     }
 
-    #admin-modal, #order-modal, #sell-modal, #product-detail-modal, #send-dm-modal, #my-merchant-products-modal {
+    #admin-modal, #order-modal, #sell-modal, #product-detail-modal, #my-merchant-products-modal {
       display: none; position: fixed; inset: 0; background: rgba(15,23,42,0.68);
       z-index: 1150; align-items: center; justify-content: center; padding: 10px;
     }
@@ -495,34 +566,7 @@
     </div>
   </div>
 
-  <!-- نافذة الرسائل الخاصة بين الزبون والتاجر بدون تسجيل -->
-  <div id="send-dm-modal" onclick="if(event.target===this) closeSendDmModal()">
-    <div class="modal-box">
-      <div style="display:flex; justify-content:space-between; align-items:center; border-bottom:1px solid #e2e8f0; padding-bottom:6px;">
-        <h3 style="margin:0; font-size:0.94rem; color:#1a73e8;">🔒 مراسلة خاصة (زبون ↔ تاجر) بدون تسجيل</h3>
-        <button type="button" class="fit-btn" onclick="closeSendDmModal()">✕</button>
-      </div>
-      <div class="info-box" style="margin-top:8px; border-right-color:#1a73e8; font-size:0.74rem;">
-        بدون تسجيل أو حساب: اكتب اسمك واختر الطرف الآخر، والمحادثة خاصة بينكما فقط داخل الموقع.
-      </div>
-      <div style="margin-top:8px;">
-        <label>اسمك (الزبون أو التاجر)</label>
-        <input type="text" id="dm-sender-name" placeholder="اكتب اسمك..." oninput="renderPrivateConversationThread()" />
-      </div>
-      <div style="margin-top:8px;">
-        <label>الطرف الآخر (التاجر أو الزبون)</label>
-        <select id="dm-target-select" onchange="renderPrivateConversationThread()"></select>
-      </div>
-      <div id="dm-private-thread" style="margin-top:8px; max-height:175px; overflow-y:auto; display:flex; flex-direction:column; gap:5px; background:#f8fafc; border:1px solid #e2e8f0; border-radius:8px; padding:7px;"></div>
-      <div style="margin-top:8px;">
-        <label>نص الرسالة</label>
-        <textarea id="dm-message-text" rows="2" placeholder="اكتب رسالتك هنا..." onkeydown="if(event.key==='Enter' && !event.shiftKey){ event.preventDefault(); submitDirectMessage(); }"></textarea>
-      </div>
-      <button type="button" class="fit-btn blue" style="margin-top:8px;" onclick="submitDirectMessage()">📤 إرسال رسالة خاصة</button>
-    </div>
-  </div>
-
-  <!-- نافذة تفاصيل المنتج -->
+  <!-- صفحة/نافذة تفاصيل المنتج -->
   <div id="product-detail-modal" onclick="if(event.target===this) closeProductDetailModal()">
     <div class="amzn-pd-box" id="product-detail-modal-content"></div>
   </div>
@@ -538,6 +582,14 @@
       <div style="display:grid; grid-template-columns:1fr 1fr; gap:6px; margin-top:8px;">
         <div><label>اسم المنتج</label><input type="text" id="sell-modal-name" placeholder="اسم المنتج" /></div>
         <div><label>السعر الأصلي (ج.م)</label><input type="number" id="sell-modal-price" placeholder="مثلاً: 650" oninput="updateSellOfferPreview()" /></div>
+      </div>
+
+      <div style="margin-top:8px;">
+        <label>حالة المنتج</label>
+        <select id="sell-modal-condition">
+          <option value="جديد">✨ جديد</option>
+          <option value="مستعمل">♻️ مستعمل</option>
+        </select>
       </div>
 
       <div class="info-box" style="margin-top:8px; border-right-color:#dc2626;">
@@ -572,7 +624,7 @@
         <div><label>عنوان التاجر / المحل</label><input type="text" id="sell-modal-address" placeholder="مثال: سقارة - شارع الجامع" /></div>
       </div>
 
-      <div style="margin-top:8px;"><label>المواصفات / وصف المنتج</label><textarea id="sell-modal-desc" rows="2" placeholder="اكتب تفاصيل المنتج وحالته..."></textarea></div>
+      <div style="margin-top:8px;"><label>معلومات / وصف المنتج</label><textarea id="sell-modal-desc" rows="2" placeholder="اكتب معلومات المنتج وحالته..."></textarea></div>
       <div style="margin-top:8px;">
         <label>صورة المنتج (اختياري)</label>
         <input type="file" id="sell-modal-file" accept="image/*" capture="environment" onchange="handleSellModalPhoto(event)" />
@@ -590,7 +642,6 @@
         <button type="button" class="fit-btn" onclick="closeSideMenu()">✕</button>
       </div>
       <button type="button" class="fit-btn" onclick="closeSideMenu(); goHome();">🏠 الصفحة الرئيسية</button>
-      <button type="button" class="fit-btn" onclick="closeSideMenu(); openSendDmModal();">🔒 مراسلة خاصة (زبون ↔ تاجر)</button>
       <button type="button" class="fit-btn" onclick="closeSideMenu(); openSeekerRegistration();">📍 بيانات التوصيل</button>
       <button type="button" class="fit-btn" onclick="closeSideMenu(); openMyMerchantProductsModal();">📦 إدارة منتجاتي</button>
       <button type="button" class="fit-btn yellow" onclick="closeSideMenu(); openSellModal('sell');">⚡ أضف منتج</button>
@@ -624,7 +675,7 @@
       <div id="order-disclaimer-banner" class="disclaimer-box">
         <div style="font-weight:900; color:#b91c1c; margin-bottom:4px;">⚠️ إخلاء مسؤولية هام</div>
         <div>
-          تُخلي منصة <strong>saqqara.eg</strong> مسؤوليتها الكاملة عن أي معاملات مالية أو اتفاقات تتم بين المشتري والتاجر، حيث إن المنصة هي <strong>وسيلة لعرض المنتجات فقط</strong>، ويُعد <strong>التاجر هو المسؤول الأول</strong> عن المنتج وحالته ومطابقته للمواصفات.
+          تُخلي منصة <strong>saqqara.eg</strong> مسؤوليتها الكاملة عن أي معاملات مالية أو اتفاقات تتم بين المشتري والتاجر، حيث إن المنصة هي <strong>وسيلة عرض مجانية فقط</strong> لتسهيل البحث ومعرفة التاجر، ويُعد <strong>التاجر هو المسؤول الأول</strong> عن المنتج وحالته ومطابقته للمواصفات.
           <br />
           <strong>تنبيه:</strong> يجب عدم دفع أي مبالغ مالية تحت أي مسمى إلا بعد معاينة المنتج والتأكد من حالته ومطابقته للمطلوب.
         </div>
@@ -679,12 +730,10 @@
       </div>
     </div>
 
-    <div class="amzn-location-strip" onclick="openSeekerRegistration()">
-      <div class="amzn-location-inner">
-        <span id="home-location-label">📍 التوصيل إلى سقارة - البدرشين</span>
-        <span style="color:#febd69; font-weight:800; font-size:0.74rem;">تحديث الموقع ⌄</span>
-      </div>
-    </div>
+    <!-- شريط الأقسام الأفقي في سطر واحد مع سكرول يمين وشمال بنفس لون الخلفية -->
+    <nav class="horizontal-categories-strip" id="top-horizontal-categories-strip" aria-label="أقسام الموقع الأفقية">
+      <div class="horizontal-categories-inner" id="top-horizontal-categories-row"></div>
+    </nav>
 
     <div class="home-box">
       <div class="search-results-container page-container" id="home-search-results"></div>
@@ -893,7 +942,6 @@
         <div id="admin-product-orders-list"></div>
         <div style="display:flex; gap:6px; flex-wrap:wrap; margin-top:4px;">
           <button type="button" class="fit-btn red" onclick="clearAllOrdersAdmin()">🗑️ مسح سجل الطلبات</button>
-          <button type="button" class="fit-btn red" onclick="clearAllMessagesAdmin()">🗑️ مسح سجل الرسائل</button>
         </div>
       </div>
 
@@ -1076,6 +1124,11 @@
       || clean.includes('أخبار') || clean.includes('اخبار') || clean.includes('وظائف') || clean.includes('وظيف');
   }
 
+  function normalizeCondition(cond) {
+    const c = String(cond || '').trim();
+    return c === 'مستعمل' ? 'مستعمل' : 'جديد';
+  }
+
   function createDefaultState() {
     return {
       adminPass: '1234',
@@ -1108,7 +1161,6 @@
       ],
       seeker: { name: '', phone: '', address: '' },
       phoneLogs: [],
-      directMessages: [],
       notifications: [],
       departments: MEGA_STORE_DEPARTMENTS.map(d => ({ ...d })),
       products: [],
@@ -1134,7 +1186,6 @@
     state.settings = Object.assign({}, base.settings, state.settings || {});
     state.seeker = Object.assign({}, base.seeker, state.seeker || {});
     state.phoneLogs = Array.isArray(state.phoneLogs) ? state.phoneLogs : [];
-    state.directMessages = Array.isArray(state.directMessages) ? state.directMessages : [];
     state.notifications = Array.isArray(state.notifications) ? state.notifications : [];
     state.cart = Array.isArray(state.cart) ? state.cart : [];
     state.productOrders = Array.isArray(state.productOrders) ? state.productOrders : [];
@@ -1147,7 +1198,9 @@
       const preset = MEGA_STORE_DEPARTMENTS.find(m => m.key === d.key);
       if (!d.photo) d.photo = (preset && preset.photo) || getDefaultPhotoForDept(d.key);
     });
-    state.products = (Array.isArray(state.products) ? state.products : []).filter(p => p && !isBannedOrRemovedDept(p.dept));
+    state.products = (Array.isArray(state.products) ? state.products : [])
+      .filter(p => p && !isBannedOrRemovedDept(p.dept))
+      .map(p => Object.assign({}, p, { condition: normalizeCondition(p.condition) }));
     if (!Array.isArray(state.promoBanners)) state.promoBanners = base.promoBanners;
   }
 
@@ -1161,7 +1214,6 @@
       departments: state.departments,
       products: state.products,
       productOrders: state.productOrders,
-      directMessages: state.directMessages,
       phoneLogs: state.phoneLogs,
       updatedAt: Date.now()
     };
@@ -1171,9 +1223,7 @@
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(payload)
       });
-    } catch (err) {
-      // يعتمد على النسخة المحلية في حال عدم توفر اتصال مؤقت
-    }
+    } catch (err) {}
   }
 
   function saveState(syncCloud = true) {
@@ -1186,6 +1236,7 @@
   function refreshAllVisibleViews() {
     populateDeptAndMerchantSelects();
     renderHeaderAuthBlock();
+    renderTopHorizontalCategoriesStrip();
     renderHeroCarousel();
     renderHomeDepartmentsTwoRows();
     renderBudgetTiers();
@@ -1196,7 +1247,6 @@
     if (document.getElementById('screen-store')?.classList.contains('active')) renderStoreDepartment();
     if (document.getElementById('screen-cart')?.classList.contains('active')) renderCartScreen();
     if (document.getElementById('screen-admin')?.classList.contains('active')) renderAdminDashboard();
-    if (document.getElementById('send-dm-modal')?.style.display === 'flex') renderPrivateConversationThread();
     if (document.getElementById('my-merchant-products-modal')?.style.display === 'flex') renderMyMerchantProductsList();
     renderSearchResults();
   }
@@ -1217,7 +1267,6 @@
       if (Array.isArray(remote.departments) && remote.departments.length) state.departments = remote.departments;
       if (Array.isArray(remote.products)) state.products = remote.products;
       if (Array.isArray(remote.productOrders)) state.productOrders = remote.productOrders;
-      if (Array.isArray(remote.directMessages)) state.directMessages = remote.directMessages;
       if (Array.isArray(remote.phoneLogs)) state.phoneLogs = remote.phoneLogs;
 
       sanitizeStateShape();
@@ -1236,9 +1285,7 @@
           });
         }
       }
-    } catch (err) {
-      // تجاهل أخطاء الشبكة العابرة
-    } finally {
+    } catch (err) {} finally {
       isSyncingFromCloud = false;
     }
   }
@@ -1249,12 +1296,6 @@
     document.querySelectorAll('.pyramid-brand .brand-text-wrap > span:first-child').forEach(el => {
       el.textContent = siteName;
     });
-    const locEl = document.getElementById('home-location-label');
-    if (locEl) {
-      locEl.innerText = state.seeker?.address
-        ? `📍 التوصيل إلى ${state.seeker.address}`
-        : `📍 ${state.settings?.defaultLocation || 'التوصيل إلى سقارة - البدرشين'}`;
-    }
     const dealsH = document.getElementById('deals-zone-heading');
     const dealsS = document.getElementById('deals-zone-sub');
     if (dealsH) dealsH.innerText = state.settings?.dealsHeading || 'عروض حصرية عند تجار سقارة';
@@ -1281,7 +1322,7 @@
 
   function closeAllOverlaysIfAny() {
     let closedAny = false;
-    ['product-detail-modal', 'sell-modal', 'order-modal', 'send-dm-modal', 'my-merchant-products-modal', 'admin-modal', 'menu-drawer-overlay'].forEach(id => {
+    ['product-detail-modal', 'sell-modal', 'order-modal', 'my-merchant-products-modal', 'admin-modal', 'menu-drawer-overlay'].forEach(id => {
       const el = document.getElementById(id);
       if (el && el.style.display && el.style.display !== 'none') {
         el.style.display = 'none';
@@ -1432,12 +1473,11 @@
               <button type="button" class="footer-link-btn" onclick="openMyMerchantProductsModal()">إدارة منتجاتي</button>
             </div>
             <div style="display:flex; flex-direction:column; gap:8px;">
-              <button type="button" class="footer-link-btn" onclick="openSendDmModal()">رسائل خاصة (زبون ↔ تاجر)</button>
               <button type="button" class="footer-link-btn" onclick="navigateToDepartment('${escapeHtml(activeDept)}')">تصفح الأقسام</button>
+              <button type="button" class="footer-link-btn" onclick="goHome()">الصفحة الرئيسية</button>
             </div>
             <div style="display:flex; flex-direction:column; gap:8px;">
               <button type="button" class="footer-link-btn" onclick="openAdminModal()">لوحة الإدارة والإعلانات</button>
-              <button type="button" class="footer-link-btn" onclick="goHome()">الصفحة الرئيسية</button>
             </div>
           </div>
         </div>
@@ -1480,59 +1520,6 @@
     if (box) box.style.display = 'none';
   }
 
-  function normalizePartyName(name) {
-    return String(name || '').trim().toLowerCase();
-  }
-
-  function getMyActiveIdentityForMessages() {
-    const inp = document.getElementById('dm-sender-name');
-    if (inp && inp.value.trim()) return inp.value.trim();
-    return (state.seeker?.name || '').trim() || '';
-  }
-
-  function getVisiblePrivateMessagesForPair(myName, otherParty) {
-    const meNorm = normalizePartyName(myName);
-    const otherNorm = normalizePartyName(otherParty);
-    if (!meNorm || !otherNorm) return [];
-    return state.directMessages.filter(m => {
-      const a = normalizePartyName(m.senderName);
-      const b = normalizePartyName(m.recipientName);
-      return (a === meNorm && b === otherNorm) || (a === otherNorm && b === meNorm);
-    });
-  }
-
-  function renderPrivateConversationThread() {
-    const threadEl = document.getElementById('dm-private-thread');
-    if (!threadEl) return;
-    const myName = getMyActiveIdentityForMessages();
-    const targetVal = document.getElementById('dm-target-select')?.value || '';
-    const otherParty = targetVal.includes(':') ? targetVal.split(':').slice(1).join(':') : '';
-
-    if (!myName) {
-      threadEl.innerHTML = `<div style="font-size:0.72rem; color:#475569; text-align:center;">اكتب اسمك بالأعلى لعرض محادثتك الخاصة مع الطرف الآخر دون تسجيل.</div>`;
-      return;
-    }
-
-    const msgs = getVisiblePrivateMessagesForPair(myName, otherParty);
-    if (!msgs.length) {
-      threadEl.innerHTML = `<div style="font-size:0.72rem; color:#64748b; text-align:center;">لا توجد رسائل سابقة بينك وبين «${escapeHtml(otherParty)}». ابدأ المراسلة الخاصة الآن.</div>`;
-      return;
-    }
-
-    threadEl.innerHTML = msgs.map(m => {
-      const isMine = normalizePartyName(m.senderName) === normalizePartyName(myName);
-      return `
-        <div style="background:${isMine ? '#eff6ff' : '#ffffff'}; border:1px solid ${isMine ? '#bfdbfe' : '#e2e8f0'}; border-radius:8px; padding:6px 8px; font-size:0.74rem;">
-          <div style="display:flex; justify-content:space-between; font-weight:800; color:#0f172a;">
-            <span>${isMine ? 'أنت (' + escapeHtml(m.senderName) + ')' : escapeHtml(m.senderName)}</span>
-            <span style="font-size:0.65rem; color:#64748b;">${escapeHtml(m.time)}</span>
-          </div>
-          <div style="margin-top:3px; color:#1e293b; white-space:pre-line;">${escapeHtml(m.text)}</div>
-        </div>
-      `;
-    }).join('');
-  }
-
   function renderTopHeaderDropdown() {
     const box = document.getElementById('header-top-dropdown');
     if (!box) return;
@@ -1564,114 +1551,15 @@
           `).join('')
         }
       `;
-    } else if (activeHeaderDropdownType === 'msg') {
-      const currentActor = (state.seeker?.name || '').trim();
-      const actorNorm = normalizePartyName(currentActor);
-      const myPrivateMsgs = actorNorm
-        ? state.directMessages.filter(m => normalizePartyName(m.senderName) === actorNorm || normalizePartyName(m.recipientName) === actorNorm)
-        : [];
-
-      box.innerHTML = `
-        <div style="display:flex; justify-content:space-between; align-items:center; border-bottom:1px solid #e2e8f0; padding-bottom:6px; margin-bottom:6px;">
-          <strong style="font-size:0.84rem; color:#1a73e8;">🔒 رسائلي الخاصة (${myPrivateMsgs.length})</strong>
-          <div style="display:flex; gap:4px;">
-            <button type="button" class="fit-btn blue" onclick="closeTopHeaderDropdown(); openSendDmModal();">+ رسالة خاصة</button>
-            <button type="button" class="fit-btn" onclick="closeTopHeaderDropdown()">✕</button>
-          </div>
-        </div>
-        ${!actorNorm
-          ? `<div style="font-size:0.75rem; color:#475569; padding:8px 4px; text-align:center;">
-               مراسلة خاصة بين الزبون والتاجر بدون تسجيل. اضغط <strong>+ رسالة خاصة</strong> واكتب اسمك للتواصل فوراً.
-             </div>`
-          : (myPrivateMsgs.length === 0
-            ? `<div style="font-size:0.76rem; color:#64748b; padding:10px 4px; text-align:center;">لا توجد رسائل خاصة باسم «${escapeHtml(currentActor)}» حتى الآن.</div>`
-            : myPrivateMsgs.map(m => {
-              const otherName = normalizePartyName(m.senderName) === actorNorm ? m.recipientName : m.senderName;
-              return `
-                <div class="header-pop-item" data-other="${escapeHtml(otherName)}" onclick="closeTopHeaderDropdown(); openSendDmModal(this.dataset.other)">
-                  <div style="display:flex; justify-content:space-between; font-size:0.74rem;">
-                    <strong>محادثة خاصة مع: ${escapeHtml(otherName)}</strong>
-                    <span style="color:#047857; font-weight:800;">${normalizePartyName(m.senderName) === actorNorm ? 'أنت أرسلت' : 'وصلك'}</span>
-                  </div>
-                  <div style="font-size:0.78rem; color:#0f172a; margin-top:3px;">${escapeHtml(m.text)}</div>
-                  <div style="font-size:0.66rem; color:#64748b; margin-top:2px;">${escapeHtml(m.time)} • اضغط للرد</div>
-                </div>
-              `;
-            }).join('')
-          )
-        }
-      `;
+      box.style.display = 'block';
+    } else {
+      box.style.display = 'none';
     }
-    box.style.display = 'block';
-  }
-
-  function openSendDmModal(prefillRecipientName = '') {
-    const sel = document.getElementById('dm-target-select');
-    const options = [];
-    const sellers = [...new Set(state.products.map(p => p.sellerName).filter(Boolean))];
-    sellers.forEach(s => options.push(`<option value="seller:${escapeHtml(s)}">🛍️ التاجر: ${escapeHtml(s)}</option>`));
-    state.productOrders.forEach(o => {
-      if (o.buyerName && !sellers.includes(o.buyerName)) {
-        options.push(`<option value="buyer:${escapeHtml(o.buyerName)}">👤 زبون: ${escapeHtml(o.buyerName)}</option>`);
-      }
-    });
-    sel.innerHTML = options.length
-      ? options.join('')
-      : `<option value="seller:تاجر">🛍️ لا يوجد تجار مسجلون بعد</option>`;
-
-    if (prefillRecipientName) {
-      const matchOpt = Array.from(sel.options).find(o => o.value.endsWith(':' + prefillRecipientName));
-      if (matchOpt) sel.value = matchOpt.value;
-    }
-
-    const senderInp = document.getElementById('dm-sender-name');
-    if (senderInp && !senderInp.value.trim()) {
-      senderInp.value = state.seeker?.name || '';
-    }
-    document.getElementById('dm-message-text').value = '';
-    renderPrivateConversationThread();
-    document.getElementById('send-dm-modal').style.display = 'flex';
-  }
-
-  function closeSendDmModal() { document.getElementById('send-dm-modal').style.display = 'none'; }
-
-  function submitDirectMessage() {
-    const targetVal = document.getElementById('dm-target-select').value;
-    const senderName = (document.getElementById('dm-sender-name').value || '').trim();
-    const text = (document.getElementById('dm-message-text').value || '').trim();
-    if (!senderName) { alert('اكتب اسمك أولاً'); return; }
-    if (!text) { alert('اكتب نص الرسالة أولاً'); return; }
-
-    const recipientName = targetVal.includes(':') ? targetVal.split(':').slice(1).join(':') : '';
-    if (!recipientName || recipientName === 'لا يوجد تجار مسجلون بعد') {
-      alert('اختر التاجر أو الطرف المراد مراسلته');
-      return;
-    }
-
-    if (!state.seeker) state.seeker = { name: senderName, phone: '', address: '' };
-    else state.seeker.name = senderName;
-
-    state.directMessages.unshift({
-      id: 'dm_' + Date.now(),
-      senderName,
-      recipientName,
-      text,
-      time: new Date().toLocaleTimeString('ar-EG', { hour: '2-digit', minute: '2-digit' })
-    });
-    saveState();
-    document.getElementById('dm-message-text').value = '';
-    renderPrivateConversationThread();
-    renderHeaderAuthBlock();
-    triggerCustomerNotification('🔒 تم إرسال رسالتك الخاصة', `إلى ${recipientName}`);
   }
 
   function renderHeaderAuthBlock() {
     const areas = ['header-auth-area', 'seeker-header-auth-area', 'store-header-auth-area', 'cart-header-auth-area'];
     const unreadCount = state.notifications.filter(n => !n.read).length;
-    const actorNorm = normalizePartyName(state.seeker?.name || '');
-    const myMsgCount = actorNorm
-      ? state.directMessages.filter(m => normalizePartyName(m.senderName) === actorNorm || normalizePartyName(m.recipientName) === actorNorm).length
-      : 0;
 
     areas.forEach((id) => {
       const area = document.getElementById(id);
@@ -1684,13 +1572,6 @@
           </span>
           <span class="header-labeled-text">اشعارات</span>
         </button>
-        <button type="button" class="header-labeled-btn" onclick="toggleTopHeaderDropdown('msg', event)" title="الرسايل الخاصة">
-          <span class="header-labeled-icon-wrap">
-            <span>💬</span>
-            ${myMsgCount > 0 ? `<span class="header-mini-badge" style="background:#1a73e8;">${myMsgCount}</span>` : ''}
-          </span>
-          <span class="header-labeled-text">الرسايل</span>
-        </button>
       `;
     });
 
@@ -1700,6 +1581,18 @@
 
   function getEnabledDepartments() {
     return state.departments.filter(d => d.enabled !== false && !isBannedOrRemovedDept(d.key) && !isBannedOrRemovedDept(d.label));
+  }
+
+  function renderTopHorizontalCategoriesStrip() {
+    const row = document.getElementById('top-horizontal-categories-row');
+    if (!row) return;
+    const enabled = getEnabledDepartments();
+    row.innerHTML = enabled.map(d => `
+      <button type="button" class="top-cat-pill-btn" onclick="navigateToDepartment('${escapeHtml(d.key)}')">
+        <span>${escapeHtml(d.icon || '🏷️')}</span>
+        <span>${escapeHtml(d.label)}</span>
+      </button>
+    `).join('');
   }
 
   function triggerCustomerNotification(title, body) {
@@ -1847,6 +1740,35 @@
     }
   }
 
+  function renderProductCardHtml(p, options = {}) {
+    const pr = getProductPricingInfo(p);
+    const cond = normalizeCondition(p.condition);
+    const condClass = cond === 'مستعمل' ? 'used' : 'new';
+    const condIcon = cond === 'مستعمل' ? '♻️' : '✨';
+    const infoText = (p.desc || p.dept || '').trim();
+    const showPlus = options.showPlus !== false;
+
+    return `
+      <div class="discover-card" onclick="openProductDetailModal('${escapeHtml(p.id)}')">
+        <div class="discover-img-box">
+          <img src="${p.photo || getDefaultPhotoForDept(p.dept)}" alt="${escapeHtml(p.name)}" />
+          ${showPlus ? `<button type="button" class="discover-plus-btn" title="أضف للسلة" onclick="event.stopPropagation(); addToCart('${escapeHtml(p.id)}')">+</button>` : ''}
+        </div>
+        <div class="discover-title">${escapeHtml(p.name)}</div>
+        ${infoText ? `<div class="discover-info-snippet">${escapeHtml(infoText)}</div>` : ''}
+        <div style="display:flex; align-items:center; gap:5px; flex-wrap:wrap;">
+          <span class="condition-badge ${condClass}">${condIcon} ${escapeHtml(cond)}</span>
+          ${pr.isOfferActive ? `<span class="emerald-offer-tag">عرض حصري</span>` : ''}
+        </div>
+        <div class="discover-price-row">
+          <span class="discover-price">${pr.currentPrice} ج.م</span>
+          ${pr.isOfferActive ? `<span class="discount-pct-text">-${pr.discountPercent}%</span>` : ''}
+          ${pr.isOfferActive ? `<span class="old-price-strike">${pr.originalPrice} ج.م</span>` : ''}
+        </div>
+      </div>
+    `;
+  }
+
   function renderEmeraldDealsZone() {
     const row = document.getElementById('emerald-deals-row');
     if (!row) return;
@@ -1859,22 +1781,24 @@
 
     row.innerHTML = sourceList.map(p => {
       const pr = getProductPricingInfo(p);
-      const merchantLabel = p.shopName ? `${p.shopName} (${p.sellerName || ''})` : (p.sellerName || '');
+      const cond = normalizeCondition(p.condition);
+      const condClass = cond === 'مستعمل' ? 'used' : 'new';
+      const infoText = (p.desc || p.dept || '').trim();
       return `
         <div class="emerald-deal-card" onclick="openProductDetailModal('${escapeHtml(p.id)}')">
           <div class="emerald-deal-img-wrap">
             <img src="${p.photo || getDefaultPhotoForDept(p.dept)}" alt="${escapeHtml(p.name)}" />
           </div>
           <div class="emerald-deal-title">${escapeHtml(p.name)}</div>
+          ${infoText ? `<div class="discover-info-snippet">${escapeHtml(infoText)}</div>` : ''}
           <div style="display:flex; align-items:center; gap:4px; flex-wrap:wrap;">
+            <span class="condition-badge ${condClass}">${escapeHtml(cond)}</span>
             ${pr.isOfferActive ? `<span class="crimson-tag">خصم ${pr.discountPercent}%</span>` : ''}
-            <span class="emerald-offer-tag">عرض حصري</span>
           </div>
           <div style="font-size:0.88rem; font-weight:900; color:#0f172a;">
             ${pr.currentPrice} ج.م
             ${pr.isOfferActive ? `<span class="old-price-strike">${pr.originalPrice} ج.م</span>` : ''}
           </div>
-          <div style="font-size:0.7rem; font-weight:800; color:#047857;">🏪 ${escapeHtml(merchantLabel)}</div>
         </div>
       `;
     }).join('');
@@ -1883,7 +1807,7 @@
   function renderDiscoverFilterChips() {
     const chipsBox = document.getElementById('discover-filter-chips');
     if (!chipsBox) return;
-    const filters = ['الكل', 'أقل من 100 جنيه', '100 - 500 جنيه', 'عروض وخصومات'];
+    const filters = ['الكل', 'جديد', 'مستعمل', 'أقل من 100 جنيه', '100 - 500 جنيه', 'عروض وخصومات'];
     chipsBox.innerHTML = filters.map(f => `
       <button type="button" class="discover-chip-btn ${activeDiscoverFilter === f ? 'active' : ''}" onclick="setDiscoverFilter('${escapeHtml(f)}')">
         ${escapeHtml(f)}
@@ -1908,6 +1832,10 @@
 
     if (activeBudgetMax) {
       list = list.filter(p => getProductPricingInfo(p).currentPrice <= activeBudgetMax);
+    } else if (activeDiscoverFilter === 'جديد') {
+      list = list.filter(p => normalizeCondition(p.condition) === 'جديد');
+    } else if (activeDiscoverFilter === 'مستعمل') {
+      list = list.filter(p => normalizeCondition(p.condition) === 'مستعمل');
     } else if (activeDiscoverFilter === 'أقل من 100 جنيه') {
       list = list.filter(p => getProductPricingInfo(p).currentPrice < 100);
     } else if (activeDiscoverFilter === '100 - 500 جنيه') {
@@ -1926,27 +1854,7 @@
       return;
     }
 
-    grid.innerHTML = list.map(p => {
-      const pr = getProductPricingInfo(p);
-      const merchantLabel = p.shopName ? `${p.shopName} (${p.sellerName || ''})` : (p.sellerName || '');
-      return `
-        <div class="discover-card" onclick="openProductDetailModal('${escapeHtml(p.id)}')">
-          <div class="discover-img-box">
-            <img src="${p.photo || getDefaultPhotoForDept(p.dept)}" alt="${escapeHtml(p.name)}" />
-            <button type="button" class="discover-plus-btn" title="أضف للسلة" onclick="event.stopPropagation(); addToCart('${escapeHtml(p.id)}')">+</button>
-          </div>
-          <div class="discover-title">${escapeHtml(p.name)}</div>
-          <div class="discover-price-row">
-            <span class="discover-price">${pr.currentPrice} ج.م</span>
-            ${pr.isOfferActive ? `<span class="discount-pct-text">-${pr.discountPercent}%</span>` : ''}
-            ${pr.isOfferActive ? `<span class="old-price-strike">${pr.originalPrice} ج.م</span>` : ''}
-          </div>
-          ${pr.isOfferActive ? `<span class="emerald-offer-tag">عرض حصري</span>` : ''}
-          <div class="social-proof-txt">🏪 ${escapeHtml(merchantLabel)}</div>
-          ${p.sellerAddress ? `<div class="social-proof-txt">📍 ${escapeHtml(p.sellerAddress)}</div>` : ''}
-        </div>
-      `;
-    }).join('');
+    grid.innerHTML = list.map(p => renderProductCardHtml(p, { showPlus: true })).join('');
   }
 
   function populateDeptAndMerchantSelects() {
@@ -1983,6 +1891,7 @@
       document.getElementById('sell-modal-phone').value = state.seeker.phone || '';
       document.getElementById('sell-modal-address').value = state.seeker.address || '';
     }
+    document.getElementById('sell-modal-condition').value = 'جديد';
     document.getElementById('sell-has-offer').checked = false;
     document.getElementById('sell-discount-amount').value = '';
     document.getElementById('sell-offer-duration').value = '48';
@@ -2040,6 +1949,7 @@
     const dept = document.getElementById('sell-modal-dept').value;
     const name = document.getElementById('sell-modal-name').value.trim();
     const rawOriginalPrice = Number(document.getElementById('sell-modal-price').value.trim());
+    const condition = normalizeCondition(document.getElementById('sell-modal-condition').value);
     const sellerName = document.getElementById('sell-modal-owner').value.trim();
     const shopName = document.getElementById('sell-modal-shop').value.trim();
     const sellerPhone = document.getElementById('sell-modal-phone').value.trim();
@@ -2078,7 +1988,7 @@
     }
 
     const newItem = {
-      id: 'item_' + Date.now(), dept, sellerName, shopName, sellerPhone, sellerAddress,
+      id: 'item_' + Date.now(), dept, condition, sellerName, shopName, sellerPhone, sellerAddress,
       name, price: finalPrice, originalPrice, discountAmount, offerEndsAt, available, desc,
       photo: sellModalPhotoData || getDefaultPhotoForDept(dept)
     };
@@ -2101,25 +2011,50 @@
     pushNotification({
       icon: '⚡',
       title: `تم نشر «${name}» فوراً`,
-      sub: `${shopName || sellerName} • ${dept}`,
+      sub: `${shopName || sellerName} • ${condition} • ${dept}`,
       targetType: 'product',
       targetId: newItem.id
     });
     triggerCustomerNotification('⚡ تم نشر المنتج فوراً', `«${name}» أصبح متاحاً للجميع الآن.`);
   }
 
+  function formatWhatsAppUrl(phone, productName) {
+    let digits = String(phone || '').replace(/\D/g, '');
+    if (!digits) return '';
+    if (digits.startsWith('01') && digits.length === 11) {
+      digits = '20' + digits;
+    } else if (digits.startsWith('00')) {
+      digits = digits.slice(2);
+    }
+    const msg = encodeURIComponent(`مرحباً، أستفسر عن المنتج: ${productName || ''} على منصة saqqara.eg`);
+    return `https://wa.me/${digits}?text=${msg}`;
+  }
+
+  function getSimilarProducts(currentProd) {
+    const others = state.products.filter(p => p.id !== currentProd.id);
+    if (!others.length) return [];
+
+    const sameDept = others.filter(p => p.dept === currentProd.dept);
+    const sameCond = others.filter(p => p.dept !== currentProd.dept && normalizeCondition(p.condition) === normalizeCondition(currentProd.condition));
+    const rest = others.filter(p => p.dept !== currentProd.dept && normalizeCondition(p.condition) !== normalizeCondition(currentProd.condition));
+
+    return [...sameDept, ...sameCond, ...rest].slice(0, 6);
+  }
+
   function openProductDetailModal(productId) {
     const prod = state.products.find(p => p.id === productId);
     if (!prod) return;
+
     const sellerName = prod.sellerName || 'تاجر';
-    const shopName = (prod.shopName || '').trim();
+    const shopName = (prod.shopName || '').trim() || sellerName;
     const sellerPhone = (prod.sellerPhone || '').trim();
     const sellerAddress = (prod.sellerAddress || '').trim();
+    const cond = normalizeCondition(prod.condition);
+    const condClass = cond === 'مستعمل' ? 'used' : 'new';
     const pricing = getProductPricingInfo(prod);
     const isAvailable = (prod.available !== false);
-
-    const modalEl = document.getElementById('product-detail-modal');
-    modalEl.dataset.currentSeller = sellerName;
+    const waUrl = formatWhatsAppUrl(sellerPhone, prod.name);
+    const similarList = getSimilarProducts(prod);
 
     const primaryActionHtml = isAvailable
       ? `
@@ -2128,46 +2063,80 @@
       `
       : `<button type="button" class="fit-btn soft-amber amzn-pd-full-btn" onclick="reserveUnavailableProduct('${escapeHtml(prod.id)}')">🔔 احجزه فور توفره</button>`;
 
+    const similarHtml = similarList.length
+      ? `<div class="similar-products-grid">${similarList.map(sp => renderProductCardHtml(sp, { showPlus: false })).join('')}</div>`
+      : `<div class="info-box" style="text-align:center; color:#64748b;">لا توجد منتجات مشابهة مضافة حالياً.</div>`;
+
     document.getElementById('product-detail-modal-content').innerHTML = `
       <div style="display:flex; justify-content:space-between; align-items:center; border-bottom:1px solid #e2e8f0; padding-bottom:6px; margin-bottom:10px;">
-        <span style="color:#0f172a; font-weight:900; font-size:0.88rem;">تفاصيل المنتج</span>
+        <span style="color:#0f172a; font-weight:900; font-size:0.9rem;">صفحة تفاصيل المنتج</span>
         <button type="button" class="fit-btn" onclick="closeProductDetailModal()">✕</button>
       </div>
 
       <div class="pd-split-top">
         <div>
           <img class="amzn-pd-main-img" src="${prod.photo || getDefaultPhotoForDept(prod.dept)}" alt="${escapeHtml(prod.name)}" />
-          ${pricing.isOfferActive ? `<div style="margin-top:6px;"><span class="crimson-tag">🔥 خصم ${pricing.discountPercent}% • عرض نشط</span></div>` : ''}
+          <div style="display:flex; gap:6px; flex-wrap:wrap; margin-top:8px;">
+            <span class="condition-badge ${condClass}">الحالة: ${escapeHtml(cond)}</span>
+            ${pricing.isOfferActive ? `<span class="crimson-tag">🔥 خصم ${pricing.discountPercent}%</span>` : ''}
+          </div>
         </div>
+
         <div>
-          <h3 style="margin:0 0 4px; font-size:1rem; font-weight:900; color:#0f172a;">${escapeHtml(prod.name)}</h3>
+          <h3 style="margin:0 0 4px; font-size:1.05rem; font-weight:900; color:#0f172a;">${escapeHtml(prod.name)}</h3>
+          <div style="font-size:0.74rem; color:#64748b; font-weight:700;">القسم: ${escapeHtml(prod.dept || '')}</div>
+
           <div style="margin:6px 0; display:flex; align-items:baseline; gap:6px; flex-wrap:wrap;">
             <span class="amzn-pd-price-main">${pricing.currentPrice} ج.م</span>
             ${pricing.isOfferActive ? `<span class="old-price-strike">${pricing.originalPrice} ج.م</span>` : ''}
           </div>
+
           <div style="font-size:0.76rem; color:${isAvailable ? '#059669' : '#dc2626'}; font-weight:800;">
             ${isAvailable ? '✅ متاح الآن' : '⏳ غير متاح حالياً'}
           </div>
-          ${prod.desc ? `<div style="font-size:0.78rem; color:#334155; margin-top:6px; line-height:1.45; white-space:pre-line;">${escapeHtml(prod.desc)}</div>` : ''}
+
+          ${prod.desc ? `
+            <div style="background:#f8fafc; border:1px solid #e2e8f0; border-radius:8px; padding:8px; margin-top:7px; font-size:0.8rem; color:#1e293b; line-height:1.45; white-space:pre-line;">
+              ${escapeHtml(prod.desc)}
+            </div>
+          ` : ''}
 
           <div class="amzn-pd-buy-panel">
-            <div style="font-size:0.76rem; color:#0f172a; font-weight:800;">👤 التاجر: <span>${escapeHtml(sellerName)}</span></div>
-            ${shopName ? `<div style="font-size:0.76rem; color:#047857; font-weight:800; margin-top:3px;">🏪 المحل: <span>${escapeHtml(shopName)}</span></div>` : ''}
-            ${sellerAddress ? `<div style="font-size:0.74rem; color:#334155; font-weight:700; margin-top:3px;">📍 العنوان: <span>${escapeHtml(sellerAddress)}</span></div>` : ''}
+            <div style="font-size:0.78rem; color:#0f172a; font-weight:800;">👤 التاجر: <span>${escapeHtml(sellerName)}</span></div>
+            <div style="font-size:0.78rem; color:#047857; font-weight:800; margin-top:3px;">🏪 المحل: <span>${escapeHtml(shopName)}</span></div>
+            ${sellerAddress ? `<div style="font-size:0.76rem; color:#334155; font-weight:700; margin-top:3px;">📍 العنوان: <span>${escapeHtml(sellerAddress)}</span></div>` : ''}
+
             ${sellerPhone ? `
-              <button type="button" class="phone-dial-link" dir="ltr" onclick="window.location.href='tel:' + encodeURIComponent('${escapeHtml(sellerPhone)}')">
-                <span>📞</span><span>${escapeHtml(sellerPhone)}</span>
-              </button>
+              <div style="display:flex; gap:6px; flex-wrap:wrap; align-items:center; margin-top:7px;">
+                <a class="phone-dial-link" dir="ltr" href="tel:${escapeHtml(sellerPhone)}">
+                  <span>📞</span><span>${escapeHtml(sellerPhone)}</span>
+                </a>
+                ${waUrl ? `
+                  <a class="fit-btn whatsapp" href="${waUrl}" target="_blank" rel="noopener noreferrer">
+                    <span>💬</span><span>تواصل واتساب</span>
+                  </a>
+                ` : ''}
+              </div>
             ` : ''}
-            <div style="display:flex; flex-direction:column; gap:6px; margin-top:8px;">
+
+            <div style="display:flex; flex-direction:column; gap:6px; margin-top:10px;">
               ${primaryActionHtml}
-              <button type="button" class="fit-btn blue amzn-pd-full-btn" onclick="const s = document.getElementById('product-detail-modal').dataset.currentSeller; closeProductDetailModal(); openSendDmModal(s);">💬 مراسلة خاصة (بدون تسجيل)</button>
             </div>
           </div>
         </div>
       </div>
+
+      <hr class="pd-full-divider" />
+
+      <div>
+        <div style="font-size:0.95rem; font-weight:900; color:#0f172a; margin-bottom:4px;">✨ اقتراحات مشابهة لهذا المنتج</div>
+        ${similarHtml}
+      </div>
     `;
+
+    const modalEl = document.getElementById('product-detail-modal');
     modalEl.style.display = 'flex';
+    modalEl.scrollTop = 0;
   }
 
   function closeProductDetailModal() { document.getElementById('product-detail-modal').style.display = 'none'; }
@@ -2249,7 +2218,7 @@
         </div>
       `).join('')}
       <div class="disclaimer-box">
-        <strong>تنويه:</strong> المنصة وسيلة عرض فقط، والتاجر مسؤول عن المنتج، ولا يُدفع أي مبلغ إلا بعد التأكد من حالة المنتج ومطابقته للمطلوب.
+        <strong>تنويه:</strong> المنصة وسيلة عرض مجانية فقط، والتاجر مسؤول عن المنتج، ولا يُدفع أي مبلغ إلا بعد التأكد من حالة المنتج ومطابقته للمطلوب.
       </div>
       <div class="info-box" style="margin-top:6px;">
         <div style="font-weight:800;">الإجمالي: <span style="color:#059669;">${sum} ج.م</span></div>
@@ -2306,6 +2275,7 @@
         || (p.shopName || '').toLowerCase().includes(q)
         || (p.sellerAddress || '').toLowerCase().includes(q)
         || (p.dept || '').toLowerCase().includes(q)
+        || (p.condition || '').toLowerCase().includes(q)
         || (p.desc || '').toLowerCase().includes(q);
       return matchMerchant && matchQuery;
     });
@@ -2321,18 +2291,7 @@
         <button type="button" class="fit-btn" onclick="goHome()">عرض الكل ✕</button>
       </div>
       <div class="discover-grid">
-        ${prods.map(p => {
-          const pr = getProductPricingInfo(p);
-          const merchantLabel = p.shopName ? `${p.shopName} (${p.sellerName || ''})` : (p.sellerName || '');
-          return `
-            <div class="discover-card" onclick="openProductDetailModal('${escapeHtml(p.id)}')">
-              <div class="discover-img-box"><img src="${p.photo || getDefaultPhotoForDept(p.dept)}" alt="${escapeHtml(p.name)}" /></div>
-              <div class="discover-title">${escapeHtml(p.name)}</div>
-              <div class="discover-price">${pr.currentPrice} ج.م</div>
-              <div class="social-proof-txt">🏪 ${escapeHtml(merchantLabel)}</div>
-            </div>
-          `;
-        }).join('')}
+        ${prods.map(p => renderProductCardHtml(p, { showPlus: true })).join('')}
       </div>
     `;
   }
@@ -2345,6 +2304,7 @@
     renderHeaderAuthBlock();
     if (screenId === 'screen-home') {
       populateDeptAndMerchantSelects();
+      renderTopHorizontalCategoriesStrip();
       renderHeroCarousel();
       renderHomeDepartmentsTwoRows();
       renderBudgetTiers();
@@ -2410,21 +2370,7 @@
       return;
     }
 
-    grid.innerHTML = filtered.map(p => {
-      const pr = getProductPricingInfo(p);
-      const merchantLabel = p.shopName ? `${p.shopName} (${p.sellerName || ''})` : (p.sellerName || '');
-      return `
-        <div class="discover-card" onclick="openProductDetailModal('${escapeHtml(p.id)}')">
-          <div class="discover-img-box">
-            <img src="${p.photo || getDefaultPhotoForDept(p.dept)}" alt="${escapeHtml(p.name)}" />
-            <button type="button" class="discover-plus-btn" onclick="event.stopPropagation(); addToCart('${escapeHtml(p.id)}')">+</button>
-          </div>
-          <div class="discover-title">${escapeHtml(p.name)}</div>
-          <div class="discover-price">${pr.currentPrice} ج.م</div>
-          <div class="social-proof-txt">🏪 ${escapeHtml(merchantLabel)}</div>
-        </div>
-      `;
-    }).join('');
+    grid.innerHTML = filtered.map(p => renderProductCardHtml(p, { showPlus: true })).join('');
   }
 
   function openOrderModal(productId) {
@@ -2436,7 +2382,7 @@
     document.getElementById('order-disclaimer-banner').style.display = 'block';
     document.getElementById('order-form-fields-wrap').style.display = 'none';
     document.getElementById('order-modal-product-info').innerHTML = `
-      <div><strong>${escapeHtml(prod.name)}</strong></div>
+      <div><strong>${escapeHtml(prod.name)}</strong> (${escapeHtml(normalizeCondition(prod.condition))})</div>
       <div>السعر: <strong>${pricing.currentPrice} ج.م</strong> • التاجر: <strong>${escapeHtml(prod.sellerName || '')}</strong></div>
     `;
     document.getElementById('order-qty').value = '1';
@@ -2518,7 +2464,7 @@
       return `
         <div class="admin-control-row">
           <div>
-            <strong>${escapeHtml(p.name)}</strong> — <strong>${p.price} ج.م</strong>
+            <strong>${escapeHtml(p.name)}</strong> (${escapeHtml(normalizeCondition(p.condition))}) — <strong>${p.price} ج.م</strong>
             <div style="font-size:0.7rem; color:#475569;">${escapeHtml(p.shopName || p.sellerName || '')} • ${escapeHtml(p.dept || '')}</div>
           </div>
           <div style="display:flex; gap:4px;">
@@ -2718,6 +2664,7 @@
     saveState();
     document.getElementById('new-dept-name').value = '';
     populateDeptAndMerchantSelects();
+    renderTopHorizontalCategoriesStrip();
     renderHomeDepartmentsTwoRows();
     renderDepartmentsManager();
   }
@@ -2735,6 +2682,7 @@
     if (activeDept === oldKey) activeDept = clean;
     saveState();
     populateDeptAndMerchantSelects();
+    renderTopHorizontalCategoriesStrip();
     renderHomeDepartmentsTwoRows();
     renderDepartmentsManager();
   }
@@ -2745,6 +2693,7 @@
     d.enabled = (d.enabled === false);
     saveState();
     populateDeptAndMerchantSelects();
+    renderTopHorizontalCategoriesStrip();
     renderHomeDepartmentsTwoRows();
     renderDepartmentsManager();
   }
@@ -2755,6 +2704,7 @@
     state.departments.splice(idx, 1);
     saveState();
     populateDeptAndMerchantSelects();
+    renderTopHorizontalCategoriesStrip();
     renderHomeDepartmentsTwoRows();
     renderDepartmentsManager();
   }
@@ -2764,6 +2714,7 @@
     activeDept = state.departments[0].key;
     saveState();
     populateDeptAndMerchantSelects();
+    renderTopHorizontalCategoriesStrip();
     renderHomeDepartmentsTwoRows();
     renderDepartmentsManager();
     triggerCustomerNotification('🔄 تم استعادة الأقسام الافتراضية', '');
@@ -2787,7 +2738,7 @@
   function renderAdminDashboard() {
     const appProdEl = document.getElementById('admin-approved-products');
     appProdEl.innerHTML = state.products.length
-      ? state.products.map(p => `<div class="admin-control-row"><div><strong>${escapeHtml(p.name)}</strong> (${p.price} ج.م) — ${escapeHtml(p.shopName || p.sellerName)} • ${escapeHtml(p.dept || '')}</div><button class="fit-btn red" onclick="deleteProductByMerchant('${escapeHtml(p.id)}')">🗑️ حذف</button></div>`).join('')
+      ? state.products.map(p => `<div class="admin-control-row"><div><strong>${escapeHtml(p.name)}</strong> (${escapeHtml(normalizeCondition(p.condition))} • ${p.price} ج.م) — ${escapeHtml(p.shopName || p.sellerName)} • ${escapeHtml(p.dept || '')}</div><button class="fit-btn red" onclick="deleteProductByMerchant('${escapeHtml(p.id)}')">🗑️ حذف</button></div>`).join('')
       : `<div class="info-box" style="color:var(--muted);">لا توجد منتجات منشورة حالياً.</div>`;
 
     const ordEl = document.getElementById('admin-product-orders-list');
@@ -2801,13 +2752,6 @@
     state.productOrders = [];
     saveState();
     renderAdminDashboard();
-  }
-
-  function clearAllMessagesAdmin() {
-    if (!confirm('مسح جميع الرسائل الخاصة؟')) return;
-    state.directMessages = [];
-    saveState();
-    renderHeaderAuthBlock();
   }
 
   document.addEventListener('click', () => {
