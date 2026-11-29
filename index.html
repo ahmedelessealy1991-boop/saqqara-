@@ -14,7 +14,7 @@
       --amzn-yellow: #ffd814;
       --amzn-buy-now: #ffa41c;
       --amzn-blue: #1a73e8;
-      --bg-page: #eaeded;
+      --bg-page: linear-gradient(180deg, #131921 0%, #232f3e 100%);
       --bg-surface: #ffffff;
       --bg-card: #ffffff;
       --bg-soft: #f8fafc;
@@ -29,7 +29,15 @@
     }
 
     * { box-sizing: border-box; font-family: 'Segoe UI', Tahoma, sans-serif; }
-    body { margin: 0; background: var(--bg-page); color: var(--text); padding-bottom: 62px; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--bg-page);
+      background-attachment: fixed;
+      color: var(--text);
+      padding-bottom: 62px;
+      min-height: 100vh;
+    }
     .screen { display: none; min-height: calc(100vh - 62px); flex-direction: column; }
     .screen.active { display: flex; }
 
@@ -53,68 +61,29 @@
 
     .amzn-header {
       background: linear-gradient(180deg, #131921 0%, #232f3e 100%);
-      padding: 7px 10px; display: flex; justify-content: space-between; align-items: center;
-      gap: 6px; position: sticky; top: 0; z-index: 120; color: #ffffff;
+      padding: 8px 10px; display: flex; justify-content: space-between; align-items: center;
+      gap: 6px; position: sticky; top: 0; z-index: 130; color: #ffffff;
     }
     .amzn-header-inner {
       width: 100%; max-width: 1280px; margin: 0 auto;
       display: flex; justify-content: space-between; align-items: center; gap: 8px;
     }
-    .amzn-header-right { display: inline-flex; align-items: center; gap: 6px; min-width: 0; }
+    .amzn-header-right { display: inline-flex; align-items: center; gap: 8px; min-width: 0; }
     .drawer-trigger-btn {
       background: transparent; border: 1px solid rgba(255, 255, 255, 0.25); color: #ffffff;
-      border-radius: 6px; width: 30px; height: 29px; display: inline-flex; flex-direction: column;
+      border-radius: 6px; width: 32px; height: 30px; display: inline-flex; flex-direction: column;
       justify-content: center; gap: 3.5px; padding: 5px; cursor: pointer; flex-shrink: 0;
     }
     .drawer-trigger-btn span { display: block; height: 2px; width: 100%; background: #ffffff; border-radius: 2px; }
     .pyramid-brand {
       display: inline-flex; align-items: center; gap: 4px; font-weight: 900;
-      font-size: 0.94rem; color: #ffffff; cursor: pointer; white-space: nowrap; flex-shrink: 0;
+      font-size: 0.98rem; color: #ffffff; cursor: pointer; white-space: nowrap; flex-shrink: 0;
     }
     .brand-smile {
       display: block; width: 100%; height: 4px; border-bottom: 2.5px solid #ff9900;
       border-radius: 0 0 50% 50%; margin-top: -2px;
     }
     .brand-text-wrap { display: inline-flex; flex-direction: column; line-height: 1.05; }
-
-    .nav-arc-group { display: inline-flex; align-items: center; gap: 3px; flex-shrink: 0; }
-    .nav-arc-btn {
-      width: 26px; height: 26px; border-radius: 50%; border: 1px solid rgba(255, 255, 255, 0.28);
-      background: rgba(255, 255, 255, 0.12); color: #febd69; display: inline-flex;
-      align-items: center; justify-content: center; cursor: pointer; padding: 0; transition: 0.14s; flex-shrink: 0;
-    }
-    .nav-arc-btn:hover { background: rgba(255, 255, 255, 0.25); color: #ffffff; }
-    .nav-arc-btn svg {
-      width: 15px; height: 15px; stroke: currentColor; fill: none;
-      stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round;
-    }
-
-    .left-auth-cluster { display: inline-flex; align-items: center; gap: 5px; flex-shrink: 0; position: relative; }
-    .header-labeled-btn {
-      position: relative; background: rgba(255, 255, 255, 0.1); border: 1px solid rgba(255, 255, 255, 0.2);
-      color: #ffffff; border-radius: 7px; padding: 3px 8px; display: inline-flex; flex-direction: column;
-      align-items: center; justify-content: center; gap: 1px; cursor: pointer; line-height: 1.05;
-    }
-    .header-labeled-btn:hover { background: rgba(255, 255, 255, 0.2); }
-    .header-labeled-icon-wrap { position: relative; display: inline-flex; align-items: center; justify-content: center; font-size: 0.82rem; }
-    .header-labeled-text { font-size: 0.58rem; font-weight: 800; color: #f8fafc; white-space: nowrap; }
-    .header-mini-badge {
-      position: absolute; top: -5px; right: -7px; background: #ef4444; color: #ffffff;
-      font-size: 0.55rem; font-weight: 900; min-width: 14px; height: 14px; border-radius: 999px;
-      display: inline-flex; align-items: center; justify-content: center; padding: 0 3px; line-height: 1;
-    }
-
-    .header-pop-dropdown {
-      position: fixed; top: 52px; left: 10px; width: min(390px, calc(100vw - 20px));
-      max-height: 440px; overflow-y: auto; background: #ffffff; color: #0f172a;
-      border: 1px solid #cbd5e1; border-radius: 12px; box-shadow: 0 12px 28px rgba(15, 23, 42, 0.28);
-      z-index: 1400; padding: 10px; text-align: right;
-    }
-    .header-pop-item {
-      padding: 7px 8px; border-radius: 8px; background: #f8fafc; border: 1px solid #e2e8f0;
-      margin-bottom: 6px; transition: background 0.14s; cursor: pointer;
-    }
-    .header-pop-item.unread { background: #fffbeb; border-color: #fcd34d; }
 
     .amzn-search-bar-wrap { background: var(--amzn-slate); padding: 0 12px 10px; }
     .amzn-search-box {
@@ -137,23 +106,28 @@
       align-items: center; justify-content: center; flex-shrink: 0;
     }
 
-    /* شريط الأقسام الأفقي في سطر واحد مع سكرول يمين وشمال بنفس لون الخلفية */
+    /* شريط الأقسام الأفقي الثابت عند التمرير (Sticky) في سطر واحد مع سكرول يمين وشمال */
     .horizontal-categories-strip {
+      position: sticky;
+      top: 46px;
+      z-index: 125;
       background: var(--amzn-slate);
-      border-top: 1px solid rgba(255, 255, 255, 0.12);
+      border-top: 1px solid rgba(255, 255, 255, 0.14);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
       padding: 7px 10px;
       overflow-x: auto;
       overflow-y: hidden;
       white-space: nowrap;
       -webkit-overflow-scrolling: touch;
       scrollbar-width: thin;
-      scrollbar-color: rgba(255, 255, 255, 0.3) transparent;
+      scrollbar-color: rgba(255, 255, 255, 0.35) transparent;
     }
     .horizontal-categories-strip::-webkit-scrollbar {
       height: 4px;
     }
     .horizontal-categories-strip::-webkit-scrollbar-thumb {
-      background: rgba(255, 255, 255, 0.3);
+      background: rgba(255, 255, 255, 0.35);
       border-radius: 999px;
     }
     .horizontal-categories-inner {
@@ -188,15 +162,15 @@
 
     .home-box {
       flex: 1; display: flex; flex-direction: column; align-items: center;
-      padding: 10px 0 0; text-align: center; gap: 12px;
-      background: var(--bg-page);
+      padding: 12px 0 0; text-align: center; gap: 12px;
+      background: transparent;
     }
     .page-container { width: calc(100% - 16px); max-width: 1280px; margin: 0 auto; }
 
     .hero-carousel-box {
       position: relative; width: calc(100% - 16px); max-width: 1280px;
       background: #ffffff; border: 1px solid #cbd5e1; border-radius: 12px;
-      padding: 8px; overflow: hidden; box-shadow: 0 2px 8px rgba(15, 23, 42, 0.08);
+      padding: 8px; overflow: hidden; box-shadow: 0 4px 14px rgba(0, 0, 0, 0.22);
     }
     .hero-carousel-track {
       display: flex; gap: 10px; overflow-x: auto; scroll-behavior: smooth;
@@ -233,52 +207,15 @@
     }
     .hero-dot-btn.active { width: 20px; border-radius: 999px; background: var(--amzn-orange-dark); }
 
-    .horizontal-depts-section {
-      max-width: 1280px;
-      background:
-        radial-gradient(circle at top left, rgba(255, 153, 0, 0.12), transparent 42%),
-        linear-gradient(180deg, #ffffff 0%, #f1f5f9 100%);
-      border: 1px solid #cbd5e1; border-radius: 12px; padding: 11px 10px;
-      margin: 0 8px; width: calc(100% - 16px); text-align: right;
-      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.06);
-    }
     .section-header-row {
       font-size: 0.94rem; font-weight: 900; color: #0f172a; margin: 0 2px 8px;
       display: flex; justify-content: space-between; align-items: center; gap: 6px; flex-wrap: wrap;
-    }
-    .two-row-depts-grid {
-      display: grid; grid-template-rows: repeat(2, auto); grid-auto-flow: column;
-      grid-auto-columns: minmax(84px, 1fr); overflow-x: auto; overflow-y: hidden;
-      gap: 10px 8px; padding-bottom: 4px; scrollbar-width: thin;
-    }
-    @media (min-width: 900px) {
-      .two-row-depts-grid { grid-auto-columns: minmax(105px, 1fr); }
-    }
-    .dept-photo-tile {
-      display: flex; flex-direction: column; align-items: center; gap: 4px;
-      cursor: pointer; text-align: center; background: transparent; border: none; padding: 2px;
-      transition: transform 0.14s ease;
-    }
-    .dept-photo-tile:hover { transform: translateY(-2px); }
-    .dept-photo-frame {
-      width: 68px; height: 68px; border-radius: 12px; overflow: hidden;
-      background: #ffffff; border: 1px solid #e2e8f0;
-      display: flex; align-items: center; justify-content: center;
-      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.08);
-    }
-    @media (min-width: 900px) {
-      .dept-photo-frame { width: 82px; height: 82px; }
-    }
-    .dept-photo-frame img { width: 100%; height: 100%; object-fit: cover; display: block; }
-    .dept-photo-label {
-      font-size: 0.7rem; font-weight: 800; color: #0f172a; line-height: 1.2;
-      max-width: 84px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
     }
 
     .budget-section-box {
       width: calc(100% - 16px); max-width: 1280px;
       background: #ffffff; border: 1px solid var(--border-soft); border-radius: 12px;
-      padding: 10px; text-align: right;
+      padding: 10px; text-align: right; box-shadow: 0 4px 14px rgba(0, 0, 0, 0.2);
     }
     .budget-cards-scroll {
       display: flex; gap: 10px; overflow-x: auto; padding-bottom: 4px; scrollbar-width: thin;
@@ -313,6 +250,7 @@
       width: calc(100% - 16px); max-width: 1280px;
       background: var(--emerald-banner); border-radius: 12px;
       padding: 12px 10px 14px; text-align: right; color: #ffffff;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.22);
     }
     .emerald-zone-header {
       display: flex; justify-content: space-between; align-items: center; gap: 8px;
@@ -359,7 +297,7 @@
     .discover-section-box {
       width: calc(100% - 16px); max-width: 1280px;
       background: #ffffff; border: 1px solid var(--border-soft); border-radius: 12px;
-      padding: 12px 10px; text-align: right;
+      padding: 12px 10px; text-align: right; box-shadow: 0 4px 14px rgba(0, 0, 0, 0.2);
     }
     .discover-filter-chips {
       display: flex; gap: 7px; overflow-x: auto; padding: 4px 0 8px; scrollbar-width: thin;
@@ -387,13 +325,6 @@
       border-radius: 8px; overflow: hidden; display: flex; align-items: center; justify-content: center;
     }
     .discover-img-box img { width: 100%; height: 100%; object-fit: cover; display: block; }
-    .discover-plus-btn {
-      position: absolute; bottom: 8px; right: 8px; width: 30px; height: 30px;
-      border-radius: 50%; background: var(--amzn-yellow); border: 1px solid #eab308;
-      color: #0f172a; font-weight: 900; font-size: 1.05rem; cursor: pointer;
-      display: inline-flex; align-items: center; justify-content: center;
-      box-shadow: 0 2px 6px rgba(0,0,0,0.2);
-    }
     .discover-title {
       font-size: 0.82rem; font-weight: 900; color: #0f172a; line-height: 1.3;
       display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
@@ -432,8 +363,9 @@
     .panel {
       flex: 1; background: var(--bg-surface); padding: 12px;
       display: flex; flex-direction: column; gap: 10px; overflow-y: auto;
+      border-radius: 12px; margin: 10px 8px;
     }
-    .flat-panel { max-width: 1120px; width: 100%; margin: 0 auto; }
+    .flat-panel { max-width: 1120px; width: calc(100% - 16px); margin: 10px auto; }
     input, select, textarea {
       width: 100%; padding: 8px 10px; border-radius: 8px; border: 1px solid #cbd5e1;
       background: var(--bg-surface); color: var(--text); font-size: 0.86rem;
@@ -513,15 +445,9 @@
     .bottom-nav-item {
       flex: 1; height: 100%; background: transparent; border: none; color: #334155;
       display: flex; flex-direction: column; align-items: center; justify-content: center;
-      gap: 2px; cursor: pointer; font-size: 0.7rem; font-weight: 700; position: relative;
+      gap: 2px; cursor: pointer; font-size: 0.72rem; font-weight: 800; position: relative;
     }
     .bottom-nav-item.active { color: #0f172a; border-top: 2.5px solid #ff9900; }
-    .cart-icon-wrap { position: relative; display: inline-flex; align-items: center; justify-content: center; }
-    .cart-badge-count {
-      position: absolute; top: -6px; right: -9px; background: #ea580c; color: #ffffff;
-      font-size: 0.62rem; font-weight: 800; min-width: 15px; height: 15px; padding: 0 3px;
-      border-radius: 999px; display: inline-flex; align-items: center; justify-content: center; line-height: 1;
-    }
 
     #menu-drawer-overlay {
       display: none; position: fixed; inset: 0; background: rgba(15, 23, 42, 0.55);
@@ -548,8 +474,6 @@
     <div id="toast-title" style="font-weight:bold; font-size:0.88rem; color:#6ee7b7;"></div>
     <div id="toast-body" style="font-size:0.78rem; margin-top:2px;"></div>
   </div>
-
-  <div id="header-top-dropdown" class="header-pop-dropdown" style="display:none;" onclick="event.stopPropagation()"></div>
 
   <!-- نافذة إدارة منتجات التاجر -->
   <div id="my-merchant-products-modal" onclick="if(event.target===this) closeMyMerchantProductsModal()">
@@ -609,7 +533,7 @@
       <div style="margin-top:8px;">
         <label>حالة توفر المنتج الآن</label>
         <select id="sell-modal-availability">
-          <option value="available">✅ متاح حالياً للشراء</option>
+          <option value="available">✅ متاح حالياً للطلب</option>
           <option value="unavailable">⏳ غير متاح حالياً (يُتاح للزبائن حجزه)</option>
         </select>
       </div>
@@ -626,9 +550,9 @@
 
       <div style="margin-top:8px;"><label>معلومات / وصف المنتج</label><textarea id="sell-modal-desc" rows="2" placeholder="اكتب معلومات المنتج وحالته..."></textarea></div>
       <div style="margin-top:8px;">
-        <label>صورة المنتج (اختياري)</label>
-        <input type="file" id="sell-modal-file" accept="image/*" capture="environment" onchange="handleSellModalPhoto(event)" />
-        <img id="sell-modal-preview" src="" alt="معاينة الصورة" style="display:none; width:100%; max-height:110px; object-fit:cover; border-radius:8px; margin-top:6px;" />
+        <label>اختر صورة من معرض الموبايل (اختياري)</label>
+        <input type="file" id="sell-modal-file" accept="image/*" onchange="handleSellModalPhoto(event)" />
+        <img id="sell-modal-preview" src="" alt="معاينة الصورة" style="display:none; width:100%; max-height:120px; object-fit:cover; border-radius:8px; margin-top:6px;" />
       </div>
       <button type="button" class="fit-btn yellow" style="margin-top:10px; width:100%;" onclick="publishItemImmediately()">⚡ نشر المنتج الآن</button>
     </div>
@@ -642,10 +566,8 @@
         <button type="button" class="fit-btn" onclick="closeSideMenu()">✕</button>
       </div>
       <button type="button" class="fit-btn" onclick="closeSideMenu(); goHome();">🏠 الصفحة الرئيسية</button>
-      <button type="button" class="fit-btn" onclick="closeSideMenu(); openSeekerRegistration();">📍 بيانات التوصيل</button>
       <button type="button" class="fit-btn" onclick="closeSideMenu(); openMyMerchantProductsModal();">📦 إدارة منتجاتي</button>
       <button type="button" class="fit-btn yellow" onclick="closeSideMenu(); openSellModal('sell');">⚡ أضف منتج</button>
-      <button type="button" class="fit-btn" onclick="closeSideMenu(); navigateToScreen('screen-cart'); renderCartScreen();">🛒 السلة (<span id="drawer-cart-count">0</span>)</button>
       <button type="button" class="fit-btn orange" onclick="closeSideMenu(); openAdminModal();">🔒 الإدارة والإعلانات والتحكم</button>
       <div style="font-size:0.75rem; font-weight:800; color:#b45309; margin-top:4px;">الأقسام:</div>
       <div id="drawer-departments-list" style="display:flex; flex-direction:column; gap:4px;"></div>
@@ -707,16 +629,8 @@
               <span class="brand-smile"></span>
             </span>
           </div>
-          <div class="nav-arc-group">
-            <button type="button" class="nav-arc-btn" onclick="appNavBack()" title="رجوع للخلف">
-              <svg viewBox="0 0 24 24"><path d="M9 14 4 9l5-5"/><path d="M20 20v-7a4 4 0 0 0-4-4H4"/></svg>
-            </button>
-            <button type="button" class="nav-arc-btn" onclick="appNavForward()" title="تقدم للأمام">
-              <svg viewBox="0 0 24 24"><path d="m15 14 5-5-5-5"/><path d="M4 20v-7a4 4 0 0 1 4-4h12"/></svg>
-            </button>
-          </div>
         </div>
-        <div class="left-auth-cluster" id="header-auth-area"></div>
+        <button type="button" class="fit-btn yellow" onclick="openSellModal('sell')">⚡ أضف منتج</button>
       </div>
     </header>
 
@@ -730,7 +644,7 @@
       </div>
     </div>
 
-    <!-- شريط الأقسام الأفقي في سطر واحد مع سكرول يمين وشمال بنفس لون الخلفية -->
+    <!-- شريط الأقسام الأفقي الثابت عند التمرير في سطر واحد مع سكرول يمين وشمال -->
     <nav class="horizontal-categories-strip" id="top-horizontal-categories-strip" aria-label="أقسام الموقع الأفقية">
       <div class="horizontal-categories-inner" id="top-horizontal-categories-row"></div>
     </nav>
@@ -748,14 +662,6 @@
           <div class="hero-dots-wrap" id="hero-carousel-dots"></div>
           <span style="font-size:0.7rem; font-weight:800; color:#475569;">إعلانات وعروض</span>
         </div>
-      </div>
-
-      <div class="horizontal-depts-section" id="home-store-circles-section">
-        <div class="section-header-row">
-          <span>أقسام سقارة</span>
-          <button type="button" class="fit-btn yellow" onclick="openSellModal('sell')">⚡ أضف منتج</button>
-        </div>
-        <div class="two-row-depts-grid" id="home-departments-circles-row"></div>
       </div>
 
       <div class="budget-section-box" id="home-budget-section">
@@ -793,49 +699,15 @@
     </div>
   </div>
 
-  <!-- 2. شاشة بيانات التوصيل -->
-  <div id="screen-seeker-reg" class="screen">
-    <header class="amzn-header">
-      <div class="amzn-header-inner">
-        <div class="amzn-header-right">
-          <button type="button" class="drawer-trigger-btn" onclick="openSideMenu()"><span></span><span></span><span></span></button>
-          <div class="pyramid-brand" onclick="goHome()"><span class="brand-text-wrap"><span>saqqara.eg</span></span></div>
-          <div class="nav-arc-group">
-            <button type="button" class="nav-arc-btn" onclick="appNavBack()" title="رجوع"><svg viewBox="0 0 24 24"><path d="M9 14 4 9l5-5"/><path d="M20 20v-7a4 4 0 0 0-4-4H4"/></svg></button>
-            <button type="button" class="nav-arc-btn" onclick="appNavForward()" title="تقدم"><svg viewBox="0 0 24 24"><path d="m15 14 5-5-5-5"/><path d="M4 20v-7a4 4 0 0 1 4-4h12"/></svg></button>
-          </div>
-        </div>
-        <div class="left-auth-cluster" id="seeker-header-auth-area"></div>
-      </div>
-    </header>
-    <div class="panel flat-panel">
-      <div class="info-box" style="border-right-color:#1a73e8; font-weight:800;">
-        📍 بيانات التوصيل والتواصل السريع (اختيارية لتعبئة الخانات تلقائياً)
-      </div>
-      <div><label>اسمك</label><input type="text" id="seeker-name" placeholder="اسمك" /></div>
-      <div><label>رقم الموبايل</label><input type="tel" id="seeker-phone" placeholder="01xxxxxxxxx" /></div>
-      <div><label>العنوان في سقارة</label><input type="text" id="seeker-address" placeholder="العنوان في سقارة" /></div>
-      <div style="display:flex; gap:6px; flex-wrap:wrap;">
-        <button class="fit-btn yellow" onclick="saveSeekerAndBrowse()">حفظ والعودة</button>
-        <button class="fit-btn" onclick="openMyMerchantProductsModal()">📦 إدارة منتجاتي (حذف / متاح)</button>
-      </div>
-    </div>
-    <div id="seeker-footer-mount" style="width:100%;"></div>
-  </div>
-
-  <!-- 3. شاشة القسم والمنتجات -->
+  <!-- 2. شاشة القسم والمنتجات -->
   <div id="screen-store" class="screen">
     <header class="amzn-header">
       <div class="amzn-header-inner">
         <div class="amzn-header-right">
           <button type="button" class="drawer-trigger-btn" onclick="openSideMenu()"><span></span><span></span><span></span></button>
           <div class="pyramid-brand" onclick="goHome()"><span class="brand-text-wrap"><span>saqqara.eg</span></span></div>
-          <div class="nav-arc-group">
-            <button type="button" class="nav-arc-btn" onclick="appNavBack()" title="رجوع"><svg viewBox="0 0 24 24"><path d="M9 14 4 9l5-5"/><path d="M20 20v-7a4 4 0 0 0-4-4H4"/></svg></button>
-            <button type="button" class="nav-arc-btn" onclick="appNavForward()" title="تقدم"><svg viewBox="0 0 24 24"><path d="m15 14 5-5-5-5"/><path d="M4 20v-7a4 4 0 0 1 4-4h12"/></svg></button>
-          </div>
         </div>
-        <div class="left-auth-cluster" id="store-header-auth-area"></div>
+        <button type="button" class="fit-btn yellow" onclick="openSellModal('sell')">⚡ أضف منتج</button>
       </div>
     </header>
     <div class="panel flat-panel">
@@ -851,26 +723,7 @@
     <div id="store-footer-mount" style="width:100%;"></div>
   </div>
 
-  <!-- 4. شاشة السلة -->
-  <div id="screen-cart" class="screen">
-    <header class="amzn-header">
-      <div class="amzn-header-inner">
-        <div class="amzn-header-right">
-          <button type="button" class="drawer-trigger-btn" onclick="openSideMenu()"><span></span><span></span><span></span></button>
-          <div class="pyramid-brand" onclick="goHome()"><span class="brand-text-wrap"><span>saqqara.eg</span></span></div>
-          <div class="nav-arc-group">
-            <button type="button" class="nav-arc-btn" onclick="appNavBack()" title="رجوع"><svg viewBox="0 0 24 24"><path d="M9 14 4 9l5-5"/><path d="M20 20v-7a4 4 0 0 0-4-4H4"/></svg></button>
-            <button type="button" class="nav-arc-btn" onclick="appNavForward()" title="تقدم"><svg viewBox="0 0 24 24"><path d="m15 14 5-5-5-5"/><path d="M4 20v-7a4 4 0 0 1 4-4h12"/></svg></button>
-          </div>
-        </div>
-        <div class="left-auth-cluster" id="cart-header-auth-area"></div>
-      </div>
-    </header>
-    <div class="panel flat-panel" id="cart-panel-content"></div>
-    <div id="cart-footer-mount" style="width:100%;"></div>
-  </div>
-
-  <!-- 5. لوحة الإدارة والتحكم الكامل + أداة الإعلانات للمالك -->
+  <!-- 3. لوحة الإدارة والتحكم الكامل + أداة الإعلانات للمالك -->
   <div id="screen-admin" class="screen">
     <header class="amzn-header">
       <div class="amzn-header-inner">
@@ -922,7 +775,7 @@
             </div>
           </div>
           <div style="margin-top:8px;">
-            <label>صورة الإعلان أو العرض</label>
+            <label>اختر صورة الإعلان من المعرض</label>
             <input type="file" id="ad-photo-file" accept="image/*" onchange="handleAdminAdPhoto(event)" />
           </div>
           <div style="display:flex; gap:8px; flex-wrap:wrap; margin-top:10px;">
@@ -949,7 +802,6 @@
         <div class="info-box" style="border-right-color:#1a73e8;">
           <div style="font-weight:900; margin-bottom:6px;">🌐 إعدادات الموقع الأساسية</div>
           <div><label>اسم المنصة / الموقع</label><input type="text" id="cfg-site-name" placeholder="saqqara.eg" /></div>
-          <div style="margin-top:6px;"><label>عنوان شريط التوصيل الافتراضي</label><input type="text" id="cfg-default-location" placeholder="التوصيل إلى سقارة - البدرشين" /></div>
           <div style="margin-top:6px;"><label>نص الفوتر السفلي</label><input type="text" id="cfg-footer-copy" placeholder="حقوق الطبع والنشر © 2026 محفوظة لمنصة saqqara.eg" /></div>
           <button type="button" class="fit-btn green" style="margin-top:8px;" onclick="saveSiteSettingsFromAdmin()">💾 حفظ إعدادات الموقع</button>
         </div>
@@ -983,21 +835,11 @@
     </div>
   </div>
 
+  <!-- الشريط السفلي: الصفحة الرئيسية والقائمة فقط -->
   <nav class="amzn-bottom-nav" aria-label="التنقل السفلي">
     <button type="button" class="bottom-nav-item active" id="nav-btn-home" onclick="goHome()">
       <span style="font-size:1.1rem; line-height:1;">🏠</span>
       <span>الصفحة الرئيسية</span>
-    </button>
-    <button type="button" class="bottom-nav-item" id="nav-btn-you" onclick="openSeekerRegistration()">
-      <span style="font-size:1.1rem; line-height:1;">📍</span>
-      <span>التوصيل</span>
-    </button>
-    <button type="button" class="bottom-nav-item" id="nav-btn-cart" onclick="navigateToScreen('screen-cart'); renderCartScreen();">
-      <span class="cart-icon-wrap" style="font-size:1.1rem; line-height:1;">
-        🛒
-        <span class="cart-badge-count" id="bottom-cart-count">0</span>
-      </span>
-      <span>السلة</span>
     </button>
     <button type="button" class="bottom-nav-item" id="nav-btn-menu" onclick="openSideMenu()">
       <span style="font-size:1.1rem; line-height:1;">☰</span>
@@ -1113,7 +955,6 @@
   let disclaimerAcceptedForCurrentOrder = false;
   let sellModalPhotoData = getDefaultPhotoForDept(activeDept);
   let adminAdPhotoData = PRESET_PHOTOS.product;
-  let activeHeaderDropdownType = null;
   let heroSlideIndex = 0;
   let heroAutoTimer = null;
   let isSyncingFromCloud = false;
@@ -1134,7 +975,6 @@
       adminPass: '1234',
       settings: {
         siteName: 'saqqara.eg',
-        defaultLocation: 'التوصيل إلى سقارة - البدرشين',
         footerCopyright: 'حقوق الطبع والنشر © 2026 محفوظة لمنصة saqqara.eg',
         dealsHeading: 'عروض حصرية عند تجار سقارة',
         dealsSub: 'خصومات وعروض مميزة متاحة الآن داخل سقارة'
@@ -1161,17 +1001,15 @@
       ],
       seeker: { name: '', phone: '', address: '' },
       phoneLogs: [],
-      notifications: [],
       departments: MEGA_STORE_DEPARTMENTS.map(d => ({ ...d })),
       products: [],
-      cart: [],
       productOrders: []
     };
   }
 
   let state;
   try {
-    state = JSON.parse(localStorage.getItem('saqqara_live_v4'));
+    state = JSON.parse(localStorage.getItem('saqqara_live_v5'));
   } catch (e) { state = null; }
 
   if (!state) {
@@ -1186,8 +1024,6 @@
     state.settings = Object.assign({}, base.settings, state.settings || {});
     state.seeker = Object.assign({}, base.seeker, state.seeker || {});
     state.phoneLogs = Array.isArray(state.phoneLogs) ? state.phoneLogs : [];
-    state.notifications = Array.isArray(state.notifications) ? state.notifications : [];
-    state.cart = Array.isArray(state.cart) ? state.cart : [];
     state.productOrders = Array.isArray(state.productOrders) ? state.productOrders : [];
     state.departments = (Array.isArray(state.departments) && state.departments.length ? state.departments : MEGA_STORE_DEPARTMENTS.map(d => ({ ...d })))
       .filter(d => !isBannedOrRemovedDept(d.key) && !isBannedOrRemovedDept(d.label));
@@ -1227,7 +1063,7 @@
   }
 
   function saveState(syncCloud = true) {
-    try { localStorage.setItem('saqqara_live_v4', JSON.stringify(state)); } catch (e) {}
+    try { localStorage.setItem('saqqara_live_v5', JSON.stringify(state)); } catch (e) {}
     if (syncCloud) {
       pushSharedCloudData();
     }
@@ -1235,17 +1071,15 @@
 
   function refreshAllVisibleViews() {
     populateDeptAndMerchantSelects();
-    renderHeaderAuthBlock();
+    applySiteSettingsToUi();
+    renderAllFooters();
     renderTopHorizontalCategoriesStrip();
     renderHeroCarousel();
-    renderHomeDepartmentsTwoRows();
     renderBudgetTiers();
     renderEmeraldDealsZone();
     renderDiscoverFilterChips();
     renderDiscoverProducts();
-    updateCartBadges();
     if (document.getElementById('screen-store')?.classList.contains('active')) renderStoreDepartment();
-    if (document.getElementById('screen-cart')?.classList.contains('active')) renderCartScreen();
     if (document.getElementById('screen-admin')?.classList.contains('active')) renderAdminDashboard();
     if (document.getElementById('my-merchant-products-modal')?.style.display === 'flex') renderMyMerchantProductsList();
     renderSearchResults();
@@ -1276,13 +1110,10 @@
       if (showToastOnNewProduct) {
         const addedItems = state.products.filter(p => !prevProductIds.has(p.id));
         if (addedItems.length > 0) {
-          pushNotification({
-            icon: '🆕',
-            title: `منتج جديد: ${addedItems[0].name}`,
-            sub: `${addedItems[0].shopName || addedItems[0].sellerName || ''} • ${addedItems[0].dept || ''}`,
-            targetType: 'product',
-            targetId: addedItems[0].id
-          });
+          triggerCustomerNotification(
+            `🆕 منتج جديد: ${addedItems[0].name}`,
+            `${addedItems[0].shopName || addedItems[0].sellerName || ''} • ${addedItems[0].dept || ''}`
+          );
         }
       }
     } catch (err) {} finally {
@@ -1301,93 +1132,6 @@
     if (dealsH) dealsH.innerText = state.settings?.dealsHeading || 'عروض حصرية عند تجار سقارة';
     if (dealsS) dealsS.innerText = state.settings?.dealsSub || 'خصومات وعروض مميزة متاحة الآن داخل سقارة';
   }
-
-  let isHandlingPopState = false;
-  let appNavStack = [{ screen: 'screen-home', dept: activeDept }];
-  let appNavIndex = 0;
-
-  function pushAppRouteState(screenId, deptKey = '') {
-    if (isHandlingPopState) return;
-    const current = appNavStack[appNavIndex];
-    const nextDept = deptKey || activeDept;
-    if (current && current.screen === screenId && current.dept === nextDept) return;
-    const entry = { screen: screenId, dept: nextDept };
-    appNavStack = appNavStack.slice(0, appNavIndex + 1);
-    appNavStack.push(entry);
-    appNavIndex = appNavStack.length - 1;
-    try {
-      window.history.pushState(entry, '', '#' + screenId + (deptKey ? ':' + encodeURIComponent(deptKey) : ''));
-    } catch (e) {}
-  }
-
-  function closeAllOverlaysIfAny() {
-    let closedAny = false;
-    ['product-detail-modal', 'sell-modal', 'order-modal', 'my-merchant-products-modal', 'admin-modal', 'menu-drawer-overlay'].forEach(id => {
-      const el = document.getElementById(id);
-      if (el && el.style.display && el.style.display !== 'none') {
-        el.style.display = 'none';
-        closedAny = true;
-      }
-    });
-    if (activeHeaderDropdownType) {
-      closeTopHeaderDropdown();
-      closedAny = true;
-    }
-    return closedAny;
-  }
-
-  function appNavBack() {
-    if (closeAllOverlaysIfAny()) return;
-    if (appNavIndex > 0) {
-      appNavIndex--;
-      isHandlingPopState = true;
-      applyRouteEntry(appNavStack[appNavIndex]);
-      isHandlingPopState = false;
-    } else {
-      goHome();
-    }
-  }
-
-  function appNavForward() {
-    if (appNavIndex < appNavStack.length - 1) {
-      appNavIndex++;
-      isHandlingPopState = true;
-      applyRouteEntry(appNavStack[appNavIndex]);
-      isHandlingPopState = false;
-    }
-  }
-
-  function applyRouteEntry(entry) {
-    if (!entry || !entry.screen) { showScreenInternal('screen-home'); return; }
-    if (entry.screen === 'screen-store' && entry.dept) {
-      activeDept = entry.dept;
-      showScreenInternal('screen-store');
-      renderStoreDepartment();
-    } else if (entry.screen === 'screen-cart') {
-      showScreenInternal('screen-cart');
-      renderCartScreen();
-    } else if (entry.screen === 'screen-seeker-reg') {
-      showScreenInternal('screen-seeker-reg');
-    } else {
-      showScreenInternal('screen-home');
-    }
-  }
-
-  window.addEventListener('popstate', (event) => {
-    if (closeAllOverlaysIfAny()) return;
-    isHandlingPopState = true;
-    if (event.state && event.state.screen) {
-      const idx = appNavStack.findIndex(item => item.screen === event.state.screen && item.dept === event.state.dept);
-      if (idx !== -1) appNavIndex = idx;
-      applyRouteEntry(event.state);
-    } else if (appNavIndex > 0) {
-      appNavIndex--;
-      applyRouteEntry(appNavStack[appNavIndex]);
-    } else {
-      showScreenInternal('screen-home');
-    }
-    isHandlingPopState = false;
-  });
 
   function getProductPricingInfo(p) {
     const now = Date.now();
@@ -1413,48 +1157,6 @@
     return { isOfferActive: false, currentPrice: Number(p.price), originalPrice: Number(p.price), savedAmount: 0, discountPercent: 0 };
   }
 
-  function pushNotification({ icon = '🔔', title, sub = '', targetType = 'home', targetId = '' }) {
-    state.notifications.unshift({
-      id: 'notif_' + Date.now() + '_' + Math.random().toString(36).slice(2, 5),
-      icon, title, sub, targetType, targetId, read: false,
-      time: new Date().toLocaleTimeString('ar-EG', { hour: '2-digit', minute: '2-digit' })
-    });
-    saveState(false);
-    renderHeaderAuthBlock();
-  }
-
-  function openNotificationEvent(notifId, event) {
-    if (event) event.stopPropagation();
-    const item = state.notifications.find(n => n.id === notifId);
-    if (!item) return;
-    item.read = true;
-    saveState(false);
-    closeTopHeaderDropdown();
-    renderHeaderAuthBlock();
-    if (item.targetType === 'product' && item.targetId && state.products.some(p => p.id === item.targetId)) {
-      openProductDetailModal(item.targetId); return;
-    }
-    if (item.targetType === 'dept' && item.targetId) { navigateToDepartment(item.targetId); return; }
-    if (item.targetType === 'cart') { navigateToScreen('screen-cart'); renderCartScreen(); return; }
-    goHome();
-  }
-
-  function deleteSingleNotification(notifId, event) {
-    if (event) event.stopPropagation();
-    state.notifications = state.notifications.filter(n => n.id !== notifId);
-    saveState(false);
-    renderHeaderAuthBlock();
-    renderTopHeaderDropdown();
-  }
-
-  function clearAllNotifications(event) {
-    if (event) event.stopPropagation();
-    state.notifications = [];
-    saveState(false);
-    renderHeaderAuthBlock();
-    renderTopHeaderDropdown();
-  }
-
   function renderSiteFooterHtml() {
     const copyText = escapeHtml(state.settings?.footerCopyright || 'حقوق الطبع والنشر © 2026 محفوظة لمنصة saqqara.eg');
     return `
@@ -1464,10 +1166,6 @@
         </button>
         <div class="footer-mid-links">
           <div class="footer-mid-grid">
-            <div style="display:flex; flex-direction:column; gap:8px;">
-              <button type="button" class="footer-link-btn" onclick="openSeekerRegistration()">بيانات التوصيل</button>
-              <button type="button" class="footer-link-btn" onclick="navigateToScreen('screen-cart'); renderCartScreen();">السلة</button>
-            </div>
             <div style="display:flex; flex-direction:column; gap:8px;">
               <button type="button" class="footer-link-btn" onclick="openSellModal('sell')">أضف منتج</button>
               <button type="button" class="footer-link-btn" onclick="openMyMerchantProductsModal()">إدارة منتجاتي</button>
@@ -1493,7 +1191,7 @@
   }
 
   function renderAllFooters() {
-    ['home-footer-mount', 'seeker-footer-mount', 'store-footer-mount', 'cart-footer-mount'].forEach(id => {
+    ['home-footer-mount', 'store-footer-mount'].forEach(id => {
       const el = document.getElementById(id);
       if (el) el.innerHTML = renderSiteFooterHtml();
     });
@@ -1505,78 +1203,6 @@
     const now = new Date().toLocaleString('ar-EG', { hour: '2-digit', minute: '2-digit', day: 'numeric', month: 'short' });
     state.phoneLogs.unshift({ id: 'ph_' + Date.now(), phone: clean, source: sourceLabel, time: now });
     saveState();
-  }
-
-  function toggleTopHeaderDropdown(type, event) {
-    if (event) event.stopPropagation();
-    if (activeHeaderDropdownType === type) { closeTopHeaderDropdown(); return; }
-    activeHeaderDropdownType = type;
-    renderTopHeaderDropdown();
-  }
-
-  function closeTopHeaderDropdown() {
-    activeHeaderDropdownType = null;
-    const box = document.getElementById('header-top-dropdown');
-    if (box) box.style.display = 'none';
-  }
-
-  function renderTopHeaderDropdown() {
-    const box = document.getElementById('header-top-dropdown');
-    if (!box) return;
-    if (!activeHeaderDropdownType) { box.style.display = 'none'; return; }
-
-    if (activeHeaderDropdownType === 'notif') {
-      const list = state.notifications;
-      box.innerHTML = `
-        <div style="display:flex; justify-content:space-between; align-items:center; border-bottom:1px solid #e2e8f0; padding-bottom:6px; margin-bottom:6px; gap:4px;">
-          <strong style="font-size:0.84rem; color:#0f172a;">🔔 اشعارات (${list.length})</strong>
-          <div style="display:flex; gap:4px;">
-            ${list.length > 0 ? `<button type="button" class="fit-btn red" onclick="clearAllNotifications(event)">🗑️ حذف الكل</button>` : ''}
-            <button type="button" class="fit-btn" onclick="closeTopHeaderDropdown()">✕</button>
-          </div>
-        </div>
-        ${list.length === 0
-          ? `<div style="font-size:0.76rem; color:#64748b; padding:10px 4px; text-align:center;">لا توجد اشعارات حالياً.</div>`
-          : list.map(item => `
-            <div class="header-pop-item ${item.read ? '' : 'unread'}" onclick="openNotificationEvent('${item.id}', event)">
-              <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:6px;">
-                <div style="flex:1; min-width:0;">
-                  <div style="font-size:0.78rem; font-weight:800;">${escapeHtml(item.icon)} ${escapeHtml(item.title)}</div>
-                  ${item.sub ? `<div style="font-size:0.7rem; color:#475569; margin-top:2px;">${escapeHtml(item.sub)}</div>` : ''}
-                  <div style="font-size:0.65rem; color:#0284c7; font-weight:700; margin-top:2px;">${escapeHtml(item.time)}</div>
-                </div>
-                <button type="button" class="fit-btn red" style="padding:2px 6px; font-size:0.66rem;" onclick="deleteSingleNotification('${item.id}', event)">✕</button>
-              </div>
-            </div>
-          `).join('')
-        }
-      `;
-      box.style.display = 'block';
-    } else {
-      box.style.display = 'none';
-    }
-  }
-
-  function renderHeaderAuthBlock() {
-    const areas = ['header-auth-area', 'seeker-header-auth-area', 'store-header-auth-area', 'cart-header-auth-area'];
-    const unreadCount = state.notifications.filter(n => !n.read).length;
-
-    areas.forEach((id) => {
-      const area = document.getElementById(id);
-      if (!area) return;
-      area.innerHTML = `
-        <button type="button" class="header-labeled-btn" onclick="toggleTopHeaderDropdown('notif', event)" title="اشعارات">
-          <span class="header-labeled-icon-wrap">
-            <span>🔔</span>
-            ${unreadCount > 0 ? `<span class="header-mini-badge">${unreadCount}</span>` : ''}
-          </span>
-          <span class="header-labeled-text">اشعارات</span>
-        </button>
-      `;
-    });
-
-    applySiteSettingsToUi();
-    renderAllFooters();
   }
 
   function getEnabledDepartments() {
@@ -1686,28 +1312,6 @@
     }
   }
 
-  function renderHomeDepartmentsTwoRows() {
-    const row = document.getElementById('home-departments-circles-row');
-    if (!row) return;
-    const enabled = getEnabledDepartments();
-    row.innerHTML = '';
-
-    enabled.forEach(d => {
-      const tile = document.createElement('button');
-      tile.type = 'button';
-      tile.className = 'dept-photo-tile';
-      const imgSrc = d.photo || getDefaultPhotoForDept(d.key);
-      tile.innerHTML = `
-        <span class="dept-photo-frame">
-          <img src="${imgSrc}" alt="${escapeHtml(d.label)}" />
-        </span>
-        <span class="dept-photo-label">${escapeHtml(d.label)}</span>
-      `;
-      tile.addEventListener('click', () => navigateToDepartment(d.key));
-      row.appendChild(tile);
-    });
-  }
-
   function renderBudgetTiers() {
     const row = document.getElementById('budget-tiers-row');
     const clearBtn = document.getElementById('clear-budget-filter-btn');
@@ -1740,19 +1344,17 @@
     }
   }
 
-  function renderProductCardHtml(p, options = {}) {
+  function renderProductCardHtml(p) {
     const pr = getProductPricingInfo(p);
     const cond = normalizeCondition(p.condition);
     const condClass = cond === 'مستعمل' ? 'used' : 'new';
     const condIcon = cond === 'مستعمل' ? '♻️' : '✨';
     const infoText = (p.desc || p.dept || '').trim();
-    const showPlus = options.showPlus !== false;
 
     return `
       <div class="discover-card" onclick="openProductDetailModal('${escapeHtml(p.id)}')">
         <div class="discover-img-box">
           <img src="${p.photo || getDefaultPhotoForDept(p.dept)}" alt="${escapeHtml(p.name)}" />
-          ${showPlus ? `<button type="button" class="discover-plus-btn" title="أضف للسلة" onclick="event.stopPropagation(); addToCart('${escapeHtml(p.id)}')">+</button>` : ''}
         </div>
         <div class="discover-title">${escapeHtml(p.name)}</div>
         ${infoText ? `<div class="discover-info-snippet">${escapeHtml(infoText)}</div>` : ''}
@@ -1854,7 +1456,7 @@
       return;
     }
 
-    grid.innerHTML = list.map(p => renderProductCardHtml(p, { showPlus: true })).join('');
+    grid.innerHTML = list.map(p => renderProductCardHtml(p)).join('');
   }
 
   function populateDeptAndMerchantSelects() {
@@ -1891,6 +1493,7 @@
       document.getElementById('sell-modal-phone').value = state.seeker.phone || '';
       document.getElementById('sell-modal-address').value = state.seeker.address || '';
     }
+    document.getElementById('sell-modal-file').value = '';
     document.getElementById('sell-modal-condition').value = 'جديد';
     document.getElementById('sell-has-offer').checked = false;
     document.getElementById('sell-discount-amount').value = '';
@@ -1904,6 +1507,8 @@
   function closeSellModal() { document.getElementById('sell-modal').style.display = 'none'; }
 
   function onSellModalDeptChange() {
+    const hasCustomFile = document.getElementById('sell-modal-file')?.files?.length > 0;
+    if (hasCustomFile) return;
     const dept = document.getElementById('sell-modal-dept').value;
     sellModalPhotoData = getDefaultPhotoForDept(dept);
     const prev = document.getElementById('sell-modal-preview');
@@ -2000,6 +1605,7 @@
     document.getElementById('sell-modal-price').value = '';
     document.getElementById('sell-modal-shop').value = '';
     document.getElementById('sell-modal-desc').value = '';
+    document.getElementById('sell-modal-file').value = '';
     closeSellModal();
 
     populateDeptAndMerchantSelects();
@@ -2008,13 +1614,6 @@
     if (document.getElementById('screen-store').classList.contains('active')) renderStoreDepartment();
     if (document.getElementById('screen-admin').classList.contains('active')) renderAdminDashboard();
 
-    pushNotification({
-      icon: '⚡',
-      title: `تم نشر «${name}» فوراً`,
-      sub: `${shopName || sellerName} • ${condition} • ${dept}`,
-      targetType: 'product',
-      targetId: newItem.id
-    });
     triggerCustomerNotification('⚡ تم نشر المنتج فوراً', `«${name}» أصبح متاحاً للجميع الآن.`);
   }
 
@@ -2057,14 +1656,11 @@
     const similarList = getSimilarProducts(prod);
 
     const primaryActionHtml = isAvailable
-      ? `
-        <button type="button" class="fit-btn yellow amzn-pd-full-btn" onclick="closeProductDetailModal(); addToCart('${escapeHtml(prod.id)}');">🛒 أضف إلى السلة</button>
-        <button type="button" class="fit-btn buy-now amzn-pd-full-btn" onclick="closeProductDetailModal(); openOrderModal('${escapeHtml(prod.id)}');">⚡ اطلب الآن</button>
-      `
+      ? `<button type="button" class="fit-btn buy-now amzn-pd-full-btn" onclick="closeProductDetailModal(); openOrderModal('${escapeHtml(prod.id)}');">⚡ طلب الآن</button>`
       : `<button type="button" class="fit-btn soft-amber amzn-pd-full-btn" onclick="reserveUnavailableProduct('${escapeHtml(prod.id)}')">🔔 احجزه فور توفره</button>`;
 
     const similarHtml = similarList.length
-      ? `<div class="similar-products-grid">${similarList.map(sp => renderProductCardHtml(sp, { showPlus: false })).join('')}</div>`
+      ? `<div class="similar-products-grid">${similarList.map(sp => renderProductCardHtml(sp)).join('')}</div>`
       : `<div class="info-box" style="text-align:center; color:#64748b;">لا توجد منتجات مشابهة مضافة حالياً.</div>`;
 
     document.getElementById('product-detail-modal-content').innerHTML = `
@@ -2141,104 +1737,13 @@
 
   function closeProductDetailModal() { document.getElementById('product-detail-modal').style.display = 'none'; }
 
-  function updateCartBadges() {
-    const total = state.cart.reduce((s, i) => s + Number(i.qty || 1), 0);
-    const b = document.getElementById('bottom-cart-count');
-    const d = document.getElementById('drawer-cart-count');
-    if (b) b.innerText = String(total);
-    if (d) d.innerText = String(total);
-    renderHeaderAuthBlock();
-  }
-
-  function addToCart(productId) {
-    const prod = state.products.find(p => p.id === productId);
-    if (!prod) return;
-    if (prod.available === false) { reserveUnavailableProduct(productId); return; }
-    const pricing = getProductPricingInfo(prod);
-    const ex = state.cart.find(c => c.productId === productId);
-    if (ex) ex.qty = Number(ex.qty || 1) + 1;
-    else state.cart.push({ productId: prod.id, name: prod.name, price: pricing.currentPrice, sellerName: prod.sellerName, dept: prod.dept, qty: 1 });
-    saveState(false);
-    updateCartBadges();
-    triggerCustomerNotification('🛒 تمت الإضافة للسلة', prod.name);
-  }
-
-  function changeCartQty(productId, delta) {
-    const idx = state.cart.findIndex(c => c.productId === productId);
-    if (idx === -1) return;
-    const next = Number(state.cart[idx].qty || 1) + delta;
-    if (next <= 0) state.cart.splice(idx, 1);
-    else state.cart[idx].qty = next;
-    saveState(false);
-    updateCartBadges();
-    renderCartScreen();
-  }
-
-  function checkoutCart() {
-    if (!state.cart.length) return;
-    const address = (document.getElementById('cart-address-input')?.value || '').trim();
-    const phone = (document.getElementById('cart-phone-input')?.value || '').trim();
-    const buyerName = (document.getElementById('cart-buyer-input')?.value || '').trim() || 'زبون';
-    if (!address) { alert('اكتب العنوان في سقارة'); return; }
-    if (phone) recordPhoneEntry(phone, 'طلب سلة');
-    const timeNow = new Date().toLocaleTimeString('ar-EG', { hour: '2-digit', minute: '2-digit' });
-    state.cart.forEach(item => {
-      state.productOrders.unshift({
-        id: 'ord_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
-        productId: item.productId, productName: item.name, sellerName: item.sellerName,
-        buyerName, qty: Number(item.qty || 1),
-        total: Number(item.price) * Number(item.qty || 1), address, phone, time: timeNow
-      });
-    });
-    state.cart = [];
-    saveState();
-    updateCartBadges();
-    renderCartScreen();
-    triggerCustomerNotification('✅ تم تأكيد الطلب', 'تم تسجيل طلبك بنجاح.');
-  }
-
-  function renderCartScreen() {
-    const container = document.getElementById('cart-panel-content');
-    if (!container) return;
-    updateCartBadges();
-    if (!state.cart.length) {
-      container.innerHTML = `<div class="info-box" style="text-align:center;">السلة فارغة حالياً.</div>`;
-      return;
-    }
-    const sum = state.cart.reduce((a, b) => a + Number(b.price) * Number(b.qty || 1), 0);
-    container.innerHTML = `
-      ${state.cart.map(item => `
-        <div class="info-box" style="display:flex; justify-content:space-between; align-items:center; gap:6px;">
-          <div><strong>${escapeHtml(item.name)}</strong> — <strong>${Number(item.price) * item.qty} ج.م</strong> <div style="font-size:0.7rem; color:#047857;">التاجر: ${escapeHtml(item.sellerName)}</div></div>
-          <div style="display:flex; gap:4px; align-items:center;">
-            <button type="button" class="fit-btn" onclick="changeCartQty('${escapeHtml(item.productId)}', 1)">+</button>
-            <span>${item.qty}</span>
-            <button type="button" class="fit-btn" onclick="changeCartQty('${escapeHtml(item.productId)}', -1)">-</button>
-          </div>
-        </div>
-      `).join('')}
-      <div class="disclaimer-box">
-        <strong>تنويه:</strong> المنصة وسيلة عرض مجانية فقط، والتاجر مسؤول عن المنتج، ولا يُدفع أي مبلغ إلا بعد التأكد من حالة المنتج ومطابقته للمطلوب.
-      </div>
-      <div class="info-box" style="margin-top:6px;">
-        <div style="font-weight:800;">الإجمالي: <span style="color:#059669;">${sum} ج.م</span></div>
-        <div style="margin-top:6px;"><label>اسمك</label><input type="text" id="cart-buyer-input" value="${escapeHtml(state.seeker?.name || '')}" placeholder="اسمك" /></div>
-        <div style="margin-top:6px;"><label>العنوان في سقارة</label><input type="text" id="cart-address-input" value="${escapeHtml(state.seeker?.address || '')}" /></div>
-        <div style="margin-top:6px;"><label>الموبايل</label><input type="tel" id="cart-phone-input" value="${escapeHtml(state.seeker?.phone || '')}" /></div>
-        <button type="button" class="fit-btn buy-now amzn-pd-full-btn" style="margin-top:8px;" onclick="checkoutCart()">✅ إتمام الطلب</button>
-      </div>
-    `;
-  }
-
   function openSideMenu() {
-    closeTopHeaderDropdown();
     const drawerList = document.getElementById('drawer-departments-list');
     if (drawerList) {
       drawerList.innerHTML = getEnabledDepartments().map(d => `
         <button type="button" class="fit-btn" onclick="closeSideMenu(); navigateToDepartment('${escapeHtml(d.key)}');">${escapeHtml(d.icon)} ${escapeHtml(d.label)}</button>
       `).join('');
     }
-    updateCartBadges();
     document.getElementById('menu-drawer-overlay').style.display = 'flex';
   }
   function closeSideMenu() { document.getElementById('menu-drawer-overlay').style.display = 'none'; }
@@ -2246,8 +1751,6 @@
   function syncBottomNavActive(screenId) {
     document.querySelectorAll('.bottom-nav-item').forEach(b => b.classList.remove('active'));
     if (screenId === 'screen-home') document.getElementById('nav-btn-home').classList.add('active');
-    else if (screenId === 'screen-seeker-reg') document.getElementById('nav-btn-you').classList.add('active');
-    else if (screenId === 'screen-cart') document.getElementById('nav-btn-cart').classList.add('active');
     else document.getElementById('nav-btn-menu').classList.add('active');
   }
 
@@ -2255,7 +1758,7 @@
     const q = (document.getElementById('home-search-query')?.value || '').trim().toLowerCase();
     const selectedMerchant = document.getElementById('home-merchant-filter')?.value || 'الكل';
     const resultsEl = document.getElementById('home-search-results');
-    const sectionsToToggle = ['home-hero-carousel', 'home-store-circles-section', 'home-budget-section', 'home-deals-zone', 'home-discover-section'];
+    const sectionsToToggle = ['home-hero-carousel', 'home-budget-section', 'home-deals-zone', 'home-discover-section'];
     if (!resultsEl) return;
 
     const isFiltered = Boolean(q) || (selectedMerchant !== 'الكل');
@@ -2291,22 +1794,21 @@
         <button type="button" class="fit-btn" onclick="goHome()">عرض الكل ✕</button>
       </div>
       <div class="discover-grid">
-        ${prods.map(p => renderProductCardHtml(p, { showPlus: true })).join('')}
+        ${prods.map(p => renderProductCardHtml(p)).join('')}
       </div>
     `;
   }
 
-  function showScreenInternal(screenId) {
-    closeTopHeaderDropdown();
+  function navigateToScreen(screenId) {
     document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
     document.getElementById(screenId).classList.add('active');
     syncBottomNavActive(screenId);
-    renderHeaderAuthBlock();
+    applySiteSettingsToUi();
+    renderAllFooters();
     if (screenId === 'screen-home') {
       populateDeptAndMerchantSelects();
       renderTopHorizontalCategoriesStrip();
       renderHeroCarousel();
-      renderHomeDepartmentsTwoRows();
       renderBudgetTiers();
       renderEmeraldDealsZone();
       renderDiscoverFilterChips();
@@ -2316,13 +1818,7 @@
     window.scrollTo(0, 0);
   }
 
-  function navigateToScreen(screenId, deptKey = '') {
-    showScreenInternal(screenId);
-    pushAppRouteState(screenId, deptKey);
-  }
-
   function goHome() {
-    activeHeaderDropdownType = null;
     activeBudgetMax = null;
     activeDiscoverFilter = 'الكل';
     const qInput = document.getElementById('home-search-query');
@@ -2332,29 +1828,11 @@
     navigateToScreen('screen-home');
   }
 
-  function openSeekerRegistration() {
-    document.getElementById('seeker-name').value = state.seeker?.name || '';
-    document.getElementById('seeker-phone').value = state.seeker?.phone || '';
-    document.getElementById('seeker-address').value = state.seeker?.address || '';
-    navigateToScreen('screen-seeker-reg');
-  }
-
-  function saveSeekerAndBrowse() {
-    const name = document.getElementById('seeker-name').value.trim();
-    const phone = document.getElementById('seeker-phone').value.trim();
-    const address = document.getElementById('seeker-address').value.trim();
-    if (phone) recordPhoneEntry(phone, 'بيانات التوصيل');
-    state.seeker = { name, phone, address };
-    saveState(false);
-    goHome();
-  }
-
   function navigateToDepartment(deptKey) {
     if (isBannedOrRemovedDept(deptKey)) return;
     activeDept = deptKey;
-    activeHeaderDropdownType = null;
     populateDeptAndMerchantSelects();
-    navigateToScreen('screen-store', deptKey);
+    navigateToScreen('screen-store');
     renderStoreDepartment();
   }
 
@@ -2370,7 +1848,7 @@
       return;
     }
 
-    grid.innerHTML = filtered.map(p => renderProductCardHtml(p, { showPlus: true })).join('');
+    grid.innerHTML = filtered.map(p => renderProductCardHtml(p)).join('');
   }
 
   function openOrderModal(productId) {
@@ -2502,7 +1980,6 @@
   }
 
   function openAdminModal() {
-    closeTopHeaderDropdown();
     document.getElementById('admin-pass-input').value = '';
     document.getElementById('admin-modal').style.display = 'flex';
   }
@@ -2609,13 +2086,11 @@
 
   function loadSiteSettingsIntoForm() {
     document.getElementById('cfg-site-name').value = state.settings?.siteName || 'saqqara.eg';
-    document.getElementById('cfg-default-location').value = state.settings?.defaultLocation || 'التوصيل إلى سقارة - البدرشين';
     document.getElementById('cfg-footer-copy').value = state.settings?.footerCopyright || 'حقوق الطبع والنشر © 2026 محفوظة لمنصة saqqara.eg';
   }
 
   function saveSiteSettingsFromAdmin() {
     state.settings.siteName = (document.getElementById('cfg-site-name').value || '').trim() || 'saqqara.eg';
-    state.settings.defaultLocation = (document.getElementById('cfg-default-location').value || '').trim() || 'التوصيل إلى سقارة - البدرشين';
     state.settings.footerCopyright = (document.getElementById('cfg-footer-copy').value || '').trim() || 'حقوق الطبع والنشر © 2026 محفوظة لمنصة saqqara.eg';
     saveState();
     applySiteSettingsToUi();
@@ -2665,7 +2140,6 @@
     document.getElementById('new-dept-name').value = '';
     populateDeptAndMerchantSelects();
     renderTopHorizontalCategoriesStrip();
-    renderHomeDepartmentsTwoRows();
     renderDepartmentsManager();
   }
 
@@ -2683,7 +2157,6 @@
     saveState();
     populateDeptAndMerchantSelects();
     renderTopHorizontalCategoriesStrip();
-    renderHomeDepartmentsTwoRows();
     renderDepartmentsManager();
   }
 
@@ -2694,7 +2167,6 @@
     saveState();
     populateDeptAndMerchantSelects();
     renderTopHorizontalCategoriesStrip();
-    renderHomeDepartmentsTwoRows();
     renderDepartmentsManager();
   }
 
@@ -2705,7 +2177,6 @@
     saveState();
     populateDeptAndMerchantSelects();
     renderTopHorizontalCategoriesStrip();
-    renderHomeDepartmentsTwoRows();
     renderDepartmentsManager();
   }
 
@@ -2715,7 +2186,6 @@
     saveState();
     populateDeptAndMerchantSelects();
     renderTopHorizontalCategoriesStrip();
-    renderHomeDepartmentsTwoRows();
     renderDepartmentsManager();
     triggerCustomerNotification('🔄 تم استعادة الأقسام الافتراضية', '');
   }
@@ -2753,14 +2223,6 @@
     saveState();
     renderAdminDashboard();
   }
-
-  document.addEventListener('click', () => {
-    if (activeHeaderDropdownType) closeTopHeaderDropdown();
-  });
-
-  try {
-    window.history.replaceState({ screen: 'screen-home', dept: activeDept }, '', '#screen-home');
-  } catch (e) {}
 
   refreshAllVisibleViews();
   pullSharedCloudData(false);
