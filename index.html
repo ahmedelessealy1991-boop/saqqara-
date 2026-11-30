@@ -339,7 +339,6 @@
         padding: 16px 16px 15px;
       }
     }
-    /* زينة الفوانيس والهلال والنجوم في الخلفية الرمضانية للكارت */
     .hero-ramadan-lanterns-bg {
       position: absolute;
       inset: 0;
@@ -675,6 +674,25 @@
       font-weight: 700; text-align: right; padding: 3px 0; cursor: pointer; display: block; width: fit-content;
     }
     .footer-link-btn:hover { color: #ffd24c; text-decoration: underline; }
+    .footer-complaint-btn {
+      background: rgba(245, 183, 39, 0.14);
+      border: 1px solid rgba(245, 183, 39, 0.55);
+      color: #ffd24c;
+      border-radius: 999px;
+      padding: 6px 13px;
+      font-size: 0.78rem;
+      font-weight: 800;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      width: fit-content;
+      transition: 0.15s;
+    }
+    .footer-complaint-btn:hover {
+      background: #f5b727;
+      color: #071426;
+    }
     .footer-bottom-dark {
       background: #06101e; padding: 16px 12px 22px; display: flex;
       flex-direction: column; align-items: center; gap: 10px; text-align: center;
@@ -774,13 +792,13 @@
       border-inline-end: 2px solid #d99b16;
     }
 
-    #admin-modal, #sell-modal, #product-detail-modal, #my-merchant-products-modal {
+    #admin-modal, #sell-modal, #product-detail-modal, #my-merchant-products-modal, #complaint-modal, #merchant-profile-modal {
       display: none; position: fixed; inset: 0; background: rgba(7, 20, 38, 0.72);
       z-index: 1150; align-items: center; justify-content: center; padding: 10px;
     }
     .modal-box {
       background: #fffdf7; color: var(--text); border: 1.5px solid var(--amzn-orange); border-radius: 13px;
-      padding: 14px; width: 100%; max-width: 500px; text-align: right; max-height: 90vh; overflow-y: auto;
+      padding: 14px; width: 100%; max-width: 520px; text-align: right; max-height: 90vh; overflow-y: auto;
     }
   </style>
 </head>
@@ -789,6 +807,52 @@
   <div id="toast-notification" class="toast-banner" onclick="this.style.display='none'">
     <div id="toast-title" style="font-weight:bold; font-size:0.88rem; color:#fde68a;"></div>
     <div id="toast-body" style="font-size:0.78rem; margin-top:2px;"></div>
+  </div>
+
+  <!-- نافذة صفحة التاجر وحظره وإزالة منتجاته نهائياً -->
+  <div id="merchant-profile-modal" onclick="if(event.target===this) closeMerchantProfileModal()">
+    <div class="modal-box" id="merchant-profile-modal-content"></div>
+  </div>
+
+  <!-- نافذة الشكاوى والاقتراحات والإبلاغ عن تاجر -->
+  <div id="complaint-modal" onclick="if(event.target===this) closeComplaintModal()">
+    <div class="modal-box">
+      <div style="display:flex; justify-content:space-between; align-items:center; border-bottom:1px solid #e2e8f0; padding-bottom:6px;">
+        <h3 style="margin:0; font-size:0.94rem; color:#b45309;">📩 الشكاوى والاقتراحات والبلاغات</h3>
+        <button type="button" class="fit-btn" onclick="closeComplaintModal()">✕</button>
+      </div>
+      <div style="margin-top:8px;">
+        <label>نوع الرسالة</label>
+        <select id="complaint-type-select">
+          <option value="شكوى">⚠️ تقديم شكوى</option>
+          <option value="بلاغ عن تاجر">🚨 إبلاغ عن تاجر أو منتج</option>
+          <option value="اقتراح تعديل">💡 اقتراح تعديل أو إضافة</option>
+          <option value="استفسار">💬 أخرى</option>
+        </select>
+      </div>
+      <div style="display:grid; grid-template-columns:1fr 1fr; gap:6px; margin-top:8px;">
+        <div><label>اسمك (اختياري)</label><input type="text" id="complaint-sender-name" placeholder="اكتب اسمك" /></div>
+        <div><label>رقم موبايلك (اختياري)</label><input type="tel" id="complaint-sender-phone" placeholder="01xxxxxxxxx" /></div>
+      </div>
+
+      <div style="margin-top:10px; padding-top:8px; border-top:1px dashed #cbd5e1;">
+        <div style="font-size:0.78rem; font-weight:900; color:#92400e; margin-bottom:6px;">🏪 بيانات التاجر المعروض في الموقع (إن وُجدت)</div>
+        <div style="display:grid; grid-template-columns:1fr 1fr; gap:6px;">
+          <div><label>اسم التاجر</label><input type="text" id="complaint-target-merchant" placeholder="اسم التاجر كما هو معروض" /></div>
+          <div><label>اسم المحل (إن وُجد)</label><input type="text" id="complaint-target-shop" placeholder="اسم المحل إن وُجد" /></div>
+        </div>
+        <div style="display:grid; grid-template-columns:1fr 1fr; gap:6px; margin-top:6px;">
+          <div><label>رقم موبايل التاجر</label><input type="tel" id="complaint-target-phone" placeholder="01xxxxxxxxx" /></div>
+          <div><label>عنوان التاجر / المحل (إن وُجد)</label><input type="text" id="complaint-target-address" placeholder="العنوان إن وُجد" /></div>
+        </div>
+      </div>
+
+      <div style="margin-top:8px;">
+        <label>تفاصيل الشكوى أو الاقتراح أو البلاغ</label>
+        <textarea id="complaint-message-input" rows="3" placeholder="اكتب تفاصيل المشكلة أو اقتراح التعديل بوضوح..."></textarea>
+      </div>
+      <button type="button" class="fit-btn yellow" style="margin-top:10px; width:100%;" onclick="submitComplaintOrSuggestion()">📤 إرسال إلى الإدارة</button>
+    </div>
   </div>
 
   <!-- نافذة إدارة منتجات التاجر -->
@@ -884,6 +948,7 @@
       <button type="button" class="fit-btn" onclick="closeSideMenu(); goHome();">🏠 الصفحة الرئيسية</button>
       <button type="button" class="fit-btn" onclick="closeSideMenu(); openMyMerchantProductsModal();">📦 إدارة منتجاتي</button>
       <button type="button" class="fit-btn yellow" onclick="closeSideMenu(); openSellModal('sell');">🏮 أضف منتج</button>
+      <button type="button" class="fit-btn soft-amber" onclick="closeSideMenu(); openComplaintModal();">📩 الشكاوى والاقتراحات</button>
       <button type="button" class="fit-btn orange" onclick="closeSideMenu(); openAdminModal();">🔒 الإدارة والإعلانات والتحكم</button>
       <div style="font-size:0.75rem; font-weight:800; color:#b45309; margin-top:4px;">🏮 الأقسام:</div>
       <div id="drawer-departments-list" style="display:flex; flex-direction:column; gap:4px;"></div>
@@ -1085,6 +1150,7 @@
       <div class="admin-tabs-bar">
         <button type="button" class="admin-tab-btn active" id="tab-btn-ads" onclick="switchAdminTab('ads')">📢 إدارة الإعلانات والعروض</button>
         <button type="button" class="admin-tab-btn" id="tab-btn-content" onclick="switchAdminTab('content')">🗑️ المنتجات</button>
+        <button type="button" class="admin-tab-btn" id="tab-btn-complaints" onclick="switchAdminTab('complaints')">📩 الشكاوى والحظر</button>
         <button type="button" class="admin-tab-btn" id="tab-btn-settings" onclick="switchAdminTab('settings')">⚙️ إعدادات الموقع</button>
         <button type="button" class="admin-tab-btn" id="tab-btn-depts" onclick="switchAdminTab('depts')">🗂️ الأقسام</button>
         <button type="button" class="admin-tab-btn" id="tab-btn-users" onclick="switchAdminTab('users')">📞 سجل الموبايلات</button>
@@ -1136,6 +1202,36 @@
       <div id="admin-tab-content" style="display:none; flex-direction:column; gap:8px;">
         <h3 style="margin:4px 0 2px; font-size:0.88rem; color:#b45309;">🏷️ المنتجات المنشورة حالياً</h3>
         <div id="admin-approved-products"></div>
+      </div>
+
+      <!-- تبويب الشكاوى والاقتراحات وحظر التجار والموبايلات -->
+      <div id="admin-tab-complaints" style="display:none; flex-direction:column; gap:10px;">
+        <div class="info-box" style="border-right-color:#dc2626;">
+          <div style="font-weight:900; font-size:0.88rem; margin-bottom:6px; color:#991b1b;">🚫 حظر تاجر أو رقم موبايل وإزالة جميع منتجاته نهائياً</div>
+          <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
+            <div>
+              <label>اسم التاجر أو المحل المحظور</label>
+              <input type="text" id="ban-merchant-name-input" placeholder="اكتب اسم التاجر أو المحل..." />
+            </div>
+            <div>
+              <label>رقم الموبايل المحظور</label>
+              <input type="tel" id="ban-merchant-phone-input" placeholder="01xxxxxxxxx" />
+            </div>
+          </div>
+          <div style="margin-top:8px;">
+            <label>سبب الحظر (اختياري)</label>
+            <input type="text" id="ban-reason-input" placeholder="مثال: مخالفة شروط النشر أو شكوى عملاء" />
+          </div>
+          <div style="display:flex; gap:8px; flex-wrap:wrap; margin-top:10px;">
+            <button type="button" class="fit-btn red" onclick="addMerchantOrPhoneBan()">🚫 حظر وحذف جميع منتجاته نهائياً</button>
+          </div>
+        </div>
+
+        <h3 style="margin:2px 0; font-size:0.88rem; color:#991b1b;">📋 التجار والموبايلات المحظورة حالياً</h3>
+        <div id="admin-banned-merchants-list"></div>
+
+        <h3 style="margin:6px 0 2px; font-size:0.88rem; color:#0f172a;">📩 الشكاوى والاقتراحات والبلاغات الواردة</h3>
+        <div id="admin-complaints-list"></div>
       </div>
 
       <div id="admin-tab-settings" style="display:none; flex-direction:column; gap:8px;">
@@ -1197,6 +1293,20 @@
       .replace(/>/g, '&gt;')
       .replace(/"/g, '&quot;')
       .replace(/'/g, '&#39;');
+  }
+
+  function normalizePhoneDigits(phone) {
+    let digits = String(phone || '').replace(/\D/g, '');
+    if (digits.startsWith('20') && digits.length >= 12) {
+      digits = '0' + digits.slice(2);
+    } else if (digits.startsWith('0020') && digits.length >= 14) {
+      digits = '0' + digits.slice(4);
+    }
+    return digits;
+  }
+
+  function normalizeNameKey(name) {
+    return String(name || '').trim().toLowerCase().replace(/\s+/g, ' ');
   }
 
   function svgToBase64DataUri(svg) {
@@ -1281,7 +1391,6 @@
     { id: 'b_2500', maxPrice: 2500, prefix: 'أقل من', num: '2500', unit: 'جنيه', caption: 'أقل من 2500 جنيه' }
   ];
 
-  /* خلفيات رمضانية غنية للبانرات والإعلانات */
   const BANNER_THEMES = {
     emerald: 'radial-gradient(circle at 85% 15%, rgba(255, 224, 102, 0.24) 0%, transparent 45%), linear-gradient(170deg, #065f46 0%, #064e3b 52%, #032f24 100%)',
     ocean: 'radial-gradient(circle at 85% 15%, rgba(255, 224, 102, 0.22) 0%, transparent 45%), linear-gradient(170deg, #133966 0%, #0b2340 55%, #061324 100%)',
@@ -1343,6 +1452,8 @@
       ],
       seeker: { name: '', phone: '', address: '' },
       phoneLogs: [],
+      complaints: [],
+      bannedMerchants: [],
       departments: MEGA_STORE_DEPARTMENTS.map(d => ({ ...d })),
       products: []
     };
@@ -1368,6 +1479,8 @@
     }
     state.seeker = Object.assign({}, base.seeker, state.seeker || {});
     state.phoneLogs = Array.isArray(state.phoneLogs) ? state.phoneLogs : [];
+    state.complaints = Array.isArray(state.complaints) ? state.complaints : [];
+    state.bannedMerchants = Array.isArray(state.bannedMerchants) ? state.bannedMerchants : [];
     state.departments = (Array.isArray(state.departments) && state.departments.length ? state.departments : MEGA_STORE_DEPARTMENTS.map(d => ({ ...d })))
       .filter(d => !isBannedOrRemovedDept(d.key) && !isBannedOrRemovedDept(d.label));
     if (!state.departments.length) {
@@ -1378,12 +1491,78 @@
       if (!d.photo) d.photo = (preset && preset.photo) || getDefaultPhotoForDept(d.key);
     });
     state.products = (Array.isArray(state.products) ? state.products : [])
-      .filter(p => p && !isBannedOrRemovedDept(p.dept))
+      .filter(p => p && !isBannedOrRemovedDept(p.dept) && !checkMerchantBanStatus(p.sellerName, p.shopName, p.sellerPhone).banned)
       .map(p => Object.assign({}, p, {
         condition: normalizeCondition(p.condition),
         createdAt: Number(p.createdAt) || extractTimestampFromId(p.id) || 0
       }));
     if (!Array.isArray(state.promoBanners)) state.promoBanners = base.promoBanners;
+  }
+
+  function checkMerchantBanStatus(sellerName, shopName, phone) {
+    const cleanPhone = normalizePhoneDigits(phone);
+    const namesToCheck = [normalizeNameKey(sellerName), normalizeNameKey(shopName)].filter(Boolean);
+
+    for (const b of state.bannedMerchants) {
+      const bPhone = normalizePhoneDigits(b.phone);
+      const bNames = [normalizeNameKey(b.merchantName), normalizeNameKey(b.shopName)].filter(Boolean);
+
+      if (cleanPhone && bPhone && cleanPhone === bPhone) {
+        return { banned: true, reason: b.reason || 'تم حظر رقم الموبايل من النشر داخل الموقع' };
+      }
+      if (namesToCheck.length && bNames.some(bn => namesToCheck.includes(bn))) {
+        return { banned: true, reason: b.reason || 'تم حظر هذا التاجر من النشر داخل الموقع' };
+      }
+    }
+    return { banned: false, reason: '' };
+  }
+
+  function productMatchesMerchantQuery(p, merchantName = '', shopName = '', phone = '') {
+    const qPhone = normalizePhoneDigits(phone);
+    const pPhone = normalizePhoneDigits(p.sellerPhone);
+    if (qPhone && pPhone && qPhone === pPhone) return true;
+
+    const queryNames = [normalizeNameKey(merchantName), normalizeNameKey(shopName)].filter(Boolean);
+    const pNames = [normalizeNameKey(p.sellerName), normalizeNameKey(p.shopName)].filter(Boolean);
+    if (queryNames.length && pNames.some(pn => queryNames.some(qn => pn === qn || pn.includes(qn) || qn.includes(pn)))) {
+      return true;
+    }
+    return false;
+  }
+
+  function banMerchantAndPurgeProducts(merchantName, shopName, phone, reason = '') {
+    const cleanMerchant = (merchantName || '').trim();
+    const cleanShop = (shopName || '').trim();
+    const cleanPhone = normalizePhoneDigits(phone);
+    const banReason = (reason || '').trim() || 'محظور من النشر بواسطة الإدارة وتمت إزالة منتجاته نهائياً';
+
+    const alreadyExists = state.bannedMerchants.some(b => {
+      const samePhone = cleanPhone && normalizePhoneDigits(b.phone) === cleanPhone;
+      const sameName = (cleanMerchant || cleanShop) && (
+        normalizeNameKey(b.merchantName) === normalizeNameKey(cleanMerchant || cleanShop) ||
+        normalizeNameKey(b.shopName) === normalizeNameKey(cleanShop || cleanMerchant)
+      );
+      return samePhone || sameName;
+    });
+
+    if (!alreadyExists) {
+      state.bannedMerchants.unshift({
+        id: 'ban_' + Date.now(),
+        merchantName: cleanMerchant || cleanShop,
+        shopName: cleanShop || cleanMerchant,
+        phone: cleanPhone,
+        reason: banReason,
+        createdAt: new Date().toLocaleString('ar-EG', { hour: '2-digit', minute: '2-digit', day: 'numeric', month: 'short' })
+      });
+    }
+
+    const beforeCount = state.products.length;
+    state.products = state.products.filter(p => !productMatchesMerchantQuery(p, cleanMerchant, cleanShop, cleanPhone));
+    const removedCount = beforeCount - state.products.length;
+
+    saveState();
+    refreshAllVisibleViews();
+    return removedCount;
   }
 
   function getOrderedBanners() {
@@ -1414,6 +1593,8 @@
       departments: state.departments,
       products: state.products,
       phoneLogs: state.phoneLogs,
+      complaints: state.complaints,
+      bannedMerchants: state.bannedMerchants,
       updatedAt: Date.now()
     };
     try {
@@ -1465,6 +1646,8 @@
       if (Array.isArray(remote.departments) && remote.departments.length) state.departments = remote.departments;
       if (Array.isArray(remote.products)) state.products = remote.products;
       if (Array.isArray(remote.phoneLogs)) state.phoneLogs = remote.phoneLogs;
+      if (Array.isArray(remote.complaints)) state.complaints = remote.complaints;
+      if (Array.isArray(remote.bannedMerchants)) state.bannedMerchants = remote.bannedMerchants;
 
       sanitizeStateShape();
       saveState(false);
@@ -1538,6 +1721,7 @@
               <button type="button" class="footer-link-btn" onclick="goHome()">🏠 الصفحة الرئيسية</button>
             </div>
             <div style="display:flex; flex-direction:column; gap:8px;">
+              <button type="button" class="footer-complaint-btn" onclick="openComplaintModal()">📩 الشكاوى والاقتراحات</button>
               <button type="button" class="footer-link-btn" onclick="openAdminModal()">🔒 لوحة الإدارة والإعلانات</button>
             </div>
           </div>
@@ -1558,6 +1742,127 @@
       const el = document.getElementById(id);
       if (el) el.innerHTML = renderSiteFooterHtml();
     });
+  }
+
+  function openComplaintModal(presetMerchant = '', presetShop = '', presetPhone = '', presetAddress = '') {
+    document.getElementById('complaint-target-merchant').value = presetMerchant || '';
+    document.getElementById('complaint-target-shop').value = presetShop || '';
+    document.getElementById('complaint-target-phone').value = presetPhone || '';
+    document.getElementById('complaint-target-address').value = presetAddress || '';
+    document.getElementById('complaint-message-input').value = '';
+    document.getElementById('complaint-modal').style.display = 'flex';
+  }
+
+  function closeComplaintModal() {
+    document.getElementById('complaint-modal').style.display = 'none';
+  }
+
+  function submitComplaintOrSuggestion() {
+    const type = document.getElementById('complaint-type-select').value;
+    const senderName = (document.getElementById('complaint-sender-name').value || '').trim();
+    const senderPhone = (document.getElementById('complaint-sender-phone').value || '').trim();
+    const targetMerchant = (document.getElementById('complaint-target-merchant').value || '').trim();
+    const targetShop = (document.getElementById('complaint-target-shop').value || '').trim();
+    const targetPhone = (document.getElementById('complaint-target-phone').value || '').trim();
+    const targetAddress = (document.getElementById('complaint-target-address').value || '').trim();
+    const message = (document.getElementById('complaint-message-input').value || '').trim();
+
+    if (!message) {
+      alert('اكتب تفاصيل الشكوى أو الاقتراح أولاً');
+      return;
+    }
+
+    const now = new Date().toLocaleString('ar-EG', { hour: '2-digit', minute: '2-digit', day: 'numeric', month: 'short' });
+    state.complaints.unshift({
+      id: 'cmp_' + Date.now(),
+      type,
+      senderName: senderName || 'عميل',
+      senderPhone,
+      targetMerchant,
+      targetShop,
+      targetPhone,
+      targetAddress,
+      message,
+      time: now
+    });
+    saveState();
+
+    document.getElementById('complaint-message-input').value = '';
+    document.getElementById('complaint-target-merchant').value = '';
+    document.getElementById('complaint-target-shop').value = '';
+    document.getElementById('complaint-target-phone').value = '';
+    document.getElementById('complaint-target-address').value = '';
+    closeComplaintModal();
+    if (document.getElementById('screen-admin').classList.contains('active')) {
+      renderComplaintsAndBansTab();
+    }
+    triggerCustomerNotification('📩 تم استلام رسالتك', 'تم إرسال الشكوى أو الاقتراح إلى إدارة الموقع بنجاح.');
+  }
+
+  function openMerchantProfileModal(merchantName = '', shopName = '', phone = '', address = '') {
+    const matchedProducts = getProductsNewestFirst().filter(p => productMatchesMerchantQuery(p, merchantName, shopName, phone));
+    const firstProd = matchedProducts[0] || {};
+    const displayMerchant = merchantName || firstProd.sellerName || 'غير محدد';
+    const displayShop = shopName || firstProd.shopName || 'غير محدد';
+    const displayPhone = phone || firstProd.sellerPhone || 'غير محدد';
+    const displayAddress = address || firstProd.sellerAddress || 'غير محدد';
+    const banStatus = checkMerchantBanStatus(displayMerchant, displayShop, displayPhone);
+
+    const prodsHtml = matchedProducts.length
+      ? matchedProducts.map(p => `
+          <div class="admin-control-row">
+            <div>
+              <strong>${escapeHtml(p.name)}</strong> — <strong>${p.price} ج.م</strong>
+              <div style="font-size:0.7rem; color:#475569;">${escapeHtml(p.dept || '')} • ${escapeHtml(normalizeCondition(p.condition))}</div>
+            </div>
+            <button type="button" class="fit-btn red" onclick="deleteProductByMerchant('${escapeHtml(p.id)}'); openMerchantProfileModal('${escapeHtml(displayMerchant)}', '${escapeHtml(displayShop)}', '${escapeHtml(displayPhone)}', '${escapeHtml(displayAddress)}');">🗑️ حذف المنتج</button>
+          </div>
+        `).join('')
+      : `<div class="info-box" style="color:var(--muted);">لا توجد منتجات حالياً مسجلة لهذا التاجر.</div>`;
+
+    document.getElementById('merchant-profile-modal-content').innerHTML = `
+      <div style="display:flex; justify-content:space-between; align-items:center; border-bottom:1px solid #e2e8f0; padding-bottom:6px;">
+        <h3 style="margin:0; font-size:0.94rem; color:#b45309;">🏪 صفحة التاجر وإدارة الحظر</h3>
+        <button type="button" class="fit-btn" onclick="closeMerchantProfileModal()">✕</button>
+      </div>
+
+      <div class="info-box" style="margin-top:8px;">
+        <div><strong>👤 اسم التاجر:</strong> ${escapeHtml(displayMerchant)}</div>
+        <div style="margin-top:3px;"><strong>🏪 اسم المحل:</strong> ${escapeHtml(displayShop)}</div>
+        <div style="margin-top:3px;"><strong>📞 رقم الموبايل:</strong> <span dir="ltr">${escapeHtml(displayPhone)}</span></div>
+        <div style="margin-top:3px;"><strong>📍 العنوان:</strong> ${escapeHtml(displayAddress)}</div>
+        <div style="margin-top:6px; font-weight:900; color:${banStatus.banned ? '#dc2626' : '#059669'};">
+          ${banStatus.banned ? `🚫 حالة التاجر: محظور (${escapeHtml(banStatus.reason)})` : '✅ حالة التاجر: غير محظور'}
+        </div>
+      </div>
+
+      <div style="display:flex; gap:8px; flex-wrap:wrap; margin-top:10px;">
+        <button type="button" class="fit-btn red" onclick="confirmBanMerchantFromProfile('${escapeHtml(displayMerchant)}', '${escapeHtml(displayShop)}', '${escapeHtml(displayPhone)}')">
+          🚫 حظر التاجر وحذف جميع منتجاته نهائياً
+        </button>
+      </div>
+
+      <h4 style="margin:12px 0 6px; font-size:0.86rem; color:#0f172a;">📦 منتجات التاجر الحالية (${matchedProducts.length})</h4>
+      <div style="display:flex; flex-direction:column; gap:6px;">${prodsHtml}</div>
+    `;
+
+    document.getElementById('merchant-profile-modal').style.display = 'flex';
+  }
+
+  function closeMerchantProfileModal() {
+    document.getElementById('merchant-profile-modal').style.display = 'none';
+  }
+
+  function confirmBanMerchantFromProfile(merchantName, shopName, phone) {
+    const label = shopName || merchantName || phone || 'هذا التاجر';
+    if (!confirm(`تأكيد حظر «${label}»${phone && phone !== 'غير محدد' ? ` ورقم الموبايل (${phone})` : ''} وحذف جميع منتجاته نهائياً من الموقع؟`)) return;
+    const removedCount = banMerchantAndPurgeProducts(merchantName, shopName, phone);
+    closeMerchantProfileModal();
+    if (document.getElementById('screen-admin').classList.contains('active')) {
+      renderComplaintsAndBansTab();
+      renderAdminDashboard();
+    }
+    triggerCustomerNotification('🚫 تم حظر التاجر وإزالة منتجاته', `تم حذف ${removedCount} منتج نهائياً.`);
   }
 
   function recordPhoneEntry(phone, sourceLabel = 'إضافة منتج') {
@@ -1594,7 +1899,6 @@
     } catch (e) {}
   }
 
-  /* الإعلانات: بدون شارة علوية، بخلفية رمضانية وزينة فوانيس وهلال ونجوم */
   function renderHeroCarousel() {
     const track = document.getElementById('hero-carousel-track');
     if (!track) return;
@@ -1925,6 +2229,12 @@
 
     if (!name || !rawOriginalPrice || rawOriginalPrice <= 0 || !sellerName || !sellerPhone || !sellerAddress) {
       alert('أكمل اسم المنتج والسعر واسم التاجر ورقم الموبايل والعنوان');
+      return;
+    }
+
+    const banCheck = checkMerchantBanStatus(sellerName, shopName, sellerPhone);
+    if (banCheck.banned) {
+      alert(`🚫 غير مسموح بالنشر: ${banCheck.reason}`);
       return;
     }
 
@@ -2287,7 +2597,7 @@
   }
 
   function switchAdminTab(tabName) {
-    ['ads', 'content', 'settings', 'depts', 'users', 'security'].forEach(t => {
+    ['ads', 'content', 'complaints', 'settings', 'depts', 'users', 'security'].forEach(t => {
       const pane = document.getElementById('admin-tab-' + t);
       const btn = document.getElementById('tab-btn-' + t);
       if (pane) pane.style.display = (t === tabName) ? 'flex' : 'none';
@@ -2298,9 +2608,96 @@
       renderAdminBannersList();
     }
     if (tabName === 'content') renderAdminDashboard();
+    if (tabName === 'complaints') renderComplaintsAndBansTab();
     if (tabName === 'settings') loadSiteSettingsIntoForm();
     if (tabName === 'depts') renderDepartmentsManager();
     if (tabName === 'users') renderPhonesDatabase();
+  }
+
+  function addMerchantOrPhoneBan() {
+    const merchantName = (document.getElementById('ban-merchant-name-input').value || '').trim();
+    const rawPhone = (document.getElementById('ban-merchant-phone-input').value || '').trim();
+    const cleanPhone = normalizePhoneDigits(rawPhone);
+    const reason = (document.getElementById('ban-reason-input').value || '').trim() || 'محظور من النشر بواسطة الإدارة';
+
+    if (!merchantName && !cleanPhone) {
+      alert('اكتب اسم التاجر أو المحل أو رقم الموبايل المراد حظره');
+      return;
+    }
+
+    const removedCount = banMerchantAndPurgeProducts(merchantName, merchantName, cleanPhone, reason);
+
+    document.getElementById('ban-merchant-name-input').value = '';
+    document.getElementById('ban-merchant-phone-input').value = '';
+    document.getElementById('ban-reason-input').value = '';
+    renderComplaintsAndBansTab();
+    triggerCustomerNotification('🚫 تم حظر التاجر وحذف منتجاته', `تمت إزالة ${removedCount} منتج نهائياً ومنع النشر.`);
+  }
+
+  function quickBanFromProduct(sellerName, shopName, phone) {
+    const label = shopName || sellerName || phone;
+    if (!confirm(`حظر «${label}»${phone ? ` ورقم الموبايل (${phone})` : ''} وحذف جميع منتجاته نهائياً من الموقع؟`)) return;
+    const removedCount = banMerchantAndPurgeProducts(sellerName, shopName, phone, 'محظور بواسطة الإدارة من قائمة المنتجات');
+    if (document.getElementById('admin-tab-complaints')?.style.display === 'flex') {
+      renderComplaintsAndBansTab();
+    }
+    triggerCustomerNotification('🚫 تم حظر التاجر وحذف منتجاته', `تم حذف ${removedCount} منتج نهائياً.`);
+  }
+
+  function removeMerchantBan(banId) {
+    state.bannedMerchants = state.bannedMerchants.filter(b => b.id !== banId);
+    saveState();
+    renderComplaintsAndBansTab();
+  }
+
+  function deleteComplaintItem(cmpId) {
+    state.complaints = state.complaints.filter(c => c.id !== cmpId);
+    saveState();
+    renderComplaintsAndBansTab();
+  }
+
+  function renderComplaintsAndBansTab() {
+    const bansBox = document.getElementById('admin-banned-merchants-list');
+    if (bansBox) {
+      bansBox.innerHTML = state.bannedMerchants.length
+        ? state.bannedMerchants.map(b => `
+          <div class="admin-control-row">
+            <div>
+              <strong>🚫 ${escapeHtml(b.merchantName || b.shopName || 'رقم محظور')}</strong>
+              ${b.phone ? `<span dir="ltr" style="color:#b91c1c; font-weight:800;"> • ${escapeHtml(b.phone)}</span>` : ''}
+              <div style="font-size:0.72rem; color:#475569;">${escapeHtml(b.reason || '')} • ${escapeHtml(b.createdAt || '')}</div>
+            </div>
+            <button type="button" class="fit-btn green" onclick="removeMerchantBan('${escapeHtml(b.id)}')">فك الحظر</button>
+          </div>
+        `).join('')
+        : `<div class="info-box" style="color:var(--muted);">لا يوجد تجار أو أرقام موبايلات محظورة حالياً.</div>`;
+    }
+
+    const cmpBox = document.getElementById('admin-complaints-list');
+    if (cmpBox) {
+      cmpBox.innerHTML = state.complaints.length
+        ? state.complaints.map(c => `
+          <div class="admin-control-row">
+            <div style="flex:1; min-width:220px;">
+              <strong>📩 [${escapeHtml(c.type)}]</strong> من: <strong>${escapeHtml(c.senderName)}</strong>
+              ${c.senderPhone ? `<span dir="ltr"> (${escapeHtml(c.senderPhone)})</span>` : ''}
+              <div style="font-size:0.74rem; color:#b91c1c; font-weight:800; margin-top:3px;">
+                ${c.targetMerchant ? `👤 التاجر: ${escapeHtml(c.targetMerchant)} ` : ''}
+                ${c.targetShop ? `• 🏪 المحل: ${escapeHtml(c.targetShop)} ` : ''}
+                ${c.targetPhone ? `• 📞 الموبايل: <span dir="ltr">${escapeHtml(c.targetPhone)}</span> ` : ''}
+                ${c.targetAddress ? `• 📍 العنوان: ${escapeHtml(c.targetAddress)}` : ''}
+              </div>
+              <div style="font-size:0.78rem; color:#0f172a; margin-top:3px;">${escapeHtml(c.message)}</div>
+              <div style="font-size:0.68rem; color:#64748b; margin-top:2px;">${escapeHtml(c.time)}</div>
+            </div>
+            <div style="display:flex; gap:4px; flex-wrap:wrap;">
+              <button type="button" class="fit-btn orange" onclick="openMerchantProfileModal('${escapeHtml(c.targetMerchant || '')}', '${escapeHtml(c.targetShop || '')}', '${escapeHtml(c.targetPhone || '')}', '${escapeHtml(c.targetAddress || '')}')">🏪 صفحة التاجر</button>
+              <button type="button" class="fit-btn red" onclick="deleteComplaintItem('${escapeHtml(c.id)}')">🗑️ حذف</button>
+            </div>
+          </div>
+        `).join('')
+        : `<div class="info-box" style="color:var(--muted);">لا توجد شكاوى أو اقتراحات واردة حالياً.</div>`;
+    }
   }
 
   function handleAdminAdPhoto(event) {
@@ -2499,7 +2896,19 @@
   function renderAdminDashboard() {
     const appProdEl = document.getElementById('admin-approved-products');
     appProdEl.innerHTML = getProductsNewestFirst().length
-      ? getProductsNewestFirst().map(p => `<div class="admin-control-row"><div><strong>${escapeHtml(p.name)}</strong> (${escapeHtml(normalizeCondition(p.condition))} • ${p.price} ج.م) — ${escapeHtml(p.shopName || p.sellerName)} • ${escapeHtml(p.dept || '')}</div><button class="fit-btn red" onclick="deleteProductByMerchant('${escapeHtml(p.id)}')">🗑️ حذف</button></div>`).join('')
+      ? getProductsNewestFirst().map(p => `
+        <div class="admin-control-row">
+          <div>
+            <strong>${escapeHtml(p.name)}</strong> (${escapeHtml(normalizeCondition(p.condition))} • ${p.price} ج.م) — ${escapeHtml(p.shopName || p.sellerName)}
+            ${p.sellerPhone ? `<span dir="ltr"> • ${escapeHtml(p.sellerPhone)}</span>` : ''}
+            • ${escapeHtml(p.dept || '')}
+          </div>
+          <div style="display:flex; gap:4px; flex-wrap:wrap;">
+            <button class="fit-btn soft-amber" onclick="quickBanFromProduct('${escapeHtml(p.sellerName || '')}', '${escapeHtml(p.shopName || '')}', '${escapeHtml(p.sellerPhone || '')}')">🚫 حظر التاجر والموبايل</button>
+            <button class="fit-btn red" onclick="deleteProductByMerchant('${escapeHtml(p.id)}')">🗑️ حذف</button>
+          </div>
+        </div>
+      `).join('')
       : `<div class="info-box" style="color:var(--muted);">لا توجد منتجات منشورة حالياً.</div>`;
   }
 
