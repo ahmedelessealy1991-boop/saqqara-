@@ -45,10 +45,10 @@
       --amzn-blue: #0f766e;
       --bg-page: radial-gradient(circle at top, #15365c 0%, #09182c 55%, #050d18 100%);
       --bg-surface: #fffdf7;
-      --bg-card: linear-gradient(180deg, #fffbeb 0%, #fef3c7 100%);
+      --bg-card: linear-gradient(180deg, #ff8811 0%, #f59e0b 48%, #d97706 100%);
       --bg-soft: #f8fafc;
       --border-soft: #e2e8f0;
-      --border-card: #d99b16;
+      --border-card: rgba(255, 226, 125, 0.85);
       --text: #0f172a;
       --muted: #565959;
       --success: #059669;
@@ -268,14 +268,22 @@
       font-weight: 900;
       color: #ffd24c;
     }
-    .seo-intro-strip h1::before {
-      content: "🏮 ";
-    }
-    .seo-intro-strip h1::after {
-      content: " 🌙";
+    .seo-intro-strip h1::before { content: "🏮 "; }
+    .seo-intro-strip h1::after { content: " 🌙"; }
+
+    /* نمط موحد مستوحى من الكارت المرفق: نصوص وسعر في الأعلى، صورة المنتج في الأسفل مع نقشة نقاط ولمعة */
+    .promo-card-dots-overlay {
+      position: absolute;
+      inset: 0;
+      background-image: radial-gradient(rgba(255, 248, 220, 0.28) 1.35px, transparent 1.35px);
+      background-size: 10px 10px;
+      mask-image: linear-gradient(155deg, transparent 36%, rgba(0, 0, 0, 0.85) 100%);
+      -webkit-mask-image: linear-gradient(155deg, transparent 36%, rgba(0, 0, 0, 0.85) 100%);
+      pointer-events: none;
+      z-index: 1;
     }
 
-    /* منطقة الإعلانات بدون إطار، بعرض مضبوط ليظهر جزء من الإعلان التالي مع الحفاظ على الزينة والهلال والنجوم */
+    /* منطقة الإعلانات: كارتين جنب بعض، نصوص وعنوان في الأعلى والصورة في الأسفل */
     .hero-carousel-box {
       position: relative;
       width: calc(100% - 16px);
@@ -297,71 +305,63 @@
       scrollbar-width: none;
       width: 100%;
     }
-    .hero-carousel-track::-webkit-scrollbar {
-      display: none;
-    }
+    .hero-carousel-track::-webkit-scrollbar { display: none; }
     .hero-slide-card {
-      width: 73%;
-      min-width: 73%;
+      width: calc(50% - 5px);
+      min-width: calc(50% - 5px);
       flex-shrink: 0;
       scroll-snap-align: start;
-      border-radius: 14px;
-      padding: 16px 14px;
+      border-radius: 16px;
+      padding: 13px 12px 14px;
       color: #ffffff;
       display: flex;
       flex-direction: column;
       align-items: stretch;
       justify-content: space-between;
-      gap: 12px;
+      gap: 10px;
       text-align: right;
       cursor: pointer;
       position: relative;
       overflow: hidden;
-      min-height: 315px;
-      border: none;
-      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.28);
+      min-height: 345px;
+      border: 1.5px solid rgba(255, 226, 125, 0.72);
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.32);
     }
     @media (min-width: 768px) {
       .hero-slide-card {
-        width: 52%;
-        min-width: 52%;
-        flex-direction: row;
-        align-items: center;
-        min-height: 300px;
-        padding: 20px 22px;
+        width: calc(50% - 5px);
+        min-width: calc(50% - 5px);
+        min-height: 360px;
+        padding: 15px 16px 16px;
       }
     }
-    .hero-slide-card::before {
-      content: "🏮 ✦ 🌙 ✨ 🏮";
-      position: absolute;
-      top: 8px;
-      left: 12px;
-      font-size: 0.85rem;
-      letter-spacing: 3px;
-      opacity: 0.72;
-      pointer-events: none;
+    .hero-slide-content {
+      order: -1;
+      z-index: 2;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-start;
+      gap: 3px;
     }
-    .hero-slide-content { flex: 1; z-index: 2; }
     .hero-slide-tag {
-      display: inline-block; background: rgba(255, 215, 100, 0.24);
-      border: 1px solid rgba(255, 226, 125, 0.55);
-      color: #fde68a;
-      padding: 3px 10px; border-radius: 999px; font-size: 0.72rem; font-weight: 900; margin-bottom: 8px;
+      display: inline-block; width: fit-content; background: rgba(255, 255, 255, 0.2);
+      border: 1px solid rgba(255, 255, 255, 0.45);
+      color: #ffffff;
+      padding: 2px 8px; border-radius: 999px; font-size: 0.66rem; font-weight: 900; margin-bottom: 3px;
     }
-    .hero-slide-title { font-size: 1.2rem; font-weight: 900; line-height: 1.28; margin-bottom: 6px; color: #ffffff; }
-    .hero-slide-merchant { font-size: 0.82rem; font-weight: 800; color: #ffd24c; margin-bottom: 6px; }
-    .hero-slide-sub { font-size: 0.8rem; opacity: 0.96; line-height: 1.45; max-width: 520px; }
+    .hero-slide-title { font-size: 1.02rem; font-weight: 900; line-height: 1.25; color: #ffffff; }
+    .hero-slide-merchant { font-size: 0.76rem; font-weight: 800; color: #fffbeb; }
+    .hero-slide-sub { font-size: 0.72rem; opacity: 0.96; line-height: 1.38; color: #ffffff; }
     .hero-slide-img {
-      width: 100%; height: 170px; object-fit: cover; border-radius: 12px;
-      border: 2px solid rgba(255, 226, 125, 0.85); flex-shrink: 0;
+      order: 1;
+      width: 100%; height: 155px; object-fit: cover; border-radius: 12px;
+      border: 1.5px solid rgba(255, 255, 255, 0.75); flex-shrink: 0;
       background: rgba(255,255,255,0.16); z-index: 2;
-      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.28);
+      box-shadow: 0 6px 14px rgba(0, 0, 0, 0.28);
     }
     @media (min-width: 768px) {
-      .hero-slide-img {
-        width: 190px;
-        height: 220px;
-      }
+      .hero-slide-img { width: 100%; height: 185px; }
     }
 
     .section-header-row {
@@ -369,11 +369,9 @@
       display: flex; justify-content: space-between; align-items: center; gap: 6px; flex-wrap: wrap;
     }
 
-    /* إزالة الإطار الأبيض عن قسم الميزانية وترك الكروت فقط */
     .budget-section-box {
       width: calc(100% - 16px); max-width: 1280px;
-      background: transparent;
-      border: none; border-radius: 0;
+      background: transparent; border: none; border-radius: 0;
       padding: 2px 0; text-align: right; box-shadow: none;
     }
     .budget-cards-scroll {
@@ -382,7 +380,7 @@
     }
     .budget-pill-card {
       min-width: 118px; width: 118px; height: 146px; flex-shrink: 0;
-      border-radius: 14px; padding: 10px 8px; color: #ffffff; cursor: pointer;
+      border-radius: 16px; padding: 10px 8px; color: #ffffff; cursor: pointer;
       display: flex; flex-direction: column; align-items: center; justify-content: center;
       text-align: center; gap: 3px; position: relative; overflow: hidden;
       background:
@@ -391,11 +389,7 @@
       border: 2px solid rgba(245, 183, 39, 0.55); transition: transform 0.14s ease, border-color 0.14s ease;
     }
     .budget-pill-card::before {
-      content: "🏮";
-      position: absolute;
-      top: 4px;
-      right: 7px;
-      font-size: 0.78rem;
+      content: "🏮"; position: absolute; top: 4px; right: 7px; font-size: 0.78rem;
     }
     @media (min-width: 768px) {
       .budget-pill-card { min-width: 145px; width: 145px; height: 162px; }
@@ -413,12 +407,12 @@
     .budget-ring-unit { font-size: 0.72rem; font-weight: 800; line-height: 1.1; color: #fde68a; }
     .budget-caption { font-size: 0.74rem; font-weight: 800; color: #fef3c7; margin-top: 4px; }
 
-    /* قسم العروض الرمضانية بأسلوب بطاقات أمازون الكبيرة مع سكرول أفقي سلس واستايل رمضاني */
+    /* قسم العروض الرمضانية: نصوص وسعر في الأعلى وصورة المنتج في الأسفل */
     .emerald-deals-zone {
       width: calc(100% - 16px); max-width: 1280px;
       background: linear-gradient(135deg, #064e3b 0%, #092544 55%, #064e3b 100%);
       border: 1.5px solid #f5b727;
-      border-radius: 14px;
+      border-radius: 16px;
       padding: 12px 10px 14px; text-align: right; color: #ffffff;
       box-shadow: 0 6px 18px rgba(0, 0, 0, 0.3);
     }
@@ -436,93 +430,97 @@
     }
     .emerald-cards-scroll::-webkit-scrollbar { height: 6px; }
     .emerald-cards-scroll::-webkit-scrollbar-thumb {
-      background: linear-gradient(90deg, #f5b727, #ffd24c);
-      border-radius: 999px;
+      background: linear-gradient(90deg, #f5b727, #ffd24c); border-radius: 999px;
     }
     .emerald-cards-scroll::-webkit-scrollbar-track {
-      background: rgba(255, 255, 255, 0.1);
-      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.1); border-radius: 999px;
     }
 
     .emerald-deal-card {
-      min-width: 245px; width: 245px; min-height: 315px; flex-shrink: 0;
-      border-radius: 16px; padding: 12px 11px;
-      display: flex; flex-direction: column; justify-content: space-between; gap: 8px;
-      cursor: pointer; border: 2px solid rgba(255, 226, 125, 0.75);
-      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.28);
+      min-width: 245px; width: 245px; min-height: 325px; flex-shrink: 0;
+      border-radius: 16px; padding: 13px 12px 12px;
+      display: flex; flex-direction: column; justify-content: space-between; gap: 9px;
+      cursor: pointer; border: 1.5px solid rgba(255, 226, 125, 0.85);
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
       transition: transform 0.16s ease, box-shadow 0.16s ease;
       position: relative; overflow: hidden; color: #ffffff;
     }
     .emerald-deal-card:nth-child(4n+1) {
-      background: linear-gradient(180deg, #065f46 0%, #047857 52%, #064e3b 100%);
+      background: linear-gradient(180deg, #ff7a00 0%, #f59e0b 55%, #d97706 100%);
     }
     .emerald-deal-card:nth-child(4n+2) {
-      background: linear-gradient(180deg, #b45309 0%, #d97706 52%, #92400e 100%);
+      background: linear-gradient(180deg, #065f46 0%, #059669 55%, #064e3b 100%);
     }
     .emerald-deal-card:nth-child(4n+3) {
-      background: linear-gradient(180deg, #0c2d52 0%, #154375 52%, #091d36 100%);
+      background: linear-gradient(180deg, #0f294a 0%, #1d4ed8 55%, #0c2d52 100%);
     }
     .emerald-deal-card:nth-child(4n+4) {
-      background: linear-gradient(180deg, #881337 0%, #be123c 52%, #6b0f2c 100%);
-    }
-    .emerald-deal-card::before {
-      content: "🌙 ✦ 🏮";
-      position: absolute;
-      top: 7px;
-      left: 10px;
-      font-size: 0.74rem;
-      opacity: 0.7;
-      pointer-events: none;
+      background: linear-gradient(180deg, #9f1239 0%, #e11d48 55%, #881337 100%);
     }
     .emerald-deal-card:hover {
-      transform: translateY(-3px);
-      box-shadow: 0 12px 24px rgba(0, 0, 0, 0.36);
+      transform: translateY(-3px); box-shadow: 0 12px 24px rgba(0, 0, 0, 0.38);
     }
     @media (min-width: 768px) {
-      .emerald-deal-card { min-width: 275px; width: 275px; min-height: 330px; }
+      .emerald-deal-card { min-width: 275px; width: 275px; min-height: 340px; }
+    }
+    .emerald-deal-top-block {
+      position: relative; z-index: 2;
+      display: flex; flex-direction: column; gap: 4px;
     }
     .emerald-deal-badge-banner {
-      background: rgba(255, 255, 255, 0.96);
-      color: #064e3b;
-      border-radius: 10px;
-      padding: 6px 8px;
+      background: rgba(255, 255, 255, 0.22);
+      border: 1px solid rgba(255, 255, 255, 0.45);
+      color: #ffffff;
+      border-radius: 999px;
+      padding: 3px 9px;
       text-align: center;
       font-weight: 900;
-      font-size: 0.84rem;
+      font-size: 0.74rem;
       line-height: 1.25;
-      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.18);
-    }
-    .emerald-deal-img-wrap {
-      width: 100%; height: 145px;
-      background: rgba(255, 253, 247, 0.95);
-      border-radius: 12px;
-      border: 2px solid rgba(255, 226, 125, 0.85);
-      overflow: hidden; display: flex; align-items: center; justify-content: center;
-    }
-    .emerald-deal-img-wrap img { width: 100%; height: 100%; object-fit: cover; display: block; }
-    .emerald-deal-title {
-      font-size: 0.92rem; font-weight: 900; color: #fffbeb; line-height: 1.3;
-      display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+      width: fit-content;
     }
     .emerald-deal-price {
-      font-size: 1.02rem; font-weight: 900; color: #ffd24c;
-      display: flex; align-items: center; gap: 6px; flex-wrap: wrap;
+      font-size: 1.24rem; font-weight: 900; color: #ffffff; line-height: 1.15;
+      display: flex; align-items: baseline; gap: 6px; flex-wrap: wrap;
+      text-shadow: 0 1px 4px rgba(0, 0, 0, 0.22);
+    }
+    .emerald-deal-title {
+      font-size: 0.96rem; font-weight: 900; color: #ffffff; line-height: 1.28;
+      display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+    }
+    .emerald-deal-merchant-badge {
+      display: inline-flex; align-items: center; gap: 4px; width: fit-content;
+      background: rgba(0, 0, 0, 0.22); border: 1px solid rgba(255, 255, 255, 0.35);
+      color: #fffbeb; border-radius: 999px; padding: 2px 8px;
+      font-size: 0.7rem; font-weight: 800; margin-top: 2px;
     }
     .emerald-deal-card .old-price-strike {
-      color: rgba(255, 255, 255, 0.72);
-      font-size: 0.76rem;
+      color: rgba(255, 255, 255, 0.8);
+      font-size: 0.78rem;
     }
+    .emerald-deal-img-wrap {
+      position: relative; z-index: 2;
+      width: 100%; height: 152px;
+      background: #fffdf7;
+      border-radius: 12px;
+      border: 1.5px solid rgba(255, 255, 255, 0.75);
+      overflow: hidden; display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0;
+      box-shadow: 0 6px 14px rgba(0, 0, 0, 0.24);
+    }
+    .emerald-deal-img-wrap img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
     .crimson-tag {
       background: #fef08a; color: #881337; font-size: 0.7rem; font-weight: 900;
-      padding: 2px 7px; border-radius: 6px; display: inline-block; width: fit-content;
+      padding: 2px 7px; border-radius: 999px; display: inline-block; width: fit-content;
     }
     .emerald-offer-tag {
-      background: #ffedd5; color: #9a3412; border: 1px solid #fdba74; font-size: 0.66rem; font-weight: 900;
-      padding: 2px 6px; border-radius: 4px; display: inline-block; width: fit-content;
+      background: rgba(255, 255, 255, 0.92); color: #9a3412; font-size: 0.66rem; font-weight: 900;
+      padding: 2px 7px; border-radius: 999px; display: inline-block; width: fit-content;
     }
     .dept-badge-tag {
-      background: #fef9c3; color: #78350f; border: 1px solid #fcd34d;
-      font-size: 0.65rem; font-weight: 800; padding: 2px 6px; border-radius: 999px;
+      background: rgba(255, 255, 255, 0.22); color: #ffffff; border: 1px solid rgba(255, 255, 255, 0.4);
+      font-size: 0.65rem; font-weight: 800; padding: 2px 7px; border-radius: 999px;
       display: inline-block; width: fit-content;
     }
     .condition-badge {
@@ -530,24 +528,19 @@
       display: inline-block; width: fit-content;
     }
     .condition-badge.new { background: #dcfce7; color: #166534; border: 1px solid #86efac; }
-    .condition-badge.used { background: #fde68a; color: #92400e; border: 1px solid #f59e0b; }
+    .condition-badge.used { background: #fef9c3; color: #92400e; border: 1px solid #fde047; }
 
-    /* إزالة الإطار الأبيض عن أقسام المنتجات وترك الكروت فقط */
     .discover-section-box {
       width: calc(100% - 16px); max-width: 1280px;
-      background: transparent;
-      border: none; border-radius: 0;
+      background: transparent; border: none; border-radius: 0;
       padding: 2px 0; text-align: right; box-shadow: none;
     }
     .discover-section-box .info-box {
       background: rgba(254, 243, 199, 0.94);
-      border-color: #d99b16;
-      border-right-color: var(--amzn-orange);
-      color: #0f172a;
-      font-weight: 700;
+      border-color: #d99b16; border-right-color: var(--amzn-orange);
+      color: #0f172a; font-weight: 700;
     }
 
-    /* أزرار الفلاتر بطابع رمضاني */
     .discover-filter-chips {
       display: flex; gap: 7px; overflow-x: auto; padding: 4px 0 8px; scrollbar-width: thin;
       -webkit-overflow-scrolling: touch;
@@ -557,12 +550,8 @@
       border-radius: 999px; padding: 6px 12px; font-size: 0.76rem; font-weight: 800;
       cursor: pointer; white-space: nowrap; flex-shrink: 0; transition: 0.14s;
     }
-    .discover-chip-btn:hover {
-      background: rgba(245, 183, 39, 0.25); border-color: #f5b727;
-    }
-    .discover-chip-btn.active {
-      background: var(--amzn-orange); color: #071426; border-color: var(--amzn-orange-dark);
-    }
+    .discover-chip-btn:hover { background: rgba(245, 183, 39, 0.25); border-color: #f5b727; }
+    .discover-chip-btn.active { background: var(--amzn-orange); color: #071426; border-color: var(--amzn-orange-dark); }
 
     .discover-grid {
       display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px;
@@ -570,46 +559,62 @@
     @media (min-width: 640px) { .discover-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
     @media (min-width: 1024px) { .discover-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; } }
 
-    /* كارت المنتج الرمضاني الذهبي */
+    /* كارت المنتج الموحد: السعر والعنوان والنصوص في الأعلى، وصورة المنتج في الأسفل مع تدرج لوني ونقاط */
     .discover-card {
       background: var(--bg-card);
       border: 1.5px solid var(--border-card);
-      border-radius: 10px;
-      padding: 8px; display: flex; flex-direction: column; justify-content: space-between;
-      gap: 5px; text-align: right; cursor: pointer; position: relative;
-      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.22);
+      border-radius: 16px;
+      padding: 11px 10px 10px;
+      display: flex; flex-direction: column; justify-content: space-between;
+      gap: 8px; text-align: right; cursor: pointer; position: relative;
+      overflow: hidden; color: #ffffff;
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.26);
       transition: transform 0.14s ease, box-shadow 0.14s ease;
     }
-    .discover-card::after {
-      content: "✦";
-      position: absolute;
-      top: 6px;
-      left: 8px;
-      font-size: 0.72rem;
-      color: #d97706;
-      opacity: 0.75;
-      pointer-events: none;
+    .discover-card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 22px rgba(245, 158, 11, 0.35);
     }
-    .discover-card:hover { transform: translateY(-2px); box-shadow: 0 6px 16px rgba(245, 183, 39, 0.3); }
-    .discover-img-box {
-      position: relative; width: 100%; height: 155px;
-      background: #fef9c3;
-      border: 1px solid #fde68a;
-      border-radius: 8px; overflow: hidden; display: flex; align-items: center; justify-content: center;
+    .discover-card-body {
+      order: -1;
+      position: relative; z-index: 2;
+      display: flex; flex-direction: column; gap: 4px;
     }
-    .discover-img-box img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .discover-price-row {
+      display: flex; align-items: baseline; gap: 5px; flex-wrap: wrap;
+    }
+    .discover-price {
+      font-size: 1.14rem; font-weight: 900; color: #ffffff; line-height: 1.15;
+      text-shadow: 0 1px 3px rgba(0, 0, 0, 0.22);
+    }
+    .discount-pct-text {
+      background: #fef08a; color: #881337; font-size: 0.7rem; font-weight: 900;
+      padding: 1px 6px; border-radius: 999px;
+    }
+    .old-price-strike {
+      text-decoration: line-through; color: rgba(255, 255, 255, 0.78);
+      font-size: 0.72rem; font-weight: 700;
+    }
     .discover-title {
-      font-size: 0.82rem; font-weight: 900; color: #1e1b4b; line-height: 1.3;
+      font-size: 0.9rem; font-weight: 900; color: #ffffff; line-height: 1.28;
       display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
     }
     .discover-info-snippet {
-      font-size: 0.72rem; color: #334155; font-weight: 700; line-height: 1.35;
+      font-size: 0.72rem; color: rgba(255, 251, 235, 0.94); font-weight: 700; line-height: 1.32;
       display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
     }
-    .discover-price-row { display: flex; align-items: center; gap: 5px; flex-wrap: wrap; }
-    .discover-price { font-size: 0.94rem; font-weight: 900; color: #9a3412; }
-    .discount-pct-text { color: var(--deal-crimson); font-size: 0.76rem; font-weight: 900; }
-    .old-price-strike { text-decoration: line-through; color: #78716c; font-size: 0.72rem; font-weight: 700; }
+    .discover-img-box {
+      order: 1;
+      position: relative; z-index: 2;
+      width: 100%; height: 146px;
+      background: #fffdf7;
+      border: 1.5px solid rgba(255, 255, 255, 0.75);
+      border-radius: 12px; overflow: hidden;
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.22);
+    }
+    .discover-img-box img { width: 100%; height: 100%; object-fit: cover; display: block; }
 
     /* الفوتر الرمضاني */
     .amzn-site-footer { width: 100%; margin-top: 12px; text-align: right; color: #ffffff; }
@@ -907,7 +912,6 @@
     </nav>
 
     <div class="home-box">
-      <!-- نبذة تعريفية واضحة لمحركات البحث والزوار -->
       <section class="seo-intro-strip" aria-label="تعريف المنصة">
         <h1>saqqara online - متجر وعروض سقارة الرمضانية</h1>
         <p style="margin:0;">منصّة محلية لعرض المنتجات الجديدة والمستعملة والعروض الرمضانية الحصرية مباشرة من تجار ومحلات سقارة مع إمكانية إضافة المنتجات والتواصل الفوري.</p>
@@ -915,7 +919,7 @@
 
       <div class="search-results-container page-container" id="home-search-results"></div>
 
-      <!-- منطقة الإعلانات بدون إطار، يبدأ بالإعلان الأخضر مع سحب أفقي يدوي -->
+      <!-- منطقة الإعلانات -->
       <div class="hero-carousel-box" id="home-hero-carousel">
         <div class="hero-carousel-track" id="hero-carousel-track"></div>
       </div>
@@ -940,7 +944,7 @@
         <div class="budget-cards-scroll" id="budget-tiers-row"></div>
       </div>
 
-      <!-- قسم العروض بأسلوب بطاقات أمازون الكبيرة مع سكرول أفقي سلس واستايل رمضاني -->
+      <!-- قسم العروض -->
       <div class="emerald-deals-zone" id="home-deals-zone">
         <div class="emerald-zone-header">
           <div>
@@ -1067,7 +1071,7 @@
               <select id="ad-theme-select">
                 <option value="emerald">أخضر زمردي رمضاني</option>
                 <option value="ocean">أزرق ليلي رمضاني</option>
-                <option value="amber">ذهبي وعنبري دافئ</option>
+                <option value="amber">برتقالي وعنبري دافئ</option>
                 <option value="crimson">أحمر عروض مميز</option>
               </select>
             </div>
@@ -1235,10 +1239,10 @@
   ];
 
   const BANNER_THEMES = {
-    emerald: 'linear-gradient(135deg, #064e3b 0%, #065f46 55%, #0f766e 100%)',
-    ocean: 'linear-gradient(135deg, #071426 0%, #0f294a 55%, #1d4ed8 100%)',
-    amber: 'linear-gradient(135deg, #78350f 0%, #b45309 55%, #d97706 100%)',
-    crimson: 'linear-gradient(135deg, #6b0f2c 0%, #881337 55%, #be123c 100%)'
+    emerald: 'linear-gradient(180deg, #065f46 0%, #059669 55%, #064e3b 100%)',
+    ocean: 'linear-gradient(180deg, #0f294a 0%, #1d4ed8 55%, #0c2d52 100%)',
+    amber: 'linear-gradient(180deg, #ff7a00 0%, #f59e0b 55%, #d97706 100%)',
+    crimson: 'linear-gradient(180deg, #9f1239 0%, #e11d48 55%, #881337 100%)'
   };
 
   let activeDept = MEGA_STORE_DEPARTMENTS[0].key;
@@ -1289,7 +1293,7 @@
           title: 'تسوق بسهولة داخل سقارة',
           merchantName: 'تجار سقارة',
           subtitle: 'تصفح الأقسام والميزانيات وتواصل مع التاجر مباشرة داخل سقارة',
-          theme: 'ocean',
+          theme: 'amber',
           photo: PRESET_PHOTOS.mobile
         }
       ],
@@ -1546,7 +1550,7 @@
     } catch (e) {}
   }
 
-  /* الإعلانات: يبدأ بالإعلان الأخضر، بدون إطار، بعرض مضبوط مع سحب أفقي يدوي */
+  /* الإعلانات: النصوص والعنوان في الأعلى والصورة في الأسفل مع نقشة النقاط */
   function renderHeroCarousel() {
     const track = document.getElementById('hero-carousel-track');
     if (!track) return;
@@ -1554,7 +1558,8 @@
     const banners = getOrderedBanners();
     if (!banners.length) {
       track.innerHTML = `
-        <div class="hero-slide-card" style="background:${BANNER_THEMES.emerald}; width:100%; min-width:100%;">
+        <div class="hero-slide-card" style="background:${BANNER_THEMES.amber}; width:100%; min-width:100%;">
+          <span class="promo-card-dots-overlay" aria-hidden="true"></span>
           <div class="hero-slide-content">
             <span class="hero-slide-tag">🏮 عرض رمضاني</span>
             <div class="hero-slide-title">عروض حصرية عند تجار سقارة</div>
@@ -1567,9 +1572,10 @@
     }
 
     track.innerHTML = banners.map(b => {
-      const bg = BANNER_THEMES[b.theme] || BANNER_THEMES.emerald;
+      const bg = BANNER_THEMES[b.theme] || BANNER_THEMES.amber;
       return `
         <div class="hero-slide-card" style="background:${bg};" onclick="filterByMerchantName('${escapeHtml(b.merchantName || '')}')">
+          <span class="promo-card-dots-overlay" aria-hidden="true"></span>
           <div class="hero-slide-content">
             <span class="hero-slide-tag">🏮 ${escapeHtml(b.tag || 'عرض رمضاني')}</span>
             <div class="hero-slide-title">${escapeHtml(b.title)}</div>
@@ -1609,20 +1615,23 @@
 
     return `
       <div class="discover-card" onclick="openProductDetailModal('${escapeHtml(p.id)}')">
+        <span class="promo-card-dots-overlay" aria-hidden="true"></span>
+        <div class="discover-card-body">
+          <div class="discover-price-row">
+            <span class="discover-price">${pr.currentPrice} ج.م</span>
+            ${pr.isOfferActive ? `<span class="discount-pct-text">-${pr.discountPercent}%</span>` : ''}
+            ${pr.isOfferActive ? `<span class="old-price-strike">${pr.originalPrice} ج.م</span>` : ''}
+          </div>
+          <div class="discover-title">${escapeHtml(p.name)}</div>
+          ${infoText ? `<div class="discover-info-snippet">${escapeHtml(infoText)}</div>` : ''}
+          <div style="display:flex; align-items:center; gap:4px; flex-wrap:wrap; margin-top:2px;">
+            <span class="condition-badge ${condClass}">${condIcon} ${escapeHtml(cond)}</span>
+            ${p.dept ? `<span class="dept-badge-tag">${escapeHtml(p.dept)}</span>` : ''}
+            ${pr.isOfferActive ? `<span class="emerald-offer-tag">🏮 عرض</span>` : ''}
+          </div>
+        </div>
         <div class="discover-img-box">
           <img src="${p.photo || getDefaultPhotoForDept(p.dept)}" alt="${escapeHtml(p.name)}" />
-        </div>
-        <div class="discover-title">${escapeHtml(p.name)}</div>
-        ${p.dept ? `<span class="dept-badge-tag">${escapeHtml(p.dept)}</span>` : ''}
-        ${infoText ? `<div class="discover-info-snippet">${escapeHtml(infoText)}</div>` : ''}
-        <div style="display:flex; align-items:center; gap:5px; flex-wrap:wrap;">
-          <span class="condition-badge ${condClass}">${condIcon} ${escapeHtml(cond)}</span>
-          ${pr.isOfferActive ? `<span class="emerald-offer-tag">🏮 عرض رمضاني</span>` : ''}
-        </div>
-        <div class="discover-price-row">
-          <span class="discover-price">${pr.currentPrice} ج.م</span>
-          ${pr.isOfferActive ? `<span class="discount-pct-text">-${pr.discountPercent}%</span>` : ''}
-          ${pr.isOfferActive ? `<span class="old-price-strike">${pr.originalPrice} ج.م</span>` : ''}
         </div>
       </div>
     `;
@@ -1691,20 +1700,23 @@
       const pr = getProductPricingInfo(p);
       const cond = normalizeCondition(p.condition);
       const merchantLabel = (p.shopName || p.sellerName || 'تجار سقارة').trim();
-      const topBannerText = pr.isOfferActive
+      const topPillText = pr.isOfferActive
         ? `خصم ${pr.discountPercent}% • وفر ${pr.savedAmount} ج.م`
         : `عرض رمضاني • ${cond}`;
       return `
         <div class="emerald-deal-card" onclick="openProductDetailModal('${escapeHtml(p.id)}')">
-          <div class="emerald-deal-badge-banner">${escapeHtml(topBannerText)}</div>
+          <span class="promo-card-dots-overlay" aria-hidden="true"></span>
+          <div class="emerald-deal-top-block">
+            <div class="emerald-deal-badge-banner">${escapeHtml(topPillText)}</div>
+            <div class="emerald-deal-price">
+              <span>${pr.currentPrice} ج.م</span>
+              ${pr.isOfferActive ? `<span class="old-price-strike">${pr.originalPrice} ج.م</span>` : ''}
+            </div>
+            <div class="emerald-deal-title">${escapeHtml(p.name)}</div>
+            <span class="emerald-deal-merchant-badge">🏪 ${escapeHtml(merchantLabel)}</span>
+          </div>
           <div class="emerald-deal-img-wrap">
             <img src="${p.photo || getDefaultPhotoForDept(p.dept)}" alt="${escapeHtml(p.name)}" />
-          </div>
-          <div class="emerald-deal-title">${escapeHtml(p.name)}</div>
-          <div style="font-size:0.74rem; color:#fef3c7; font-weight:700;">🏪 ${escapeHtml(merchantLabel)}</div>
-          <div class="emerald-deal-price">
-            <span>${pr.currentPrice} ج.م</span>
-            ${pr.isOfferActive ? `<span class="old-price-strike">${pr.originalPrice} ج.م</span>` : ''}
           </div>
         </div>
       `;
@@ -2259,7 +2271,7 @@
     const title = (document.getElementById('ad-title-input').value || '').trim();
     const merchantName = (document.getElementById('ad-merchant-input').value || '').trim();
     const subtitle = (document.getElementById('ad-subtitle-input').value || '').trim();
-    const theme = document.getElementById('ad-theme-select').value || 'emerald';
+    const theme = document.getElementById('ad-theme-select').value || 'amber';
 
     if (!title) { alert('اكتب عنوان الإعلان أو العرض'); return; }
 
