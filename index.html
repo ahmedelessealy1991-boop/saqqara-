@@ -271,7 +271,6 @@
     .seo-intro-strip h1::before { content: "🏮 "; }
     .seo-intro-strip h1::after { content: " 🌙"; }
 
-    /* نمط موحد مستوحى من الكارت المرفق: نصوص وسعر في الأعلى، صورة المنتج في الأسفل مع نقشة نقاط ولمعة */
     .promo-card-dots-overlay {
       position: absolute;
       inset: 0;
@@ -283,7 +282,7 @@
       z-index: 1;
     }
 
-    /* منطقة الإعلانات: كارتين جنب بعض، نصوص وعنوان في الأعلى والصورة في الأسفل */
+    /* منطقة الإعلانات: خلفية رمضانية وزينة فوانيس وهلال ونجوم بدون شارات علوية */
     .hero-carousel-box {
       position: relative;
       width: calc(100% - 16px);
@@ -311,8 +310,8 @@
       min-width: calc(50% - 5px);
       flex-shrink: 0;
       scroll-snap-align: start;
-      border-radius: 16px;
-      padding: 13px 12px 14px;
+      border-radius: 18px;
+      padding: 14px 12px 13px;
       color: #ffffff;
       display: flex;
       flex-direction: column;
@@ -324,41 +323,86 @@
       position: relative;
       overflow: hidden;
       min-height: 345px;
-      border: 1.5px solid rgba(255, 226, 125, 0.72);
-      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.32);
+      border: 1.5px solid rgba(255, 216, 102, 0.72);
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.36), inset 0 1px 0 rgba(255, 245, 190, 0.28);
+      transition: transform 0.16s ease, box-shadow 0.16s ease;
+    }
+    .hero-slide-card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 14px 28px rgba(0, 0, 0, 0.42), 0 0 14px rgba(245, 183, 39, 0.25);
     }
     @media (min-width: 768px) {
       .hero-slide-card {
         width: calc(50% - 5px);
         min-width: calc(50% - 5px);
         min-height: 360px;
-        padding: 15px 16px 16px;
+        padding: 16px 16px 15px;
       }
+    }
+    /* زينة الفوانيس والهلال والنجوم في الخلفية الرمضانية للكارت */
+    .hero-ramadan-lanterns-bg {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      z-index: 1;
+      overflow: hidden;
+    }
+    .hero-ramadan-lanterns-bg::before {
+      content: "🏮  ✦  🌙  ✦  🏮";
+      position: absolute;
+      top: 6px;
+      left: 10px;
+      right: 10px;
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.78rem;
+      letter-spacing: 3px;
+      color: rgba(255, 232, 145, 0.42);
+      text-shadow: 0 0 8px rgba(255, 200, 70, 0.35);
+    }
+    .hero-ramadan-lanterns-bg::after {
+      content: "✨ 🏮 🌙 🏮 ✨";
+      position: absolute;
+      bottom: 6px;
+      left: 10px;
+      right: 10px;
+      font-size: 0.74rem;
+      letter-spacing: 4px;
+      text-align: center;
+      color: rgba(255, 224, 120, 0.32);
     }
     .hero-slide-content {
       order: -1;
+      position: relative;
       z-index: 2;
       min-width: 0;
       display: flex;
       flex-direction: column;
       justify-content: flex-start;
-      gap: 3px;
+      gap: 4px;
+      padding-top: 14px;
     }
-    .hero-slide-tag {
-      display: inline-block; width: fit-content; background: rgba(255, 255, 255, 0.2);
-      border: 1px solid rgba(255, 255, 255, 0.45);
-      color: #ffffff;
-      padding: 2px 8px; border-radius: 999px; font-size: 0.66rem; font-weight: 900; margin-bottom: 3px;
+    .hero-slide-title {
+      font-size: 1.04rem; font-weight: 900; line-height: 1.3; color: #fffdf5;
+      text-shadow: 0 2px 6px rgba(0, 0, 0, 0.32);
     }
-    .hero-slide-title { font-size: 1.02rem; font-weight: 900; line-height: 1.25; color: #ffffff; }
-    .hero-slide-merchant { font-size: 0.76rem; font-weight: 800; color: #fffbeb; }
-    .hero-slide-sub { font-size: 0.72rem; opacity: 0.96; line-height: 1.38; color: #ffffff; }
+    .hero-slide-merchant {
+      display: inline-flex; align-items: center; gap: 4px; width: fit-content;
+      background: rgba(255, 248, 220, 0.16);
+      border: 1px solid rgba(255, 224, 120, 0.42);
+      border-radius: 999px; padding: 2px 9px;
+      font-size: 0.74rem; font-weight: 800; color: #fde68a;
+    }
+    .hero-slide-sub {
+      font-size: 0.74rem; opacity: 0.96; line-height: 1.42; color: #fffbeb;
+    }
     .hero-slide-img {
       order: 1;
-      width: 100%; height: 155px; object-fit: cover; border-radius: 12px;
-      border: 1.5px solid rgba(255, 255, 255, 0.75); flex-shrink: 0;
+      position: relative;
+      width: 100%; height: 152px; object-fit: cover; border-radius: 13px;
+      border: 1.5px solid rgba(255, 226, 125, 0.85); flex-shrink: 0;
       background: rgba(255,255,255,0.16); z-index: 2;
-      box-shadow: 0 6px 14px rgba(0, 0, 0, 0.28);
+      box-shadow: 0 6px 14px rgba(0, 0, 0, 0.32);
     }
     @media (min-width: 768px) {
       .hero-slide-img { width: 100%; height: 185px; }
@@ -407,7 +451,7 @@
     .budget-ring-unit { font-size: 0.72rem; font-weight: 800; line-height: 1.1; color: #fde68a; }
     .budget-caption { font-size: 0.74rem; font-weight: 800; color: #fef3c7; margin-top: 4px; }
 
-    /* قسم العروض الرمضانية: نصوص وسعر في الأعلى وصورة المنتج في الأسفل */
+    /* قسم العروض الرمضانية */
     .emerald-deals-zone {
       width: calc(100% - 16px); max-width: 1280px;
       background: linear-gradient(135deg, #064e3b 0%, #092544 55%, #064e3b 100%);
@@ -559,7 +603,6 @@
     @media (min-width: 640px) { .discover-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
     @media (min-width: 1024px) { .discover-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; } }
 
-    /* كارت المنتج الموحد: السعر والعنوان والنصوص في الأعلى، وصورة المنتج في الأسفل مع تدرج لوني ونقاط */
     .discover-card {
       background: var(--bg-card);
       border: 1.5px solid var(--border-card);
@@ -1238,11 +1281,12 @@
     { id: 'b_2500', maxPrice: 2500, prefix: 'أقل من', num: '2500', unit: 'جنيه', caption: 'أقل من 2500 جنيه' }
   ];
 
+  /* خلفيات رمضانية غنية للبانرات والإعلانات */
   const BANNER_THEMES = {
-    emerald: 'linear-gradient(180deg, #065f46 0%, #059669 55%, #064e3b 100%)',
-    ocean: 'linear-gradient(180deg, #0f294a 0%, #1d4ed8 55%, #0c2d52 100%)',
-    amber: 'linear-gradient(180deg, #ff7a00 0%, #f59e0b 55%, #d97706 100%)',
-    crimson: 'linear-gradient(180deg, #9f1239 0%, #e11d48 55%, #881337 100%)'
+    emerald: 'radial-gradient(circle at 85% 15%, rgba(255, 224, 102, 0.24) 0%, transparent 45%), linear-gradient(170deg, #065f46 0%, #064e3b 52%, #032f24 100%)',
+    ocean: 'radial-gradient(circle at 85% 15%, rgba(255, 224, 102, 0.22) 0%, transparent 45%), linear-gradient(170deg, #133966 0%, #0b2340 55%, #061324 100%)',
+    amber: 'radial-gradient(circle at 85% 15%, rgba(255, 244, 179, 0.28) 0%, transparent 45%), linear-gradient(170deg, #e06d06 0%, #b45309 55%, #78350f 100%)',
+    crimson: 'radial-gradient(circle at 85% 15%, rgba(255, 224, 102, 0.22) 0%, transparent 45%), linear-gradient(170deg, #9f1239 0%, #881337 55%, #4c0519 100%)'
   };
 
   let activeDept = MEGA_STORE_DEPARTMENTS[0].key;
@@ -1550,7 +1594,7 @@
     } catch (e) {}
   }
 
-  /* الإعلانات: النصوص والعنوان في الأعلى والصورة في الأسفل مع نقشة النقاط */
+  /* الإعلانات: بدون شارة علوية، بخلفية رمضانية وزينة فوانيس وهلال ونجوم */
   function renderHeroCarousel() {
     const track = document.getElementById('hero-carousel-track');
     if (!track) return;
@@ -1558,10 +1602,10 @@
     const banners = getOrderedBanners();
     if (!banners.length) {
       track.innerHTML = `
-        <div class="hero-slide-card" style="background:${BANNER_THEMES.amber}; width:100%; min-width:100%;">
+        <div class="hero-slide-card" style="background:${BANNER_THEMES.emerald}; width:100%; min-width:100%;">
+          <span class="hero-ramadan-lanterns-bg" aria-hidden="true"></span>
           <span class="promo-card-dots-overlay" aria-hidden="true"></span>
           <div class="hero-slide-content">
-            <span class="hero-slide-tag">🏮 عرض رمضاني</span>
             <div class="hero-slide-title">عروض حصرية عند تجار سقارة</div>
             <div class="hero-slide-sub">يمكنك إضافة إعلاناتك وتحديد اسم التاجر أو المحل من لوحة الإدارة</div>
           </div>
@@ -1572,14 +1616,14 @@
     }
 
     track.innerHTML = banners.map(b => {
-      const bg = BANNER_THEMES[b.theme] || BANNER_THEMES.amber;
+      const bg = BANNER_THEMES[b.theme] || BANNER_THEMES.emerald;
       return `
         <div class="hero-slide-card" style="background:${bg};" onclick="filterByMerchantName('${escapeHtml(b.merchantName || '')}')">
+          <span class="hero-ramadan-lanterns-bg" aria-hidden="true"></span>
           <span class="promo-card-dots-overlay" aria-hidden="true"></span>
           <div class="hero-slide-content">
-            <span class="hero-slide-tag">🏮 ${escapeHtml(b.tag || 'عرض رمضاني')}</span>
             <div class="hero-slide-title">${escapeHtml(b.title)}</div>
-            ${b.merchantName ? `<div class="hero-slide-merchant">🏪 ${escapeHtml(b.merchantName)}</div>` : ''}
+            ${b.merchantName ? `<div class="hero-slide-merchant">🏮 ${escapeHtml(b.merchantName)}</div>` : ''}
             <div class="hero-slide-sub">${escapeHtml(b.subtitle || '')}</div>
           </div>
           <img class="hero-slide-img" src="${b.photo || PRESET_PHOTOS.product}" alt="${escapeHtml(b.title)}" />
@@ -2271,13 +2315,13 @@
     const title = (document.getElementById('ad-title-input').value || '').trim();
     const merchantName = (document.getElementById('ad-merchant-input').value || '').trim();
     const subtitle = (document.getElementById('ad-subtitle-input').value || '').trim();
-    const theme = document.getElementById('ad-theme-select').value || 'amber';
+    const theme = document.getElementById('ad-theme-select').value || 'emerald';
 
     if (!title) { alert('اكتب عنوان الإعلان أو العرض'); return; }
 
     state.promoBanners.unshift({
       id: 'bn_' + Date.now(),
-      tag: merchantName ? 'إعلان تاجر / محل' : 'عرض رمضاني',
+      tag: '',
       title,
       merchantName,
       subtitle: subtitle || 'عرض متاح الآن لجميع مستخدمي منصة سقارة',
