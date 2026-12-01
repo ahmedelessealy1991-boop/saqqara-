@@ -151,6 +151,7 @@
       display: flex; justify-content: space-between; align-items: center; gap: 8px;
     }
     .amzn-header-right { display: inline-flex; align-items: center; gap: 8px; min-width: 0; }
+    .header-actions-group { display: inline-flex; align-items: center; gap: 6px; flex-shrink: 0; }
     .drawer-trigger-btn {
       background: rgba(245, 183, 39, 0.08); border: 1px solid rgba(245, 183, 39, 0.4); color: #fde68a;
       border-radius: 6px; width: 32px; height: 30px; display: inline-flex; flex-direction: column;
@@ -274,15 +275,15 @@
     .promo-card-dots-overlay {
       position: absolute;
       inset: 0;
-      background-image: radial-gradient(rgba(255, 248, 220, 0.28) 1.35px, transparent 1.35px);
+      background-image: radial-gradient(rgba(255, 248, 220, 0.22) 1.25px, transparent 1.25px);
       background-size: 10px 10px;
-      mask-image: linear-gradient(155deg, transparent 36%, rgba(0, 0, 0, 0.85) 100%);
-      -webkit-mask-image: linear-gradient(155deg, transparent 36%, rgba(0, 0, 0, 0.85) 100%);
+      mask-image: linear-gradient(155deg, transparent 36%, rgba(0, 0, 0, 0.75) 100%);
+      -webkit-mask-image: linear-gradient(155deg, transparent 36%, rgba(0, 0, 0, 0.75) 100%);
       pointer-events: none;
-      z-index: 1;
+      z-index: 2;
     }
 
-    /* منطقة الإعلانات: خلفية رمضانية وزينة فوانيس وهلال ونجوم بدون شارات علوية */
+    /* منطقة الإعلانات - صورة بحجم الكارت بالكامل كخلفية وعنوان داخل الصورة */
     .hero-carousel-box {
       position: relative;
       width: calc(100% - 16px);
@@ -311,20 +312,20 @@
       flex-shrink: 0;
       scroll-snap-align: start;
       border-radius: 18px;
-      padding: 14px 12px 13px;
+      padding: 14px 12px;
       color: #ffffff;
       display: flex;
       flex-direction: column;
       align-items: stretch;
-      justify-content: space-between;
-      gap: 10px;
+      justify-content: flex-start;
+      gap: 6px;
       text-align: right;
       cursor: pointer;
       position: relative;
       overflow: hidden;
-      min-height: 345px;
-      border: 1.5px solid rgba(255, 216, 102, 0.72);
-      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.36), inset 0 1px 0 rgba(255, 245, 190, 0.28);
+      height: 360px;
+      border: 1.5px solid rgba(255, 216, 102, 0.78);
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.36);
       transition: transform 0.16s ease, box-shadow 0.16s ease;
     }
     .hero-slide-card:hover {
@@ -335,76 +336,51 @@
       .hero-slide-card {
         width: calc(50% - 5px);
         min-width: calc(50% - 5px);
-        min-height: 360px;
-        padding: 16px 16px 15px;
+        height: 400px;
+        padding: 16px 16px;
       }
     }
-    .hero-ramadan-lanterns-bg {
+    .hero-slide-img {
       position: absolute;
       inset: 0;
-      pointer-events: none;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+      z-index: 0;
+      display: block;
+    }
+    .hero-slide-scrim {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(7, 20, 38, 0.68) 0%, rgba(7, 20, 38, 0.22) 52%, rgba(7, 20, 38, 0.45) 100%);
       z-index: 1;
-      overflow: hidden;
-    }
-    .hero-ramadan-lanterns-bg::before {
-      content: "🏮  ✦  🌙  ✦  🏮";
-      position: absolute;
-      top: 6px;
-      left: 10px;
-      right: 10px;
-      display: flex;
-      justify-content: space-between;
-      font-size: 0.78rem;
-      letter-spacing: 3px;
-      color: rgba(255, 232, 145, 0.42);
-      text-shadow: 0 0 8px rgba(255, 200, 70, 0.35);
-    }
-    .hero-ramadan-lanterns-bg::after {
-      content: "✨ 🏮 🌙 🏮 ✨";
-      position: absolute;
-      bottom: 6px;
-      left: 10px;
-      right: 10px;
-      font-size: 0.74rem;
-      letter-spacing: 4px;
-      text-align: center;
-      color: rgba(255, 224, 120, 0.32);
+      pointer-events: none;
     }
     .hero-slide-content {
-      order: -1;
       position: relative;
-      z-index: 2;
+      z-index: 3;
       min-width: 0;
       display: flex;
       flex-direction: column;
       justify-content: flex-start;
-      gap: 4px;
-      padding-top: 14px;
+      gap: 5px;
     }
     .hero-slide-title {
-      font-size: 1.04rem; font-weight: 900; line-height: 1.3; color: #fffdf5;
-      text-shadow: 0 2px 6px rgba(0, 0, 0, 0.32);
+      font-size: 1.08rem; font-weight: 900; line-height: 1.3; color: #fffdf5;
+      text-shadow: 0 2px 8px rgba(0, 0, 0, 0.75);
     }
     .hero-slide-merchant {
       display: inline-flex; align-items: center; gap: 4px; width: fit-content;
-      background: rgba(255, 248, 220, 0.16);
-      border: 1px solid rgba(255, 224, 120, 0.42);
+      background: rgba(7, 20, 38, 0.62);
+      border: 1px solid rgba(255, 224, 120, 0.55);
       border-radius: 999px; padding: 2px 9px;
-      font-size: 0.74rem; font-weight: 800; color: #fde68a;
+      font-size: 0.74rem; font-weight: 800; color: #ffd24c;
+      text-shadow: 0 1px 4px rgba(0, 0, 0, 0.7);
     }
     .hero-slide-sub {
-      font-size: 0.74rem; opacity: 0.96; line-height: 1.42; color: #fffbeb;
-    }
-    .hero-slide-img {
-      order: 1;
-      position: relative;
-      width: 100%; height: 152px; object-fit: cover; border-radius: 13px;
-      border: 1.5px solid rgba(255, 226, 125, 0.85); flex-shrink: 0;
-      background: rgba(255,255,255,0.16); z-index: 2;
-      box-shadow: 0 6px 14px rgba(0, 0, 0, 0.32);
-    }
-    @media (min-width: 768px) {
-      .hero-slide-img { width: 100%; height: 185px; }
+      font-size: 0.76rem; font-weight: 700; line-height: 1.4; color: #fffbeb;
+      text-shadow: 0 2px 6px rgba(0, 0, 0, 0.75);
     }
 
     .section-header-row {
@@ -746,10 +722,48 @@
     @media (max-width: 560px) {
       .pd-split-top { grid-template-columns: 1fr; }
     }
+    .pd-gallery-stage {
+      position: relative;
+      width: 100%;
+    }
     .amzn-pd-main-img {
       width: 100%; height: 230px; object-fit: cover; background: #fef9c3;
-      border: 1px solid #fde68a; border-radius: 10px; display: block;
+      border: 1.5px solid #f59e0b; border-radius: 10px; display: block; cursor: pointer;
+      transition: transform 0.14s ease;
     }
+    .amzn-pd-main-img:active { transform: scale(0.99); }
+    .pd-gallery-counter {
+      position: absolute; bottom: 8px; left: 8px;
+      background: rgba(7, 20, 38, 0.78); color: #ffd24c;
+      font-size: 0.7rem; font-weight: 900; padding: 2px 8px; border-radius: 999px;
+      pointer-events: none;
+    }
+    .pd-gallery-strip {
+      display: flex; gap: 6px; overflow-x: auto; padding: 6px 0 2px;
+      scroll-behavior: smooth; -webkit-overflow-scrolling: touch;
+    }
+    .pd-thumb-btn {
+      width: 52px; height: 44px; padding: 0; border-radius: 7px; overflow: hidden;
+      border: 2px solid transparent; background: #fef9c3; cursor: pointer; flex-shrink: 0;
+    }
+    .pd-thumb-btn.active { border-color: #d99b16; box-shadow: 0 0 0 1px #f5b727; }
+    .pd-thumb-btn img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+    .sell-multi-thumbs {
+      display: flex; gap: 6px; flex-wrap: wrap; margin-top: 6px;
+    }
+    .sell-thumb-item {
+      position: relative; width: 68px; height: 56px; border-radius: 8px;
+      overflow: hidden; border: 1.5px solid #d99b16; background: #fef9c3;
+    }
+    .sell-thumb-item img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .sell-thumb-remove {
+      position: absolute; top: 2px; left: 2px;
+      background: rgba(220, 38, 38, 0.9); color: #fff; border: none;
+      border-radius: 999px; width: 18px; height: 18px; font-size: 0.65rem;
+      font-weight: 900; cursor: pointer; line-height: 1; padding: 0;
+    }
+
     .amzn-pd-price-main { font-size: 1.3rem; font-weight: 900; color: #9a3412; }
     .amzn-pd-buy-panel {
       background: #fffbeb; border: 1px solid #fcd34d; border-radius: 10px;
@@ -792,13 +806,29 @@
       border-inline-end: 2px solid #d99b16;
     }
 
-    #admin-modal, #sell-modal, #product-detail-modal, #my-merchant-products-modal, #complaint-modal, #merchant-profile-modal {
+    #admin-modal, #sell-modal, #activity-modal, #product-detail-modal, #my-merchant-products-modal, #complaint-modal, #merchant-profile-modal {
       display: none; position: fixed; inset: 0; background: rgba(7, 20, 38, 0.72);
       z-index: 1150; align-items: center; justify-content: center; padding: 10px;
     }
     .modal-box {
       background: #fffdf7; color: var(--text); border: 1.5px solid var(--amzn-orange); border-radius: 13px;
       padding: 14px; width: 100%; max-width: 520px; text-align: right; max-height: 90vh; overflow-y: auto;
+    }
+
+    /* أزرار اختيار نوع النشاط داخل نافذة أضف نشاطك */
+    .activity-type-tabs {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-top: 8px;
+    }
+    .activity-type-btn {
+      border: 1.5px solid #cbd5e1; background: #f8fafc; color: #0f172a;
+      border-radius: 10px; padding: 8px 6px; font-size: 0.8rem; font-weight: 900;
+      cursor: pointer; display: flex; flex-direction: column; align-items: center; gap: 3px;
+      transition: 0.14s;
+    }
+    .activity-type-btn.active {
+      background: linear-gradient(180deg, #ffe07d 0%, #f5b727 100%);
+      border-color: #b47b0c; color: #071426;
+      box-shadow: 0 2px 8px rgba(245, 183, 39, 0.3);
     }
   </style>
 </head>
@@ -807,6 +837,72 @@
   <div id="toast-notification" class="toast-banner" onclick="this.style.display='none'">
     <div id="toast-title" style="font-weight:bold; font-size:0.88rem; color:#fde68a;"></div>
     <div id="toast-body" style="font-size:0.78rem; margin-top:2px;"></div>
+  </div>
+
+  <!-- نافذة أضف نشاطك (محل / مكتب / تاجر) -->
+  <div id="activity-modal" onclick="if(event.target===this) closeActivityModal()">
+    <div class="modal-box">
+      <div style="display:flex; justify-content:space-between; align-items:center; border-bottom:1px solid #e2e8f0; padding-bottom:6px;">
+        <h3 style="margin:0; font-size:0.95rem; color:#b45309;">🏪 أضف نشاطك في سقارة</h3>
+        <button type="button" class="fit-btn" onclick="closeActivityModal()">✕</button>
+      </div>
+
+      <div class="activity-type-tabs">
+        <button type="button" class="activity-type-btn active" id="act-btn-shop" onclick="selectActivityType('shop')">
+          <span>🏪</span><span>محل</span>
+        </button>
+        <button type="button" class="activity-type-btn" id="act-btn-office" onclick="selectActivityType('office')">
+          <span>🏢</span><span>مكتب</span>
+        </button>
+        <button type="button" class="activity-type-btn" id="act-btn-trader" onclick="selectActivityType('trader')">
+          <span>📦</span><span>تاجر</span>
+        </button>
+      </div>
+
+      <div style="margin-top:10px;">
+        <label id="act-name-label">اسم المحل</label>
+        <input type="text" id="act-entity-name" placeholder="مثال: محل الأمانة" />
+      </div>
+
+      <div style="display:grid; grid-template-columns:1fr 1fr; gap:6px; margin-top:8px;">
+        <div id="act-person-wrap">
+          <label id="act-person-label">اسم صاحب المحل</label>
+          <input type="text" id="act-person-name" placeholder="اكتب الاسم" />
+        </div>
+        <div id="act-dept-wrap">
+          <label>القسم</label>
+          <select id="act-dept-select"></select>
+        </div>
+        <div id="act-specialty-wrap" style="display:none; grid-column:1 / -1;">
+          <label id="act-specialty-label">نوع النشاط أو الخدمة</label>
+          <input type="text" id="act-specialty-input" placeholder="مثال: خدمات، بضائع، مواد..." />
+        </div>
+      </div>
+
+      <div style="display:grid; grid-template-columns:1fr 1fr; gap:6px; margin-top:8px;">
+        <div>
+          <label>رقم الموبايل للتواصل</label>
+          <input type="tel" id="act-phone-input" placeholder="01xxxxxxxxx" />
+        </div>
+        <div>
+          <label id="act-location-label">مكان المحل / العنوان</label>
+          <input type="text" id="act-location-input" placeholder="مثال: سقارة - شارع الجامع" />
+        </div>
+      </div>
+
+      <div style="margin-top:8px;">
+        <label>تفاصيل إضافية (اختياري)</label>
+        <textarea id="act-desc-input" rows="2" placeholder="اكتب نبذة مختصرة عن النشاط أو مواعيد العمل..."></textarea>
+      </div>
+
+      <div style="margin-top:8px;">
+        <label id="act-photo-label">صورة المحل من المعرض</label>
+        <input type="file" id="act-photo-file" accept="image/*" multiple onchange="handleActivityPhoto(event)" />
+        <div id="act-photo-thumbs" class="sell-multi-thumbs"></div>
+      </div>
+
+      <button type="button" class="fit-btn yellow" style="margin-top:10px; width:100%;" onclick="publishActivityImmediately()">🚀 نشر النشاط الآن</button>
+    </div>
   </div>
 
   <!-- نافذة صفحة التاجر وحظره وإزالة منتجاته نهائياً -->
@@ -930,9 +1026,9 @@
 
       <div style="margin-top:8px;"><label>معلومات / وصف المنتج</label><textarea id="sell-modal-desc" rows="2" placeholder="اكتب معلومات المنتج وحالته..."></textarea></div>
       <div style="margin-top:8px;">
-        <label>اختر صورة من معرض الموبايل (اختياري)</label>
-        <input type="file" id="sell-modal-file" accept="image/*" onchange="handleSellModalPhoto(event)" />
-        <img id="sell-modal-preview" src="" alt="معاينة الصورة" style="display:none; width:100%; max-height:120px; object-fit:cover; border-radius:8px; margin-top:6px;" />
+        <label>اختر صورة أو أكثر من معرض الموبايل / الاستوديو (الصورة الأولى تظهر في الرئيسية)</label>
+        <input type="file" id="sell-modal-file" accept="image/*" multiple onchange="handleSellModalPhoto(event)" />
+        <div id="sell-modal-thumbs" class="sell-multi-thumbs"></div>
       </div>
       <button type="button" class="fit-btn yellow" style="margin-top:10px; width:100%;" onclick="publishItemImmediately()">🏮 نشر المنتج الآن</button>
     </div>
@@ -946,6 +1042,7 @@
         <button type="button" class="fit-btn" onclick="closeSideMenu()">✕</button>
       </div>
       <button type="button" class="fit-btn" onclick="closeSideMenu(); goHome();">🏠 الصفحة الرئيسية</button>
+      <button type="button" class="fit-btn yellow" onclick="closeSideMenu(); openActivityModal('shop');">🏪 أضف نشاطك</button>
       <button type="button" class="fit-btn" onclick="closeSideMenu(); openMyMerchantProductsModal();">📦 إدارة منتجاتي</button>
       <button type="button" class="fit-btn yellow" onclick="closeSideMenu(); openSellModal('sell');">🏮 أضف منتج</button>
       <button type="button" class="fit-btn soft-amber" onclick="closeSideMenu(); openComplaintModal();">📩 الشكاوى والاقتراحات</button>
@@ -999,7 +1096,10 @@
             </span>
           </div>
         </div>
-        <button type="button" class="fit-btn yellow" onclick="openSellModal('sell')">🏮 أضف منتج</button>
+        <div class="header-actions-group">
+          <button type="button" class="fit-btn yellow" onclick="openActivityModal('shop')">🏪 أضف نشاطك</button>
+          <button type="button" class="fit-btn yellow" onclick="openSellModal('sell')">🏮 أضف منتج</button>
+        </div>
       </div>
     </header>
 
@@ -1104,7 +1204,10 @@
             <span class="brand-text-wrap"><span>saqqara online</span></span>
           </div>
         </div>
-        <button type="button" class="fit-btn yellow" onclick="openSellModal('sell')">🏮 أضف منتج</button>
+        <div class="header-actions-group">
+          <button type="button" class="fit-btn yellow" onclick="openActivityModal('shop')">🏪 أضف نشاطك</button>
+          <button type="button" class="fit-btn yellow" onclick="openSellModal('sell')">🏮 أضف منتج</button>
+        </div>
       </div>
     </header>
     <div class="panel flat-panel">
@@ -1112,6 +1215,7 @@
         <span style="font-weight:900; font-size:0.95rem; color:#0f172a;" id="dept-items-title">القسم</span>
         <div style="display:flex; gap:6px; align-items:center;">
           <select id="store-dept-switcher" style="width:auto; font-weight:800;" onchange="if(this.value) navigateToDepartment(this.value)"></select>
+          <button type="button" class="fit-btn yellow" onclick="openActivityModal('shop')">🏪 أضف نشاطك</button>
           <button type="button" class="fit-btn yellow" onclick="openSellModal('sell')">🏮 أضف منتج</button>
         </div>
       </div>
@@ -1163,7 +1267,7 @@
           <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
             <div>
               <label>عنوان المساحة / الإعلان</label>
-              <input type="text" id="ad-title-input" placeholder="مثلاً: عروض رمضان عند..." />
+              <input type="text" id="ad-title-input" placeholder="مثلاً: سقاره اون لاين" />
             </div>
             <div>
               <label>اسم التاجر أو المحل</label>
@@ -1172,7 +1276,7 @@
           </div>
           <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-top:8px;">
             <div>
-              <label>وصف العرض أو الإعلان</label>
+              <label>وصف مختصر (اختياري)</label>
               <input type="text" id="ad-subtitle-input" placeholder="مثال: خصم حتى 25% داخل سقارة" />
             </div>
             <div>
@@ -1341,7 +1445,7 @@
     books: makeSvgPhotoDataUri('📚', 'الكتب والقرطاسية', '#0c4a6e', '#0369a1'),
     beauty: makeSvgPhotoDataUri('✨', 'الجمال والعناية', '#831843', '#db2777'),
     general: makeSvgPhotoDataUri('🏪', 'خدمات عامة', '#1e1b4b', '#4338ca'),
-    product: makeSvgPhotoDataUri('🏮', 'عروض سقارة الرمضانية', '#064e3b', '#d97706')
+    product: makeSvgPhotoDataUri('🏮', 'سقاره اون لاين', '#78350f', '#d97706')
   };
 
   function getDefaultPhotoForDept(dept) {
@@ -1363,6 +1467,54 @@
       'خدمات عامة': PRESET_PHOTOS.general
     };
     return map[dept] || PRESET_PHOTOS.product;
+  }
+
+  function getProductPhotosList(prod) {
+    if (!prod) return [PRESET_PHOTOS.product];
+    if (Array.isArray(prod.photos) && prod.photos.length) {
+      return prod.photos.filter(Boolean);
+    }
+    return [prod.photo || getDefaultPhotoForDept(prod.dept)];
+  }
+
+  function getProductCoverPhoto(prod) {
+    const list = getProductPhotosList(prod);
+    return list[0] || getDefaultPhotoForDept(prod?.dept);
+  }
+
+  function compressImageDataUrl(dataUrl, maxDim = 900, quality = 0.78) {
+    return new Promise(resolve => {
+      if (!dataUrl || dataUrl.startsWith('data:image/svg+xml')) {
+        resolve(dataUrl);
+        return;
+      }
+      const img = new Image();
+      img.onload = () => {
+        let w = img.width;
+        let h = img.height;
+        if (w > maxDim || h > maxDim) {
+          if (w >= h) {
+            h = Math.round((h * maxDim) / w);
+            w = maxDim;
+          } else {
+            w = Math.round((w * maxDim) / h);
+            h = maxDim;
+          }
+        }
+        const canvas = document.createElement('canvas');
+        canvas.width = w;
+        canvas.height = h;
+        const ctx = canvas.getContext('2d');
+        ctx.drawImage(img, 0, 0, w, h);
+        try {
+          resolve(canvas.toDataURL('image/jpeg', quality));
+        } catch (err) {
+          resolve(dataUrl);
+        }
+      };
+      img.onerror = () => resolve(dataUrl);
+      img.src = dataUrl;
+    });
   }
 
   const MEGA_STORE_DEPARTMENTS = [
@@ -1392,16 +1544,20 @@
   ];
 
   const BANNER_THEMES = {
-    emerald: 'radial-gradient(circle at 85% 15%, rgba(255, 224, 102, 0.24) 0%, transparent 45%), linear-gradient(170deg, #065f46 0%, #064e3b 52%, #032f24 100%)',
-    ocean: 'radial-gradient(circle at 85% 15%, rgba(255, 224, 102, 0.22) 0%, transparent 45%), linear-gradient(170deg, #133966 0%, #0b2340 55%, #061324 100%)',
-    amber: 'radial-gradient(circle at 85% 15%, rgba(255, 244, 179, 0.28) 0%, transparent 45%), linear-gradient(170deg, #e06d06 0%, #b45309 55%, #78350f 100%)',
-    crimson: 'radial-gradient(circle at 85% 15%, rgba(255, 224, 102, 0.22) 0%, transparent 45%), linear-gradient(170deg, #9f1239 0%, #881337 55%, #4c0519 100%)'
+    emerald: 'linear-gradient(170deg, #065f46 0%, #064e3b 52%, #032f24 100%)',
+    ocean: 'linear-gradient(170deg, #133966 0%, #0b2340 55%, #061324 100%)',
+    amber: 'linear-gradient(170deg, #e06d06 0%, #b45309 55%, #78350f 100%)',
+    crimson: 'linear-gradient(170deg, #9f1239 0%, #881337 55%, #4c0519 100%)'
   };
 
   let activeDept = MEGA_STORE_DEPARTMENTS[0].key;
   let activeBudgetMax = null;
   let activeDiscoverFilter = 'الكل';
-  let sellModalPhotoData = getDefaultPhotoForDept(activeDept);
+  let sellModalPhotosList = [getDefaultPhotoForDept(activeDept)];
+  let activeActivityType = 'shop';
+  let activityModalPhotosList = [PRESET_PHOTOS.general];
+  let activeDetailProductId = null;
+  let activeDetailPhotoIndex = 0;
   let adminAdPhotoData = PRESET_PHOTOS.product;
   let isSyncingFromCloud = false;
 
@@ -1413,7 +1569,9 @@
 
   function normalizeCondition(cond) {
     const c = String(cond || '').trim();
-    return c === 'مستعمل' ? 'مستعمل' : 'جديد';
+    if (c === 'مستعمل') return 'مستعمل';
+    if (c === 'محل' || c === 'مكتب' || c === 'تاجر') return c;
+    return 'جديد';
   }
 
   function extractTimestampFromId(idStr) {
@@ -1432,21 +1590,21 @@
       },
       promoBanners: [
         {
-          id: 'bn_green_default',
-          tag: 'عرض رمضاني',
-          title: 'عروض حصرية عند تجار سقارة',
-          merchantName: 'محلات سقارة',
-          subtitle: 'أقوى العروض والمنتجات الرمضانية مباشرة من تجار ومحلات سقارة مع تواصل سريع وآمن',
-          theme: 'emerald',
+          id: 'bn_saqqara_default',
+          tag: '',
+          title: 'سقاره اون لاين',
+          merchantName: '',
+          subtitle: '',
+          theme: 'amber',
           photo: PRESET_PHOTOS.product
         },
         {
           id: 'bn_2',
-          tag: 'إعلان رمضاني مميز',
-          title: 'تسوق بسهولة داخل سقارة',
-          merchantName: 'تجار سقارة',
-          subtitle: 'تصفح الأقسام والميزانيات وتواصل مع التاجر مباشرة داخل سقارة',
-          theme: 'amber',
+          tag: '',
+          title: 'تجار سقارة',
+          merchantName: '',
+          subtitle: '',
+          theme: 'emerald',
           photo: PRESET_PHOTOS.mobile
         }
       ],
@@ -1492,11 +1650,25 @@
     });
     state.products = (Array.isArray(state.products) ? state.products : [])
       .filter(p => p && !isBannedOrRemovedDept(p.dept) && !checkMerchantBanStatus(p.sellerName, p.shopName, p.sellerPhone).banned)
-      .map(p => Object.assign({}, p, {
-        condition: normalizeCondition(p.condition),
-        createdAt: Number(p.createdAt) || extractTimestampFromId(p.id) || 0
-      }));
-    if (!Array.isArray(state.promoBanners)) state.promoBanners = base.promoBanners;
+      .map(p => {
+        const photosArr = Array.isArray(p.photos) && p.photos.length
+          ? p.photos.filter(Boolean)
+          : [p.photo || getDefaultPhotoForDept(p.dept)];
+        return Object.assign({}, p, {
+          condition: normalizeCondition(p.condition),
+          photos: photosArr,
+          photo: photosArr[0],
+          createdAt: Number(p.createdAt) || extractTimestampFromId(p.id) || 0
+        });
+      });
+    if (!Array.isArray(state.promoBanners)) {
+      state.promoBanners = base.promoBanners;
+    } else {
+      state.promoBanners = state.promoBanners.map(b => {
+        const cleanSub = String(b.subtitle || '').includes('عرض متاح الآن') ? '' : (b.subtitle || '');
+        return Object.assign({}, b, { subtitle: cleanSub });
+      });
+    }
   }
 
   function checkMerchantBanStatus(sellerName, shopName, phone) {
@@ -1566,13 +1738,7 @@
   }
 
   function getOrderedBanners() {
-    const list = Array.isArray(state.promoBanners) ? [...state.promoBanners] : [];
-    list.sort((a, b) => {
-      const aGreen = a.theme === 'emerald' ? 0 : 1;
-      const bGreen = b.theme === 'emerald' ? 0 : 1;
-      return aGreen - bGreen;
-    });
-    return list;
+    return Array.isArray(state.promoBanners) ? [...state.promoBanners] : [];
   }
 
   function getProductsNewestFirst() {
@@ -1657,7 +1823,7 @@
         const addedItems = state.products.filter(p => !prevProductIds.has(p.id));
         if (addedItems.length > 0) {
           triggerCustomerNotification(
-            `🆕 منتج جديد: ${addedItems[0].name}`,
+            `🆕 جديد في الموقع: ${addedItems[0].name}`,
             `${addedItems[0].shopName || addedItems[0].sellerName || ''} • ${addedItems[0].dept || ''}`
           );
         }
@@ -1713,6 +1879,7 @@
         <div class="footer-mid-links">
           <div class="footer-mid-grid">
             <div style="display:flex; flex-direction:column; gap:8px;">
+              <button type="button" class="footer-link-btn" onclick="openActivityModal('shop')">🏪 أضف نشاطك</button>
               <button type="button" class="footer-link-btn" onclick="openSellModal('sell')">🏮 أضف منتج</button>
               <button type="button" class="footer-link-btn" onclick="openMyMerchantProductsModal()">📦 إدارة منتجاتي</button>
             </div>
@@ -1742,6 +1909,210 @@
       const el = document.getElementById(id);
       if (el) el.innerHTML = renderSiteFooterHtml();
     });
+  }
+
+  function openActivityModal(type = 'shop') {
+    populateDeptAndMerchantSelects();
+    if (state.seeker) {
+      document.getElementById('act-person-name').value = state.seeker.name || '';
+      document.getElementById('act-phone-input').value = state.seeker.phone || '';
+      document.getElementById('act-location-input').value = state.seeker.address || '';
+    }
+    document.getElementById('act-entity-name').value = '';
+    document.getElementById('act-specialty-input').value = '';
+    document.getElementById('act-desc-input').value = '';
+    document.getElementById('act-photo-file').value = '';
+    selectActivityType(type);
+    document.getElementById('activity-modal').style.display = 'flex';
+  }
+
+  function closeActivityModal() {
+    document.getElementById('activity-modal').style.display = 'none';
+  }
+
+  function selectActivityType(type) {
+    activeActivityType = (type === 'office' || type === 'trader') ? type : 'shop';
+    document.getElementById('act-btn-shop').classList.toggle('active', activeActivityType === 'shop');
+    document.getElementById('act-btn-office').classList.toggle('active', activeActivityType === 'office');
+    document.getElementById('act-btn-trader').classList.toggle('active', activeActivityType === 'trader');
+
+    const nameLbl = document.getElementById('act-name-label');
+    const nameInp = document.getElementById('act-entity-name');
+    const personWrap = document.getElementById('act-person-wrap');
+    const personLbl = document.getElementById('act-person-label');
+    const deptWrap = document.getElementById('act-dept-wrap');
+    const specWrap = document.getElementById('act-specialty-wrap');
+    const specLbl = document.getElementById('act-specialty-label');
+    const specInp = document.getElementById('act-specialty-input');
+    const locLbl = document.getElementById('act-location-label');
+    const locInp = document.getElementById('act-location-input');
+    const photoLbl = document.getElementById('act-photo-label');
+
+    const hasFile = document.getElementById('act-photo-file')?.files?.length > 0;
+
+    if (activeActivityType === 'shop') {
+      nameLbl.innerText = 'اسم المحل';
+      nameInp.placeholder = 'مثال: محل الأمانة';
+      personWrap.style.display = 'block';
+      personLbl.innerText = 'اسم صاحب المحل';
+      deptWrap.style.display = 'block';
+      specWrap.style.display = 'none';
+      locLbl.innerText = 'مكان المحل / العنوان';
+      locInp.placeholder = 'مثال: سقارة - شارع الجامع';
+      photoLbl.innerText = 'صورة المحل من المعرض';
+      if (!hasFile) activityModalPhotosList = [PRESET_PHOTOS.general];
+    } else if (activeActivityType === 'office') {
+      nameLbl.innerText = 'اسم المكتب';
+      nameInp.placeholder = 'مثال: مكتب السلام للخدمات';
+      personWrap.style.display = 'block';
+      personLbl.innerText = 'اسم صاحب المكتب';
+      deptWrap.style.display = 'none';
+      specWrap.style.display = 'block';
+      specLbl.innerText = 'مجال أو خدمة المكتب';
+      specInp.placeholder = 'مثال: خدمات عامة، استشارات، عقارات، محاسبة';
+      locLbl.innerText = 'مكان المكتب / العنوان';
+      locInp.placeholder = 'مثال: سقارة - الطريق الرئيسي';
+      photoLbl.innerText = 'صورة المكتب أو الشعار من المعرض';
+      if (!hasFile) activityModalPhotosList = [PRESET_PHOTOS.general];
+    } else {
+      nameLbl.innerText = 'اسم النشاط أو التجارة';
+      nameInp.placeholder = 'مثال: تجارة ومواد سقارة';
+      personWrap.style.display = 'block';
+      personLbl.innerText = 'اسم التاجر';
+      deptWrap.style.display = 'none';
+      specWrap.style.display = 'block';
+      specLbl.innerText = 'نوع البضائع أو المواد المعروضة';
+      specInp.placeholder = 'مثال: مواد غذائية، مستلزمات، بضائع متنوعة';
+      locLbl.innerText = 'مكان التاجر / العنوان';
+      locInp.placeholder = 'مثال: سقارة - البدرشين';
+      photoLbl.innerText = 'صورة النشاط أو البضائع من المعرض';
+      if (!hasFile) activityModalPhotosList = [PRESET_PHOTOS.grocery];
+    }
+    renderActivityPhotoThumbs();
+  }
+
+  function renderActivityPhotoThumbs() {
+    const box = document.getElementById('act-photo-thumbs');
+    if (!box) return;
+    if (!activityModalPhotosList.length) { box.innerHTML = ''; return; }
+    box.innerHTML = activityModalPhotosList.map((src, idx) => `
+      <div class="sell-thumb-item">
+        <img src="${src}" alt="صورة ${idx + 1}" />
+        ${activityModalPhotosList.length > 1 ? `<button type="button" class="sell-thumb-remove" onclick="removeActivityPhoto(${idx})">✕</button>` : ''}
+      </div>
+    `).join('');
+  }
+
+  function removeActivityPhoto(idx) {
+    if (activityModalPhotosList.length <= 1) return;
+    activityModalPhotosList.splice(idx, 1);
+    renderActivityPhotoThumbs();
+  }
+
+  async function handleActivityPhoto(event) {
+    const files = Array.from(event.target.files || []);
+    if (!files.length) return;
+    const readOneFile = file => new Promise(resolve => {
+      const reader = new FileReader();
+      reader.onload = async e => {
+        resolve(await compressImageDataUrl(e.target.result, 900, 0.78));
+      };
+      reader.onerror = () => resolve(null);
+      reader.readAsDataURL(file);
+    });
+    const loaded = (await Promise.all(files.map(readOneFile))).filter(Boolean);
+    if (loaded.length) {
+      activityModalPhotosList = loaded;
+      renderActivityPhotoThumbs();
+    }
+  }
+
+  function publishActivityImmediately() {
+    const entityName = (document.getElementById('act-entity-name').value || '').trim();
+    const personName = (document.getElementById('act-person-name').value || '').trim() || entityName;
+    const phone = (document.getElementById('act-phone-input').value || '').trim();
+    const location = (document.getElementById('act-location-input').value || '').trim();
+    const specialty = (document.getElementById('act-specialty-input').value || '').trim();
+    const extraDesc = (document.getElementById('act-desc-input').value || '').trim();
+
+    let dept = 'خدمات عامة';
+    let badgeTag = 'محل';
+    let typeLabel = 'محل';
+
+    if (activeActivityType === 'shop') {
+      dept = document.getElementById('act-dept-select').value || 'خدمات عامة';
+      badgeTag = 'محل';
+      typeLabel = 'محل';
+    } else if (activeActivityType === 'office') {
+      dept = 'خدمات عامة';
+      badgeTag = 'مكتب';
+      typeLabel = 'مكتب';
+    } else {
+      dept = 'سوبر ماركت وبقالة';
+      badgeTag = 'تاجر';
+      typeLabel = 'تاجر';
+    }
+
+    if (isBannedOrRemovedDept(dept) || isBannedOrRemovedDept(specialty)) {
+      alert('هذا القسم أو النشاط غير مسموح به داخل الموقع');
+      return;
+    }
+
+    if (!entityName || !phone || !location) {
+      alert('أكمل الاسم ورقم الموبايل والعنوان');
+      return;
+    }
+
+    const banCheck = checkMerchantBanStatus(personName, entityName, phone);
+    if (banCheck.banned) {
+      alert(`🚫 غير مسموح بالنشر: ${banCheck.reason}`);
+      return;
+    }
+
+    const descParts = [];
+    if (specialty) descParts.push(specialty);
+    descParts.push(`العنوان: ${location}`);
+    if (extraDesc) descParts.push(extraDesc);
+    const fullDesc = descParts.join(' • ');
+
+    const photosToSave = (Array.isArray(activityModalPhotosList) && activityModalPhotosList.length)
+      ? activityModalPhotosList
+      : [getDefaultPhotoForDept(dept)];
+
+    const nowTs = Date.now();
+    const newItem = {
+      id: 'act_' + nowTs,
+      createdAt: nowTs,
+      dept,
+      condition: badgeTag,
+      sellerName: personName,
+      shopName: entityName,
+      sellerPhone: phone,
+      sellerAddress: location,
+      name: `${typeLabel}: ${entityName}`,
+      price: 0,
+      originalPrice: null,
+      discountAmount: 0,
+      offerEndsAt: null,
+      available: true,
+      desc: fullDesc,
+      photos: photosToSave,
+      photo: photosToSave[0]
+    };
+
+    recordPhoneEntry(phone, `${typeLabel}: ${entityName}`);
+    if (!state.seeker) state.seeker = { name: personName, phone, address: location };
+    else {
+      if (!state.seeker.name) state.seeker.name = personName;
+      state.seeker.phone = phone;
+      state.seeker.address = location;
+    }
+
+    state.products.unshift(newItem);
+    saveState();
+    closeActivityModal();
+    refreshAllVisibleViews();
+    triggerCustomerNotification(`🏪 تم إضافة ${typeLabel}`, `«${entityName}» أصبح معروضاً في سقارة الآن.`);
   }
 
   function openComplaintModal(presetMerchant = '', presetShop = '', presetPhone = '', presetAddress = '') {
@@ -1812,7 +2183,7 @@
       ? matchedProducts.map(p => `
           <div class="admin-control-row">
             <div>
-              <strong>${escapeHtml(p.name)}</strong> — <strong>${p.price} ج.م</strong>
+              <strong>${escapeHtml(p.name)}</strong>${Number(p.price) > 0 ? ` — <strong>${p.price} ج.م</strong>` : ''}
               <div style="font-size:0.7rem; color:#475569;">${escapeHtml(p.dept || '')} • ${escapeHtml(normalizeCondition(p.condition))}</div>
             </div>
             <button type="button" class="fit-btn red" onclick="deleteProductByMerchant('${escapeHtml(p.id)}'); openMerchantProfileModal('${escapeHtml(displayMerchant)}', '${escapeHtml(displayShop)}', '${escapeHtml(displayPhone)}', '${escapeHtml(displayAddress)}');">🗑️ حذف المنتج</button>
@@ -1828,7 +2199,7 @@
 
       <div class="info-box" style="margin-top:8px;">
         <div><strong>👤 اسم التاجر:</strong> ${escapeHtml(displayMerchant)}</div>
-        <div style="margin-top:3px;"><strong>🏪 اسم المحل:</strong> ${escapeHtml(displayShop)}</div>
+        <div style="margin-top:3px;"><strong>🏪 اسم المحل / النشاط:</strong> ${escapeHtml(displayShop)}</div>
         <div style="margin-top:3px;"><strong>📞 رقم الموبايل:</strong> <span dir="ltr">${escapeHtml(displayPhone)}</span></div>
         <div style="margin-top:3px;"><strong>📍 العنوان:</strong> ${escapeHtml(displayAddress)}</div>
         <div style="margin-top:6px; font-weight:900; color:${banStatus.banned ? '#dc2626' : '#059669'};">
@@ -1842,7 +2213,7 @@
         </button>
       </div>
 
-      <h4 style="margin:12px 0 6px; font-size:0.86rem; color:#0f172a;">📦 منتجات التاجر الحالية (${matchedProducts.length})</h4>
+      <h4 style="margin:12px 0 6px; font-size:0.86rem; color:#0f172a;">📦 منتجات وأنشطة التاجر الحالية (${matchedProducts.length})</h4>
       <div style="display:flex; flex-direction:column; gap:6px;">${prodsHtml}</div>
     `;
 
@@ -1862,7 +2233,7 @@
       renderComplaintsAndBansTab();
       renderAdminDashboard();
     }
-    triggerCustomerNotification('🚫 تم حظر التاجر وإزالة منتجاته', `تم حذف ${removedCount} منتج نهائياً.`);
+    triggerCustomerNotification('🚫 تم حظر التاجر وإزالة منتجاته', `تم حذف ${removedCount} عنصر نهائياً.`);
   }
 
   function recordPhoneEntry(phone, sourceLabel = 'إضافة منتج') {
@@ -1906,31 +2277,31 @@
     const banners = getOrderedBanners();
     if (!banners.length) {
       track.innerHTML = `
-        <div class="hero-slide-card" style="background:${BANNER_THEMES.emerald}; width:100%; min-width:100%;">
-          <span class="hero-ramadan-lanterns-bg" aria-hidden="true"></span>
+        <div class="hero-slide-card" style="background:${BANNER_THEMES.amber}; width:100%; min-width:100%;">
+          <img class="hero-slide-img" src="${PRESET_PHOTOS.product}" alt="سقاره اون لاين" />
+          <span class="hero-slide-scrim" aria-hidden="true"></span>
           <span class="promo-card-dots-overlay" aria-hidden="true"></span>
           <div class="hero-slide-content">
-            <div class="hero-slide-title">عروض حصرية عند تجار سقارة</div>
-            <div class="hero-slide-sub">يمكنك إضافة إعلاناتك وتحديد اسم التاجر أو المحل من لوحة الإدارة</div>
+            <div class="hero-slide-title">سقاره اون لاين</div>
           </div>
-          <img class="hero-slide-img" src="${PRESET_PHOTOS.product}" alt="إعلان" />
         </div>
       `;
       return;
     }
 
     track.innerHTML = banners.map(b => {
-      const bg = BANNER_THEMES[b.theme] || BANNER_THEMES.emerald;
+      const bg = BANNER_THEMES[b.theme] || BANNER_THEMES.amber;
+      const cleanSub = String(b.subtitle || '').includes('عرض متاح الآن') ? '' : (b.subtitle || '');
       return `
         <div class="hero-slide-card" style="background:${bg};" onclick="filterByMerchantName('${escapeHtml(b.merchantName || '')}')">
-          <span class="hero-ramadan-lanterns-bg" aria-hidden="true"></span>
+          <img class="hero-slide-img" src="${b.photo || PRESET_PHOTOS.product}" alt="${escapeHtml(b.title)}" />
+          <span class="hero-slide-scrim" aria-hidden="true"></span>
           <span class="promo-card-dots-overlay" aria-hidden="true"></span>
           <div class="hero-slide-content">
             <div class="hero-slide-title">${escapeHtml(b.title)}</div>
             ${b.merchantName ? `<div class="hero-slide-merchant">🏮 ${escapeHtml(b.merchantName)}</div>` : ''}
-            <div class="hero-slide-sub">${escapeHtml(b.subtitle || '')}</div>
+            ${cleanSub ? `<div class="hero-slide-sub">${escapeHtml(cleanSub)}</div>` : ''}
           </div>
-          <img class="hero-slide-img" src="${b.photo || PRESET_PHOTOS.product}" alt="${escapeHtml(b.title)}" />
         </div>
       `;
     }).join('');
@@ -1958,15 +2329,17 @@
     const pr = getProductPricingInfo(p);
     const cond = normalizeCondition(p.condition);
     const condClass = cond === 'مستعمل' ? 'used' : 'new';
-    const condIcon = cond === 'مستعمل' ? '♻️' : '✨';
+    const condIcon = cond === 'مستعمل' ? '♻️' : (cond === 'محل' ? '🏪' : (cond === 'مكتب' ? '🏢' : (cond === 'تاجر' ? '📦' : '✨')));
     const infoText = (p.desc || '').trim();
+    const photosCount = getProductPhotosList(p).length;
+    const priceLabel = Number(pr.currentPrice) > 0 ? `${pr.currentPrice} ج.م` : 'تواصل للاستفسار';
 
     return `
       <div class="discover-card" onclick="openProductDetailModal('${escapeHtml(p.id)}')">
         <span class="promo-card-dots-overlay" aria-hidden="true"></span>
         <div class="discover-card-body">
           <div class="discover-price-row">
-            <span class="discover-price">${pr.currentPrice} ج.م</span>
+            <span class="discover-price">${priceLabel}</span>
             ${pr.isOfferActive ? `<span class="discount-pct-text">-${pr.discountPercent}%</span>` : ''}
             ${pr.isOfferActive ? `<span class="old-price-strike">${pr.originalPrice} ج.م</span>` : ''}
           </div>
@@ -1975,11 +2348,12 @@
           <div style="display:flex; align-items:center; gap:4px; flex-wrap:wrap; margin-top:2px;">
             <span class="condition-badge ${condClass}">${condIcon} ${escapeHtml(cond)}</span>
             ${p.dept ? `<span class="dept-badge-tag">${escapeHtml(p.dept)}</span>` : ''}
+            ${photosCount > 1 ? `<span class="dept-badge-tag">🖼️ ${photosCount} صور</span>` : ''}
             ${pr.isOfferActive ? `<span class="emerald-offer-tag">🏮 عرض</span>` : ''}
           </div>
         </div>
         <div class="discover-img-box">
-          <img src="${p.photo || getDefaultPhotoForDept(p.dept)}" alt="${escapeHtml(p.name)}" />
+          <img src="${getProductCoverPhoto(p)}" alt="${escapeHtml(p.name)}" />
         </div>
       </div>
     `;
@@ -1991,10 +2365,10 @@
     if (!grid) return;
 
     const newestList = getProductsNewestFirst();
-    if (countEl) countEl.innerText = `${newestList.length} منتج`;
+    if (countEl) countEl.innerText = `${newestList.length} عنصر`;
 
     if (!newestList.length) {
-      grid.innerHTML = `<div class="info-box" style="grid-column:1/-1; text-align:center;">🏮 لا توجد منتجات مضافة بعد في أي قسم. اضغط «🏮 أضف منتج» لإضافة أول منتج.</div>`;
+      grid.innerHTML = `<div class="info-box" style="grid-column:1/-1; text-align:center;">🏮 لا توجد منتجات أو أنشطة مضافة بعد. اضغط «🏪 أضف نشاطك» أو «🏮 أضف منتج».</div>`;
       return;
     }
 
@@ -2048,6 +2422,7 @@
       const pr = getProductPricingInfo(p);
       const cond = normalizeCondition(p.condition);
       const merchantLabel = (p.shopName || p.sellerName || 'تجار سقارة').trim();
+      const priceText = Number(pr.currentPrice) > 0 ? `${pr.currentPrice} ج.م` : 'تواصل للاستفسار';
       const topPillText = pr.isOfferActive
         ? `خصم ${pr.discountPercent}% • وفر ${pr.savedAmount} ج.م`
         : `عرض رمضاني • ${cond}`;
@@ -2057,14 +2432,14 @@
           <div class="emerald-deal-top-block">
             <div class="emerald-deal-badge-banner">${escapeHtml(topPillText)}</div>
             <div class="emerald-deal-price">
-              <span>${pr.currentPrice} ج.م</span>
+              <span>${priceText}</span>
               ${pr.isOfferActive ? `<span class="old-price-strike">${pr.originalPrice} ج.م</span>` : ''}
             </div>
             <div class="emerald-deal-title">${escapeHtml(p.name)}</div>
             <span class="emerald-deal-merchant-badge">🏪 ${escapeHtml(merchantLabel)}</span>
           </div>
           <div class="emerald-deal-img-wrap">
-            <img src="${p.photo || getDefaultPhotoForDept(p.dept)}" alt="${escapeHtml(p.name)}" />
+            <img src="${getProductCoverPhoto(p)}" alt="${escapeHtml(p.name)}" />
           </div>
         </div>
       `;
@@ -2114,7 +2489,7 @@
       list = list.filter(p => getProductPricingInfo(p).isOfferActive);
     }
 
-    if (countEl) countEl.innerText = `${list.length} منتج`;
+    if (countEl) countEl.innerText = `${list.length} عنصر`;
 
     if (!list.length) {
       grid.innerHTML = `<div class="info-box" style="grid-column:1/-1; text-align:center;">🏮 لا توجد منتجات مطابقة حالياً. اضغط «🏮 أضف منتج» لإضافة أول منتج.</div>`;
@@ -2133,6 +2508,13 @@
       if (enabled.some(d => d.key === prev)) sellSelect.value = prev;
     }
 
+    const actSelect = document.getElementById('act-dept-select');
+    if (actSelect) {
+      const prevAct = actSelect.value;
+      actSelect.innerHTML = enabled.map(d => `<option value="${escapeHtml(d.key)}">${escapeHtml(d.icon)} ${escapeHtml(d.label)}</option>`).join('');
+      if (enabled.some(d => d.key === prevAct)) actSelect.value = prevAct;
+    }
+
     const storeSwitcher = document.getElementById('store-dept-switcher');
     if (storeSwitcher) {
       storeSwitcher.innerHTML = enabled.map(d => `<option value="${escapeHtml(d.key)}" ${activeDept === d.key ? 'selected' : ''}>${escapeHtml(d.icon)} ${escapeHtml(d.label)}</option>`).join('');
@@ -2145,6 +2527,27 @@
       merchantSelect.innerHTML = `<option value="الكل">كل التجار</option>` + merchants.map(m => `<option value="${escapeHtml(m)}">🏪 ${escapeHtml(m)}</option>`).join('');
       merchantSelect.value = merchants.includes(prevMerchant) ? prevMerchant : 'الكل';
     }
+  }
+
+  function renderSellModalThumbs() {
+    const box = document.getElementById('sell-modal-thumbs');
+    if (!box) return;
+    if (!sellModalPhotosList.length) {
+      box.innerHTML = '';
+      return;
+    }
+    box.innerHTML = sellModalPhotosList.map((src, idx) => `
+      <div class="sell-thumb-item" title="${idx === 0 ? 'الصورة الرئيسية في الصفحة الرئيسية' : `صورة ${idx + 1}`}">
+        <img src="${src}" alt="صورة ${idx + 1}" />
+        ${sellModalPhotosList.length > 1 ? `<button type="button" class="sell-thumb-remove" onclick="removeSellModalPhoto(${idx})" title="حذف الصورة">✕</button>` : ''}
+      </div>
+    `).join('');
+  }
+
+  function removeSellModalPhoto(idx) {
+    if (sellModalPhotosList.length <= 1) return;
+    sellModalPhotosList.splice(idx, 1);
+    renderSellModalThumbs();
   }
 
   function openSellModal(mode = 'sell') {
@@ -2165,7 +2568,8 @@
     document.getElementById('sell-offer-duration').value = '48';
     document.getElementById('sell-modal-availability').value = 'available';
     toggleOfferFields();
-    onSellModalDeptChange();
+    sellModalPhotosList = [getDefaultPhotoForDept(deptSelect.value)];
+    renderSellModalThumbs();
     document.getElementById('sell-modal').style.display = 'flex';
   }
 
@@ -2175,23 +2579,29 @@
     const hasCustomFile = document.getElementById('sell-modal-file')?.files?.length > 0;
     if (hasCustomFile) return;
     const dept = document.getElementById('sell-modal-dept').value;
-    sellModalPhotoData = getDefaultPhotoForDept(dept);
-    const prev = document.getElementById('sell-modal-preview');
-    prev.src = sellModalPhotoData;
-    prev.style.display = 'block';
+    sellModalPhotosList = [getDefaultPhotoForDept(dept)];
+    renderSellModalThumbs();
   }
 
-  function handleSellModalPhoto(event) {
-    const file = event.target.files && event.target.files[0];
-    if (!file) return;
-    const reader = new FileReader();
-    reader.onload = e => {
-      sellModalPhotoData = e.target.result;
-      const prev = document.getElementById('sell-modal-preview');
-      prev.src = sellModalPhotoData;
-      prev.style.display = 'block';
-    };
-    reader.readAsDataURL(file);
+  async function handleSellModalPhoto(event) {
+    const files = Array.from(event.target.files || []);
+    if (!files.length) return;
+
+    const readOneFile = file => new Promise(resolve => {
+      const reader = new FileReader();
+      reader.onload = async e => {
+        const compressed = await compressImageDataUrl(e.target.result, 900, 0.78);
+        resolve(compressed);
+      };
+      reader.onerror = () => resolve(null);
+      reader.readAsDataURL(file);
+    });
+
+    const loadedImages = (await Promise.all(files.map(readOneFile))).filter(Boolean);
+    if (loadedImages.length) {
+      sellModalPhotosList = loadedImages;
+      renderSellModalThumbs();
+    }
   }
 
   function toggleOfferFields() {
@@ -2263,13 +2673,18 @@
       state.seeker.address = sellerAddress;
     }
 
+    const photosToSave = (Array.isArray(sellModalPhotosList) && sellModalPhotosList.length)
+      ? sellModalPhotosList
+      : [getDefaultPhotoForDept(dept)];
+
     const nowTs = Date.now();
     const newItem = {
       id: 'item_' + nowTs,
       createdAt: nowTs,
       dept, condition, sellerName, shopName, sellerPhone, sellerAddress,
       name, price: finalPrice, originalPrice, discountAmount, offerEndsAt, available, desc,
-      photo: sellModalPhotoData || getDefaultPhotoForDept(dept)
+      photos: photosToSave,
+      photo: photosToSave[0]
     };
 
     state.products.unshift(newItem);
@@ -2300,7 +2715,7 @@
     } else if (digits.startsWith('00')) {
       digits = digits.slice(2);
     }
-    const msg = encodeURIComponent(`مرحباً، أستفسر عن المنتج: ${productName || ''} على منصة saqqara online`);
+    const msg = encodeURIComponent(`مرحباً، أستفسر عن: ${productName || ''} على منصة saqqara online`);
     return `https://wa.me/${digits}?text=${msg}`;
   }
 
@@ -2315,9 +2730,52 @@
     return [...sameDept, ...sameCond, ...rest].slice(0, 6);
   }
 
+  function scrollProductGalleryByClick(step = 1) {
+    const prod = state.products.find(p => p.id === activeDetailProductId);
+    if (!prod) return;
+    const photos = getProductPhotosList(prod);
+    if (photos.length <= 1) return;
+    activeDetailPhotoIndex = (activeDetailPhotoIndex + step + photos.length) % photos.length;
+    updateProductGalleryView(photos);
+  }
+
+  function selectProductGalleryIndex(idx) {
+    const prod = state.products.find(p => p.id === activeDetailProductId);
+    if (!prod) return;
+    const photos = getProductPhotosList(prod);
+    if (idx < 0 || idx >= photos.length) return;
+    activeDetailPhotoIndex = idx;
+    updateProductGalleryView(photos);
+  }
+
+  function updateProductGalleryView(photos) {
+    const mainImg = document.getElementById('pd-gallery-main-img');
+    const counterEl = document.getElementById('pd-gallery-counter');
+    const stripEl = document.getElementById('pd-gallery-strip');
+    if (mainImg) {
+      mainImg.src = photos[activeDetailPhotoIndex] || photos[0];
+    }
+    if (counterEl && photos.length > 1) {
+      counterEl.innerText = `اضغط للانتقال • ${activeDetailPhotoIndex + 1} / ${photos.length}`;
+    }
+    if (stripEl) {
+      const thumbs = stripEl.querySelectorAll('.pd-thumb-btn');
+      thumbs.forEach((btn, i) => {
+        btn.classList.toggle('active', i === activeDetailPhotoIndex);
+        if (i === activeDetailPhotoIndex) {
+          btn.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' });
+        }
+      });
+    }
+  }
+
   function openProductDetailModal(productId) {
     const prod = state.products.find(p => p.id === productId);
     if (!prod) return;
+
+    activeDetailProductId = prod.id;
+    activeDetailPhotoIndex = 0;
+    const photos = getProductPhotosList(prod);
 
     const sellerName = prod.sellerName || 'تاجر';
     const shopName = (prod.shopName || '').trim() || sellerName;
@@ -2329,22 +2787,39 @@
     const isAvailable = (prod.available !== false);
     const waUrl = formatWhatsAppUrl(sellerPhone, prod.name);
     const similarList = getSimilarProducts(prod);
+    const priceMainHtml = Number(pricing.currentPrice) > 0 ? `${pricing.currentPrice} ج.م` : 'تواصل للاستفسار';
+
+    const galleryThumbsHtml = photos.length > 1
+      ? `
+        <div class="pd-gallery-strip" id="pd-gallery-strip">
+          ${photos.map((src, idx) => `
+            <button type="button" class="pd-thumb-btn ${idx === 0 ? 'active' : ''}" onclick="selectProductGalleryIndex(${idx})" title="صورة ${idx + 1}">
+              <img src="${src}" alt="صورة ${idx + 1}" />
+            </button>
+          `).join('')}
+        </div>
+      `
+      : '';
 
     const similarHtml = similarList.length
       ? `<div class="similar-products-grid">${similarList.map(sp => renderProductCardHtml(sp)).join('')}</div>`
-      : `<div class="info-box" style="text-align:center; color:#64748b;">لا توجد منتجات مشابهة مضافة حالياً.</div>`;
+      : `<div class="info-box" style="text-align:center; color:#64748b;">لا توجد منتجات أو أنشطة مشابهة مضافة حالياً.</div>`;
 
     document.getElementById('product-detail-modal-content').innerHTML = `
       <div style="display:flex; justify-content:space-between; align-items:center; border-bottom:1px solid #fde68a; padding-bottom:6px; margin-bottom:10px;">
-        <span style="color:#0f172a; font-weight:900; font-size:0.9rem;">🏮 صفحة تفاصيل المنتج</span>
+        <span style="color:#0f172a; font-weight:900; font-size:0.9rem;">🏮 تفاصيل العرض والنشاط</span>
         <button type="button" class="fit-btn" onclick="closeProductDetailModal()">✕</button>
       </div>
 
       <div class="pd-split-top">
         <div>
-          <img class="amzn-pd-main-img" src="${prod.photo || getDefaultPhotoForDept(prod.dept)}" alt="${escapeHtml(prod.name)}" />
+          <div class="pd-gallery-stage">
+            <img id="pd-gallery-main-img" class="amzn-pd-main-img" src="${photos[0]}" alt="${escapeHtml(prod.name)}" onclick="scrollProductGalleryByClick(1)" title="${photos.length > 1 ? 'اضغط للانتقال إلى الصورة التالية' : escapeHtml(prod.name)}" />
+            ${photos.length > 1 ? `<div id="pd-gallery-counter" class="pd-gallery-counter">اضغط للانتقال • 1 / ${photos.length}</div>` : ''}
+          </div>
+          ${galleryThumbsHtml}
           <div style="display:flex; gap:6px; flex-wrap:wrap; margin-top:8px;">
-            <span class="condition-badge ${condClass}">الحالة: ${escapeHtml(cond)}</span>
+            <span class="condition-badge ${condClass}">التصنيف: ${escapeHtml(cond)}</span>
             ${pricing.isOfferActive ? `<span class="crimson-tag">🔥 خصم ${pricing.discountPercent}%</span>` : ''}
           </div>
         </div>
@@ -2354,7 +2829,7 @@
           <div style="font-size:0.74rem; color:#64748b; font-weight:700;">القسم: ${escapeHtml(prod.dept || '')}</div>
 
           <div style="margin:6px 0; display:flex; align-items:baseline; gap:6px; flex-wrap:wrap;">
-            <span class="amzn-pd-price-main">${pricing.currentPrice} ج.م</span>
+            <span class="amzn-pd-price-main">${priceMainHtml}</span>
             ${pricing.isOfferActive ? `<span class="old-price-strike">${pricing.originalPrice} ج.م</span>` : ''}
           </div>
 
@@ -2369,9 +2844,9 @@
           ` : ''}
 
           <div class="amzn-pd-buy-panel">
-            <div style="font-size:0.78rem; color:#0f172a; font-weight:800;">👤 التاجر: <span>${escapeHtml(sellerName)}</span></div>
-            <div style="font-size:0.78rem; color:#047857; font-weight:800; margin-top:3px;">🏪 المحل: <span>${escapeHtml(shopName)}</span></div>
-            ${sellerAddress ? `<div style="font-size:0.76rem; color:#334155; font-weight:700; margin-top:3px;">📍 العنوان: <span>${escapeHtml(sellerAddress)}</span></div>` : ''}
+            <div style="font-size:0.78rem; color:#0f172a; font-weight:800;">👤 المسؤول / التاجر: <span>${escapeHtml(sellerName)}</span></div>
+            <div style="font-size:0.78rem; color:#047857; font-weight:800; margin-top:3px;">🏪 الاسم / النشاط: <span>${escapeHtml(shopName)}</span></div>
+            ${sellerAddress ? `<div style="font-size:0.76rem; color:#334155; font-weight:700; margin-top:3px;">📍 المكان / العنوان: <span>${escapeHtml(sellerAddress)}</span></div>` : ''}
 
             <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center; margin-top:10px;">
               ${sellerPhone ? `
@@ -2392,7 +2867,7 @@
       <hr class="pd-full-divider" />
 
       <div>
-        <div style="font-size:0.95rem; font-weight:900; color:#0f172a; margin-bottom:4px;">🌙 اقتراحات مشابهة لهذا المنتج</div>
+        <div style="font-size:0.95rem; font-weight:900; color:#0f172a; margin-bottom:4px;">🌙 اقتراحات مشابهة</div>
         ${similarHtml}
       </div>
     `;
@@ -2451,7 +2926,7 @@
     });
 
     if (!prods.length) {
-      resultsEl.innerHTML = `<div class="info-box" style="color:var(--muted);">لا توجد منتجات مطابقة للبحث.</div>`;
+      resultsEl.innerHTML = `<div class="info-box" style="color:var(--muted);">لا توجد نتائج مطابقة للبحث.</div>`;
       return;
     }
 
@@ -2512,7 +2987,7 @@
     const grid = document.getElementById('dept-products-grid');
     const filtered = getProductsNewestFirst().filter(p => p.dept === activeDept);
     if (!filtered.length) {
-      grid.innerHTML = `<div class="info-box" style="grid-column:1/-1; text-align:center;">🏮 لا توجد منتجات في هذا القسم حالياً. اضغط «🏮 أضف منتج» لإضافة أول منتج فوراً.</div>`;
+      grid.innerHTML = `<div class="info-box" style="grid-column:1/-1; text-align:center;">🏮 لا توجد عناصر في هذا القسم حالياً. اضغط «🏮 أضف منتج» أو «🏪 أضف نشاطك».</div>`;
       return;
     }
 
@@ -2539,10 +3014,11 @@
     }
     listBox.innerHTML = mine.map(p => {
       const isAvail = (p.available !== false);
+      const priceStr = Number(p.price) > 0 ? ` — <strong>${p.price} ج.م</strong>` : '';
       return `
         <div class="admin-control-row">
           <div>
-            <strong>${escapeHtml(p.name)}</strong> (${escapeHtml(normalizeCondition(p.condition))}) — <strong>${p.price} ج.م</strong>
+            <strong>${escapeHtml(p.name)}</strong> (${escapeHtml(normalizeCondition(p.condition))})${priceStr}
             <div style="font-size:0.7rem; color:#475569;">${escapeHtml(p.shopName || p.sellerName || '')} • ${escapeHtml(p.dept || '')}</div>
           </div>
           <div style="display:flex; gap:4px;">
@@ -2704,7 +3180,9 @@
     const file = event.target.files && event.target.files[0];
     if (!file) return;
     const reader = new FileReader();
-    reader.onload = e => { adminAdPhotoData = e.target.result; };
+    reader.onload = async e => {
+      adminAdPhotoData = await compressImageDataUrl(e.target.result, 900, 0.78);
+    };
     reader.readAsDataURL(file);
   }
 
@@ -2712,7 +3190,7 @@
     const title = (document.getElementById('ad-title-input').value || '').trim();
     const merchantName = (document.getElementById('ad-merchant-input').value || '').trim();
     const subtitle = (document.getElementById('ad-subtitle-input').value || '').trim();
-    const theme = document.getElementById('ad-theme-select').value || 'emerald';
+    const theme = document.getElementById('ad-theme-select').value || 'amber';
 
     if (!title) { alert('اكتب عنوان الإعلان أو العرض'); return; }
 
@@ -2721,7 +3199,7 @@
       tag: '',
       title,
       merchantName,
-      subtitle: subtitle || 'عرض متاح الآن لجميع مستخدمي منصة سقارة',
+      subtitle,
       theme,
       photo: adminAdPhotoData || PRESET_PHOTOS.product
     });
@@ -2764,7 +3242,7 @@
           <div>
             <strong>${escapeHtml(b.title)}</strong>
             ${b.merchantName ? `<span style="color:#047857; font-weight:800;"> • 🏪 ${escapeHtml(b.merchantName)}</span>` : ''}
-            <div style="font-size:0.72rem; color:#475569;">${escapeHtml(b.subtitle || '')}</div>
+            ${b.subtitle ? `<div style="font-size:0.72rem; color:#475569;">${escapeHtml(b.subtitle)}</div>` : ''}
           </div>
           <button type="button" class="fit-btn red" onclick="deletePromoBanner('${escapeHtml(b.id)}')">🗑️ حذف</button>
         </div>
@@ -2899,7 +3377,7 @@
       ? getProductsNewestFirst().map(p => `
         <div class="admin-control-row">
           <div>
-            <strong>${escapeHtml(p.name)}</strong> (${escapeHtml(normalizeCondition(p.condition))} • ${p.price} ج.م) — ${escapeHtml(p.shopName || p.sellerName)}
+            <strong>${escapeHtml(p.name)}</strong> (${escapeHtml(normalizeCondition(p.condition))}${Number(p.price) > 0 ? ` • ${p.price} ج.م` : ''}) — ${escapeHtml(p.shopName || p.sellerName)}
             ${p.sellerPhone ? `<span dir="ltr"> • ${escapeHtml(p.sellerPhone)}</span>` : ''}
             • ${escapeHtml(p.dept || '')}
           </div>
