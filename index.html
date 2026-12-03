@@ -378,7 +378,7 @@
 
     .inline-form-box {
       display: none;
-      max-width: 680px;
+      max-width: 720px;
       margin: 0 auto 24px;
       background: linear-gradient(180deg, #161f34 0%, #090d16 100%);
       border: 2px solid var(--gold-2);
@@ -482,6 +482,27 @@
       max-width: 100%;
       max-height: 100%;
       object-fit: contain;
+    }
+
+    /* Small Circular Seller Avatar Shown to Customer */
+    .seller-header-badge {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 10px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid rgba(229, 184, 75, 0.25);
+    }
+
+    .seller-small-circle-avatar {
+      width: 52px;
+      height: 52px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 2.5px solid var(--gold-2);
+      box-shadow: 0 0 12px rgba(229, 184, 75, 0.45);
+      background: #0d1322;
+      flex-shrink: 0;
     }
 
     .contact-action-row {
@@ -1793,7 +1814,7 @@
         <button type="button" class="admin-btn" onclick="switchToHomePage()">العودة للرئيسية</button>
       </div>
 
-      <!-- Inline Form to Create a New Store or Merchant -->
+      <!-- Inline Form to Create a New Store or Merchant (With Cover & Profile Photo Selection) -->
       <div id="inlineCreateStoreBox" class="inline-form-box">
         <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
           <h3 id="inlineCreateFormTitle" style="color:var(--gold-1);font-size:20px;font-weight:900;">إنشاء محل جديد في محلات سقارة</h3>
@@ -1809,11 +1830,28 @@
         <label style="font-size:13px;color:#e2e8f0;font-weight:800;display:block;margin-bottom:4px;">رقم الموبايل:</label>
         <input id="storeCreatePhoneInp" type="text" class="admin-field" placeholder="مثال: 01000000000" />
 
-        <label id="storeCreateImgLabel" style="font-size:13px;color:#e2e8f0;font-weight:800;display:block;margin-bottom:4px;">صورة المحل (من معرض الصور):</label>
-        <input id="storeCreateGalleryInp" type="file" accept="image/*" class="admin-field" onchange="handleCreateStoreGallerySelect(event)" />
+        <div class="admin-grid-2" style="gap:12px;margin-bottom:6px;">
+          <div>
+            <label style="font-size:13px;color:#e2e8f0;font-weight:800;display:block;margin-bottom:4px;">صورة الغلاف (من معرض الصور):</label>
+            <input id="storeCreateCoverInp" type="file" accept="image/*" class="admin-field" onchange="handleCreateStoreCoverSelect(event)" />
+          </div>
+          <div>
+            <label id="storeCreateImgLabel" style="font-size:13px;color:#e2e8f0;font-weight:800;display:block;margin-bottom:4px;">صورة الصفحة الشخصية (من معرض الصور):</label>
+            <input id="storeCreateGalleryInp" type="file" accept="image/*" class="admin-field" onchange="handleCreateStoreGallerySelect(event)" />
+          </div>
+        </div>
 
-        <div id="storeCreatePreviewWrap" style="display:none;margin:8px 0 12px;text-align:center;">
-          <img id="storeCreatePreviewImg" src="" alt="معاينة" style="max-height:130px;border-radius:10px;border:2px solid var(--gold-2);" />
+        <div id="storeCreatePreviewWrap" style="display:none;margin:8px 0 12px;background:rgba(0,0,0,0.35);border:1px solid rgba(229,184,75,0.35);border-radius:12px;padding:10px;">
+          <div style="display:flex;align-items:center;gap:14px;justify-content:space-around;">
+            <div style="text-align:center;">
+              <div style="font-size:11px;color:var(--gold-1);font-weight:800;margin-bottom:4px;">معاينة الغلاف</div>
+              <img id="storeCreateCoverPreviewImg" src="" alt="معاينة الغلاف" style="width:180px;height:76px;object-fit:cover;border-radius:8px;border:1.5px solid var(--gold-2);" />
+            </div>
+            <div style="text-align:center;">
+              <div style="font-size:11px;color:var(--gold-1);font-weight:800;margin-bottom:4px;">معاينة الصورة الشخصية</div>
+              <img id="storeCreatePreviewImg" src="" alt="معاينة الشخصية" style="width:76px;height:76px;object-fit:cover;border-radius:50%;border:2px solid var(--gold-2);" />
+            </div>
+          </div>
         </div>
 
         <label style="font-size:13px;color:#e2e8f0;font-weight:800;display:block;margin-bottom:4px;">الاسم المسؤول / صاحب الحساب:</label>
@@ -2465,7 +2503,8 @@
   <div id="toast" class="toast-msg"></div>
 
   <script>
-    const STORAGE_KEY = "saqqara_online_full_config_v8";
+    const STORAGE_KEY = "saqqara_online_full_config_v9";
+    const LEGACY_KEYS = ["saqqara_online_full_config_v8", "saqqara_online_full_config_v7"];
 
     const DEFAULT_COVER_SVG = "data:image/svg+xml;utf8," + encodeURIComponent(
       `<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="310" viewBox="0 0 1280 310">
@@ -2524,6 +2563,7 @@
           specs: "اتصال بلوتوث مستقر، صوت محيطي عالي النقاء، بطارية تدوم طويلاً، وسائد أذن مريحة.",
           sellerType: "محل",
           sellerName: "معرض سقارة للإلكترونيات",
+          sellerAvatar: "https://images.unsplash.com/photo-1496181133206-80ce9b88a853?auto=format&fit=crop&w=300&q=80",
           sellerPhone: "01000000000",
           sellerEmail: "saqqara.tech@gmail.com",
           sellerAddress: "قرية سقارة - مركز البدرشين - الجيزة",
@@ -2539,6 +2579,7 @@
           specs: "تحكم رقمي باللمس، طهي صحي بأقل زيت، سلة سهلة التنظيف، مؤقت أمان متكامل.",
           sellerType: "تاجر",
           sellerName: "مؤسسة سقارة المنزلية",
+          sellerAvatar: DEFAULT_MERCHANT_AVATAR,
           sellerPhone: "01000000000",
           sellerEmail: "saqqara.home@gmail.com",
           sellerAddress: "سقارة - الجيزة",
@@ -2554,6 +2595,7 @@
           specs: "شاشة واضحة، متابعة الأنشطة اليومية والإشعارات، سوار مريح للاستخدام المستمر.",
           sellerType: "محل",
           sellerName: "معرض سقارة للإلكترونيات",
+          sellerAvatar: "https://images.unsplash.com/photo-1496181133206-80ce9b88a853?auto=format&fit=crop&w=300&q=80",
           sellerPhone: "01000000000",
           sellerEmail: "saqqara.tech@gmail.com",
           sellerAddress: "قرية سقارة - مركز البدرشين - الجيزة",
@@ -2569,6 +2611,7 @@
           specs: "تصميم خفيف ومريح، علبة شحن مدمجة، اقتران سريع ومكالمات واضحة.",
           sellerType: "تاجر",
           sellerName: "متجر البدرشين للتقنية",
+          sellerAvatar: DEFAULT_MERCHANT_AVATAR,
           sellerPhone: "01000000000",
           sellerEmail: "badrshein.tech@gmail.com",
           sellerAddress: "البدرشين - الجيزة",
@@ -2586,6 +2629,7 @@
           specs: "دعم للظهر والرقبة، ارتفاع قابل للتعديل، قاعدة ثابتة للاستخدام الطويل.",
           sellerType: "تاجر",
           sellerName: "مؤسسة سقارة للأثاث",
+          sellerAvatar: DEFAULT_MERCHANT_AVATAR,
           sellerPhone: "01000000000",
           sellerEmail: "saqqara.home@gmail.com",
           sellerAddress: "سقارة - الجيزة",
@@ -2600,6 +2644,7 @@
           specs: "سعة عملية، شحن سريع متعدد المنافذ، حماية ضد ارتفاع الحرارة والتيار الزائد.",
           sellerType: "محل",
           sellerName: "معرض سقارة للإلكترونيات",
+          sellerAvatar: "https://images.unsplash.com/photo-1496181133206-80ce9b88a853?auto=format&fit=crop&w=300&q=80",
           sellerPhone: "01000000000",
           sellerEmail: "saqqara.tech@gmail.com",
           sellerAddress: "قرية سقارة - مركز البدرشين - الجيزة",
@@ -2614,6 +2659,7 @@
           specs: "أداء سريع وتوزيع متساوٍ للحرارة لإعداد وجبات مقرمشة بسهولة.",
           sellerType: "تاجر",
           sellerName: "مؤسسة سقارة المنزلية",
+          sellerAvatar: DEFAULT_MERCHANT_AVATAR,
           sellerPhone: "01000000000",
           sellerEmail: "saqqara.home@gmail.com",
           sellerAddress: "سقارة - الجيزة",
@@ -2628,6 +2674,7 @@
           specs: "مقاومة لرذاذ الماء، تنبيهات فورية، بطارية عملية تدوم لعدة أيام.",
           sellerType: "محل",
           sellerName: "معرض سقارة للإلكترونيات",
+          sellerAvatar: "https://images.unsplash.com/photo-1496181133206-80ce9b88a853?auto=format&fit=crop&w=300&q=80",
           sellerPhone: "01000000000",
           sellerEmail: "saqqara.tech@gmail.com",
           sellerAddress: "قرية سقارة - مركز البدرشين - الجيزة",
@@ -2642,6 +2689,7 @@
           specs: "صوت واضح وثبات أثناء الحركة والمكالمات اليومية.",
           sellerType: "تاجر",
           sellerName: "متجر البدرشين للتقنية",
+          sellerAvatar: DEFAULT_MERCHANT_AVATAR,
           sellerPhone: "01000000000",
           sellerEmail: "badrshein.tech@gmail.com",
           sellerAddress: "البدرشين - الجيزة",
@@ -2668,6 +2716,7 @@
               specs: "شاشة واضحة، متابعة الأنشطة اليومية والإشعارات، سوار مريح للاستخدام المستمر.",
               sellerType: "محل",
               sellerName: "معرض سقارة للإلكترونيات",
+              sellerAvatar: "https://images.unsplash.com/photo-1496181133206-80ce9b88a853?auto=format&fit=crop&w=500&q=80",
               sellerPhone: "01000000000",
               sellerEmail: "saqqara.tech@gmail.com",
               sellerAddress: "قرية سقارة - مركز البدرشين - الجيزة",
@@ -2695,6 +2744,7 @@
               specs: "تحكم رقمي باللمس، طهي صحي بأقل زيت، سلة سهلة التنظيف، مؤقت أمان متكامل.",
               sellerType: "تاجر",
               sellerName: "مؤسسة سقارة المنزلية",
+              sellerAvatar: DEFAULT_MERCHANT_AVATAR,
               sellerPhone: "01000000000",
               sellerEmail: "saqqara.home@gmail.com",
               sellerAddress: "سقارة - الجيزة",
@@ -2736,7 +2786,17 @@
 
     function loadConfig() {
       try {
-        const raw = localStorage.getItem(STORAGE_KEY);
+        let raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) {
+          for (const k of LEGACY_KEYS) {
+            const oldRaw = localStorage.getItem(k);
+            if (oldRaw) {
+              raw = oldRaw;
+              localStorage.setItem(STORAGE_KEY, oldRaw);
+              break;
+            }
+          }
+        }
         if (!raw) return JSON.parse(JSON.stringify(DEFAULT_CONFIG));
         return Object.assign(JSON.parse(JSON.stringify(DEFAULT_CONFIG)), JSON.parse(raw));
       } catch {
@@ -2748,16 +2808,17 @@
     let cartItems = [];
     let currentSlide = 0;
     let pendingNewStoreImageDataUrl = "";
+    let pendingNewStoreCoverDataUrl = "";
     let pendingStoreProdImageDataUrl = "";
     let pendingBannerAdImageDataUrl = "";
     let pendingQuickPublishImageDataUrl = "";
-    let activeDirectoryType = "stores"; // "stores" | "merchants"
-    let activeProfileType = "store"; // "store" | "merchant"
+    let activeDirectoryType = "stores";
+    let activeProfileType = "store";
     let activeStoreIndex = -1;
     let heroAutoTimer = null;
     let pageHistoryStack = [{ view: "home" }];
     let suppressHistoryPush = false;
-    let pendingProtectedActionType = null; // "offer" | "product"
+    let pendingProtectedActionType = null;
 
     function getActiveMerchantAccount() {
       if (!siteConfig.activeMerchantEmail) return null;
@@ -2766,7 +2827,6 @@
       ) || null;
     }
 
-    /* Ensures that if a registered account has no store/merchant page yet, one is created automatically */
     function ensureStoreOrMerchantPageExistsForAccount(acc) {
       if (!acc || !acc.email) return null;
       const cleanEmail = acc.email.trim().toLowerCase();
@@ -2782,8 +2842,8 @@
           id: (isMerchant ? "tr_" : "st_") + Date.now(),
           name: baseName,
           email: cleanEmail,
-          avatar: isMerchant ? DEFAULT_MERCHANT_AVATAR : DEFAULT_STORE_AVATAR,
-          cover: DEFAULT_COVER_SVG,
+          avatar: acc.avatar || (isMerchant ? DEFAULT_MERCHANT_AVATAR : DEFAULT_STORE_AVATAR),
+          cover: acc.cover || DEFAULT_COVER_SVG,
           ownerName: acc.ownerName || baseName,
           address: acc.address || "سقارة - الجيزة",
           phone: acc.phone || "01000000000",
@@ -2795,6 +2855,8 @@
         if (acc.ownerName) found.ownerName = acc.ownerName;
         if (acc.phone) found.phone = acc.phone;
         if (acc.address) found.address = acc.address;
+        if (acc.avatar) found.avatar = acc.avatar;
+        if (acc.cover) found.cover = acc.cover;
       }
       return found;
     }
@@ -2913,6 +2975,7 @@
       specs,
       sellerType,
       sellerName,
+      sellerAvatar,
       sellerPhone,
       sellerEmail,
       sellerAddress,
@@ -2962,6 +3025,7 @@
         specs: specs || `الحالة: ${condition || "جديدة"} | القسم: ${resolvedCategory} | لدى ${sellerName || siteConfig.brandName}.`,
         sellerType: sellerType || "محل",
         sellerName: sellerName || siteConfig.brandName,
+        sellerAvatar: sellerAvatar || DEFAULT_STORE_AVATAR,
         sellerPhone: sellerPhone || siteConfig.supportPhone,
         sellerEmail: sellerEmail || "",
         sellerAddress: sellerAddress || "سقارة - الجيزة",
@@ -3215,6 +3279,8 @@
       const isMerchant = acc.accountType === "تاجر";
       const sellerType = isMerchant ? "تاجر" : "محل";
       const specs = `الحالة: ${condition} | القسم: ${category} | مقدم من: ${acc.displayName}.`;
+      const ownerPage = ensureStoreOrMerchantPageExistsForAccount(acc);
+      const sellerAvatar = (ownerPage && ownerPage.avatar) || (isMerchant ? DEFAULT_MERCHANT_AVATAR : DEFAULT_STORE_AVATAR);
 
       const { displayPriceStr } = publishNewProductToHomepage({
         title,
@@ -3223,6 +3289,7 @@
         specs,
         sellerType,
         sellerName: acc.displayName,
+        sellerAvatar,
         sellerPhone: acc.phone,
         sellerEmail: acc.email,
         sellerAddress: acc.address || "سقارة - الجيزة",
@@ -3233,7 +3300,6 @@
         forceAsOffer: isOffer
       });
 
-      const ownerPage = ensureStoreOrMerchantPageExistsForAccount(acc);
       if (ownerPage) {
         if (!Array.isArray(ownerPage.products)) ownerPage.products = [];
         ownerPage.products.unshift({
@@ -3243,6 +3309,7 @@
           specs,
           sellerType,
           sellerName: acc.displayName,
+          sellerAvatar,
           sellerPhone: acc.phone,
           sellerEmail: acc.email,
           sellerAddress: acc.address || "سقارة - الجيزة",
@@ -3444,6 +3511,19 @@
       });
     }
 
+    function resolveSellerAvatar(prod) {
+      if (prod && prod.sellerAvatar) return prod.sellerAvatar;
+      const targetName = (prod && prod.sellerName) || "";
+      const targetEmail = ((prod && prod.sellerEmail) || "").toLowerCase();
+      const allEntities = [...(siteConfig.userStores || []), ...(siteConfig.userMerchants || [])];
+      const match = allEntities.find(e =>
+        (targetEmail && (e.email || "").toLowerCase() === targetEmail) ||
+        (targetName && e.name === targetName)
+      );
+      if (match && match.avatar) return match.avatar;
+      return prod && prod.sellerType === "تاجر" ? DEFAULT_MERCHANT_AVATAR : DEFAULT_STORE_AVATAR;
+    }
+
     /* Render Full Collection Page (Deals / Best Sellers / Category Products) */
     function renderCollectionView(mode, label, categoryName) {
       document.getElementById("collectionPageTitle").textContent = label || "جميع المنتجات";
@@ -3461,6 +3541,7 @@
           ...p,
           sellerType: p.sellerType || "محل",
           sellerName: p.sellerName || s.name,
+          sellerAvatar: p.sellerAvatar || s.avatar,
           sellerPhone: p.sellerPhone || s.phone || siteConfig.supportPhone,
           sellerEmail: p.sellerEmail || s.email || "",
           sellerAddress: p.sellerAddress || s.address || "سقارة - الجيزة"
@@ -3469,6 +3550,7 @@
           ...p,
           sellerType: p.sellerType || "تاجر",
           sellerName: p.sellerName || m.name,
+          sellerAvatar: p.sellerAvatar || m.avatar,
           sellerPhone: p.sellerPhone || m.phone || siteConfig.supportPhone,
           sellerEmail: p.sellerEmail || m.email || "",
           sellerAddress: p.sellerAddress || m.address || "سقارة - الجيزة"
@@ -3519,6 +3601,7 @@
           specs: item.specs || "منتج متوفر بجودة عالية من سقارة أونلاين.",
           sellerType: item.sellerType || "محل",
           sellerName: item.sellerName || siteConfig.brandName,
+          sellerAvatar: resolveSellerAvatar(item),
           sellerPhone: item.sellerPhone || siteConfig.supportPhone,
           sellerEmail: item.sellerEmail || "",
           sellerAddress: item.sellerAddress || "سقارة - الجيزة",
@@ -3541,6 +3624,7 @@
 
       const sellerLabel = prod.sellerType === "تاجر" ? "التاجر" : "المحل";
       const sellerName = prod.sellerName || siteConfig.brandName;
+      const sellerAvatar = resolveSellerAvatar(prod);
       const sellerPhone = prod.sellerPhone || siteConfig.supportPhone;
       const sellerEmail = prod.sellerEmail || "";
       const sellerAddress = prod.sellerAddress || "سقارة - الجيزة";
@@ -3576,9 +3660,12 @@
           </div>
 
           <div style="margin-bottom:16px;background:rgba(229,184,75,0.08);border:1px solid rgba(229,184,75,0.4);border-radius:12px;padding:14px;">
-            <div style="font-size:15px;font-weight:900;color:var(--gold-1);margin-bottom:8px;">بيانات ${sellerLabel} (تظهر تلقائياً):</div>
-            <div style="font-size:14px;font-weight:800;color:#ffffff;margin-bottom:6px;">
-              🏷️ اسم ${sellerLabel}: <span style="color:var(--gold-1);">${sellerName}</span>
+            <div class="seller-header-badge">
+              <img src="${sellerAvatar}" alt="${sellerName}" class="seller-small-circle-avatar" />
+              <div>
+                <div style="font-size:11px;color:#cbd5e1;font-weight:800;">بيانات ${sellerLabel}</div>
+                <div style="font-size:16px;font-weight:900;color:var(--gold-1);">${sellerName}</div>
+              </div>
             </div>
             <div style="font-size:14px;font-weight:800;color:#ffffff;margin-bottom:6px;">
               📱 رقم موبايل ${sellerLabel}: <span style="color:var(--gold-1);">${sellerPhone}</span>
@@ -3607,6 +3694,7 @@
         ...p,
         sellerType: p.sellerType || "محل",
         sellerName: p.sellerName || s.name,
+        sellerAvatar: p.sellerAvatar || s.avatar,
         sellerPhone: p.sellerPhone || s.phone || siteConfig.supportPhone,
         sellerEmail: p.sellerEmail || s.email || "",
         sellerAddress: p.sellerAddress || s.address || "سقارة - الجيزة"
@@ -3615,6 +3703,7 @@
         ...p,
         sellerType: p.sellerType || "تاجر",
         sellerName: p.sellerName || m.name,
+        sellerAvatar: p.sellerAvatar || m.avatar,
         sellerPhone: p.sellerPhone || m.phone || siteConfig.supportPhone,
         sellerEmail: p.sellerEmail || m.email || "",
         sellerAddress: p.sellerAddress || m.address || "سقارة - الجيزة"
@@ -3663,6 +3752,7 @@
           specs: item.specs || "منتج متوفر بجودة عالية من سقارة أونلاين.",
           sellerType: item.sellerType || "محل",
           sellerName: item.sellerName || siteConfig.brandName,
+          sellerAvatar: resolveSellerAvatar(item),
           sellerPhone: item.sellerPhone || siteConfig.supportPhone,
           sellerEmail: item.sellerEmail || "",
           sellerAddress: item.sellerAddress || "سقارة - الجيزة",
@@ -3679,6 +3769,19 @@
     }
 
     /* Saqqara Stores & Merchants Directory Logic */
+    function updateCreateStorePreview() {
+      const wrap = document.getElementById("storeCreatePreviewWrap");
+      const coverPreview = document.getElementById("storeCreateCoverPreviewImg");
+      const avatarPreview = document.getElementById("storeCreatePreviewImg");
+      if (pendingNewStoreCoverDataUrl || pendingNewStoreImageDataUrl) {
+        wrap.style.display = "block";
+        if (pendingNewStoreCoverDataUrl) coverPreview.src = pendingNewStoreCoverDataUrl;
+        if (pendingNewStoreImageDataUrl) avatarPreview.src = pendingNewStoreImageDataUrl;
+      } else {
+        wrap.style.display = "none";
+      }
+    }
+
     function toggleInlineCreateStoreForm(forceState) {
       const box = document.getElementById("inlineCreateStoreBox");
       const shouldOpen = typeof forceState === "boolean" ? forceState : !box.classList.contains("open");
@@ -3690,14 +3793,16 @@
           : "إنشاء محل جديد في محلات سقارة";
         document.getElementById("storeCreateNameLabel").textContent = isMerchant ? "اسم التاجر:" : "اسم المحل:";
         document.getElementById("storeCreateNameInp").placeholder = isMerchant ? "اكتب اسم التاجر..." : "اكتب اسم المحل...";
-        document.getElementById("storeCreateImgLabel").textContent = isMerchant ? "صورة التاجر (من معرض الصور):" : "صورة المحل (من معرض الصور):";
+        document.getElementById("storeCreateImgLabel").textContent = "صورة الصفحة الشخصية (من معرض الصور):";
         document.getElementById("submitCreateEntityBtn").textContent = isMerchant ? "حفظ وإضافة التاجر" : "حفظ وإنشاء المحل";
 
         const activeAcc = getActiveMerchantAccount();
         pendingNewStoreImageDataUrl = "";
+        pendingNewStoreCoverDataUrl = "";
         document.getElementById("storeCreateNameInp").value = "";
         document.getElementById("storeCreateEmailInp").value = activeAcc ? activeAcc.email : "";
         document.getElementById("storeCreatePhoneInp").value = activeAcc ? activeAcc.phone : "";
+        document.getElementById("storeCreateCoverInp").value = "";
         document.getElementById("storeCreateGalleryInp").value = "";
         document.getElementById("storeCreatePreviewWrap").style.display = "none";
         document.getElementById("storeCreateOwnerInp").value = activeAcc ? activeAcc.ownerName : "";
@@ -3705,17 +3810,25 @@
       }
     }
 
-    function handleCreateStoreGallerySelect(e) {
+    function handleCreateStoreCoverSelect(e) {
       const file = e.target.files[0];
       if (!file) return;
-      readImageFileResized(file, 700, (dataUrl) => {
-        pendingNewStoreImageDataUrl = dataUrl;
-        document.getElementById("storeCreatePreviewImg").src = dataUrl;
-        document.getElementById("storeCreatePreviewWrap").style.display = "block";
+      readImageFileResized(file, 1000, (dataUrl) => {
+        pendingNewStoreCoverDataUrl = dataUrl;
+        updateCreateStorePreview();
       });
     }
 
-    function registerOrUpdateMerchantAccount({ accountType, email, displayName, ownerName, phone, address }) {
+    function handleCreateStoreGallerySelect(e) {
+      const file = e.target.files[0];
+      if (!file) return;
+      readImageFileResized(file, 500, (dataUrl) => {
+        pendingNewStoreImageDataUrl = dataUrl;
+        updateCreateStorePreview();
+      });
+    }
+
+    function registerOrUpdateMerchantAccount({ accountType, email, displayName, ownerName, phone, address, avatar, cover }) {
       const cleanEmail = (email || "").trim().toLowerCase();
       if (!cleanEmail) return null;
       if (!Array.isArray(siteConfig.merchantAccounts)) siteConfig.merchantAccounts = [];
@@ -3726,6 +3839,8 @@
         if (phone) acc.phone = phone;
         if (address) acc.address = address;
         if (accountType) acc.accountType = accountType;
+        if (avatar) acc.avatar = avatar;
+        if (cover) acc.cover = cover;
       } else {
         acc = {
           id: "acc_" + Date.now(),
@@ -3734,7 +3849,9 @@
           displayName: displayName || ownerName || cleanEmail,
           ownerName: ownerName || displayName || "صاحب الحساب",
           phone: phone || "",
-          address: address || "سقارة - الجيزة"
+          address: address || "سقارة - الجيزة",
+          avatar: avatar || "",
+          cover: cover || ""
         };
         siteConfig.merchantAccounts.unshift(acc);
       }
@@ -3750,6 +3867,7 @@
       const email = document.getElementById("storeCreateEmailInp").value.trim();
       const phone = document.getElementById("storeCreatePhoneInp").value.trim() || "01000000000";
       const avatar = pendingNewStoreImageDataUrl || (isMerchant ? DEFAULT_MERCHANT_AVATAR : DEFAULT_STORE_AVATAR);
+      const cover = pendingNewStoreCoverDataUrl || DEFAULT_COVER_SVG;
       const ownerName = document.getElementById("storeCreateOwnerInp").value.trim() || name;
       const address = document.getElementById("storeCreateAddressInp").value.trim() || "سقارة - الجيزة";
 
@@ -3757,17 +3875,34 @@
         ? (siteConfig.userMerchants = siteConfig.userMerchants || [])
         : (siteConfig.userStores = siteConfig.userStores || []);
 
-      targetList.push({
-        id: (isMerchant ? "tr_" : "st_") + Date.now(),
-        name,
-        email,
-        avatar,
-        cover: DEFAULT_COVER_SVG,
-        ownerName,
-        address,
-        phone,
-        products: []
-      });
+      const existingIdx = email
+        ? targetList.findIndex(item => (item.email || "").toLowerCase() === email.toLowerCase())
+        : -1;
+
+      if (existingIdx >= 0) {
+        targetList[existingIdx] = {
+          ...targetList[existingIdx],
+          name,
+          email,
+          avatar,
+          cover,
+          ownerName,
+          address,
+          phone
+        };
+      } else {
+        targetList.unshift({
+          id: (isMerchant ? "tr_" : "st_") + Date.now(),
+          name,
+          email,
+          avatar,
+          cover,
+          ownerName,
+          address,
+          phone,
+          products: []
+        });
+      }
 
       if (email) {
         registerOrUpdateMerchantAccount({
@@ -3776,14 +3911,18 @@
           displayName: name,
           ownerName,
           phone,
-          address
+          address,
+          avatar,
+          cover
         });
       }
 
+      pendingNewStoreImageDataUrl = "";
+      pendingNewStoreCoverDataUrl = "";
       persistConfig();
       toggleInlineCreateStoreForm(false);
       renderSaqqaraStoresDirectory();
-      showToast(isMerchant ? "تمت إضافة التاجر '" + name + "' بنجاح!" : "تم إنشاء محل '" + name + "' بنجاح!");
+      showToast(isMerchant ? "تم حفظ بيانات التاجر '" + name + "' بشكل دائم!" : "تم حفظ بيانات المحل '" + name + "' بشكل دائم!");
     }
 
     function renderSaqqaraStoresDirectory() {
@@ -3874,6 +4013,7 @@
           specs: p.specs || `الحالة: ${p.condition || "جديدة"} | متوفر لدى ${st.name}.`,
           sellerType: isMerchant ? "تاجر" : "محل",
           sellerName: st.name,
+          sellerAvatar: st.avatar || (isMerchant ? DEFAULT_MERCHANT_AVATAR : DEFAULT_STORE_AVATAR),
           sellerPhone: st.phone || siteConfig.supportPhone,
           sellerEmail: st.email || "",
           sellerAddress: st.address || "سقارة - الجيزة",
@@ -3895,7 +4035,7 @@
         list[activeStoreIndex].cover = dataUrl;
         persistConfig();
         renderSingleStorePage();
-        showToast("تم تغيير صورة الغلاف بنجاح");
+        showToast("تم تغيير صورة الغلاف وحفظها بنجاح");
       });
     }
 
@@ -3907,7 +4047,7 @@
         list[activeStoreIndex].avatar = dataUrl;
         persistConfig();
         renderSingleStorePage();
-        showToast("تم تغيير الصورة الشخصية بنجاح");
+        showToast("تم تغيير الصورة الشخصية وحفظها بنجاح");
       });
     }
 
@@ -3937,7 +4077,7 @@
       persistConfig();
       toggleStoreOwnerEditBox(false);
       renderSingleStorePage();
-      showToast("تم تحديث البيانات بنجاح");
+      showToast("تم تحديث البيانات وحفظها بنجاح");
     }
 
     function toggleStoreAddProductBox(forceState) {
@@ -3979,6 +4119,7 @@
       const rawDiscount = document.getElementById("stNewProdDiscountInp").value.trim();
       const afterDiscountNum = parseFloat(document.getElementById("stNewProdAfterDiscountInp").value);
       const sellerPhone = st.phone || siteConfig.supportPhone;
+      const sellerAvatar = st.avatar || (isMerchant ? DEFAULT_MERCHANT_AVATAR : DEFAULT_STORE_AVATAR);
       const specs = `الحالة: ${condition} | القسم: ${category} | لدى ${st.name}.`;
 
       const img = pendingStoreProdImageDataUrl || "https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&w=400&q=80";
@@ -3989,6 +4130,7 @@
         specs,
         sellerType: isMerchant ? "تاجر" : "محل",
         sellerName: st.name,
+        sellerAvatar,
         sellerPhone,
         sellerEmail: st.email || "",
         sellerAddress: st.address || "سقارة - الجيزة",
@@ -4006,6 +4148,7 @@
         specs,
         sellerType: isMerchant ? "تاجر" : "محل",
         sellerName: st.name,
+        sellerAvatar,
         sellerPhone,
         sellerEmail: st.email || "",
         sellerAddress: st.address || "سقارة - الجيزة",
@@ -4157,6 +4300,7 @@
           specs: p.specs || "منتج عرض خاص من سقارة أونلاين.",
           sellerType: p.sellerType || "محل",
           sellerName: p.sellerName || siteConfig.brandName,
+          sellerAvatar: resolveSellerAvatar(p),
           sellerPhone: p.sellerPhone || siteConfig.supportPhone,
           sellerEmail: p.sellerEmail || "",
           sellerAddress: p.sellerAddress || "سقارة - الجيزة",
@@ -4196,6 +4340,7 @@
           specs: p.specs || "منتج متوفر بجودة عالية من سقارة أونلاين.",
           sellerType: p.sellerType || "محل",
           sellerName: p.sellerName || siteConfig.brandName,
+          sellerAvatar: resolveSellerAvatar(p),
           sellerPhone: p.sellerPhone || siteConfig.supportPhone,
           sellerEmail: p.sellerEmail || "",
           sellerAddress: p.sellerAddress || "سقارة - الجيزة",
@@ -4680,6 +4825,7 @@
         specs: `الحالة: ${condition} | القسم: ${category} | منشور عبر ${siteConfig.brandName}.`,
         sellerType: activeAcc ? (activeAcc.accountType === "تاجر" ? "تاجر" : "محل") : "محل",
         sellerName: activeAcc ? activeAcc.displayName : siteConfig.brandName,
+        sellerAvatar: (activeAcc && activeAcc.avatar) || DEFAULT_STORE_AVATAR,
         sellerPhone: activeAcc ? activeAcc.phone : siteConfig.supportPhone,
         sellerEmail: activeAcc ? activeAcc.email : "",
         sellerAddress: activeAcc ? activeAcc.address : "سقارة - الجيزة",
@@ -4767,12 +4913,13 @@
         ? all.map(p => {
             const pr = p.newPrice || p.price;
             const label = p.storeName ? `${p.title} (${p.storeName})` : p.title;
-            return `<div class="admin-list-item"><span>${label} - <strong style="color:var(--gold-1);">${pr}</strong></span><button class="admin-btn" onclick="addToCart('${label.replace(/'/g,"\\'")}','${pr}','${p.img}')">أضف للسلة 🛒</button></div>`;
+            return `<div class="admin-list-item"><span>${label} - <strong style="color:var(--gold-1);">${pr}</strong></span><button class="admin-btn" onclick="addToCart('${label.replace(/'/g,"\\'")}','${pr}','${p.img}');closeModal('visitorModal')">إضافة</button></div>`;
           }).join("")
-        : `<p style="color:#cbd5e1;font-size:13px;">لم يتم العثور على منتجات مطابقة لـ "${val}".</p>`;
+        : `<p style="color:#cbd5e1;font-size:14px;">لم يتم العثور على منتجات مطابقة لـ "${val}".</p>`;
+
       openVisitorModal(`
         <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
-          <h3 style="color:var(--gold-1);font-size:18px;font-weight:900;">نتائج البحث عن: ${val}</h3>
+          <h3 style="color:var(--gold-1);font-size:19px;font-weight:900;">نتائج البحث عن: "${val}"</h3>
           <button class="admin-btn-danger" onclick="closeModal('visitorModal')">✕</button>
         </div>
         ${rows}
@@ -4783,6 +4930,10 @@
     document.getElementById("searchInput").addEventListener("keydown", (e) => {
       if (e.key === "Enter") runSearch();
     });
+
+    try {
+      history.replaceState({ saqqaraView: { view: "home" } }, "");
+    } catch (e) {}
 
     renderSite();
     restartHeroAutoSlide();
