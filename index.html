@@ -108,7 +108,7 @@
     .flag-egypt span:nth-child(2) { flex: 1; background: #ffffff; display: flex; align-items: center; justify-content: center; font-size: 5px; color: #c09300; }
     .flag-egypt span:nth-child(3) { flex: 1; background: #000000; }
 
-    /* 2. Main Navigation & Search Bar (Draggable Left/Right) */
+    /* 2. Main Navigation & Search Bar */
     .main-nav {
       height: 66px;
       background: linear-gradient(180deg, #101522 0%, #080b12 100%);
@@ -132,6 +132,12 @@
       align-items: center;
       gap: 8px;
       flex-shrink: 0;
+    }
+
+    .nav-item-dropdown-wrap {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
     }
 
     .nav-link {
@@ -165,6 +171,65 @@
       border: 1px solid rgba(229, 184, 75, 0.65);
       color: var(--gold-1);
       background: rgba(229, 184, 75, 0.08);
+    }
+
+    /* Dropdown Menu for "الأقسام" matching site theme */
+    .header-categories-dropdown {
+      display: none;
+      position: fixed;
+      top: 104px;
+      right: 120px;
+      width: 440px;
+      max-height: 440px;
+      overflow-y: auto;
+      z-index: 950;
+      border-radius: 16px;
+      border: 2px solid var(--gold-2);
+      padding: 14px;
+      box-shadow: 0 18px 42px rgba(0, 0, 0, 0.95);
+      background-color: var(--bg-dark);
+      background-image:
+        radial-gradient(circle at 50% 8%, rgba(229, 184, 75, 0.18), transparent 55%),
+        linear-gradient(180deg, #090e1a 0%, #101829 60%, #07090e 100%);
+    }
+    .header-categories-dropdown.open {
+      display: block;
+    }
+
+    .dropdown-cat-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin-top: 8px;
+    }
+
+    .dropdown-cat-item {
+      background: linear-gradient(180deg, #151c2e 0%, #0a0e17 100%);
+      border: 1.5px solid rgba(229, 184, 75, 0.65);
+      border-radius: 10px;
+      padding: 8px 10px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      cursor: pointer;
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+    .dropdown-cat-item:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 14px rgba(229, 184, 75, 0.3);
+    }
+    .dropdown-cat-item img {
+      width: 38px;
+      height: 38px;
+      border-radius: 8px;
+      object-fit: cover;
+      border: 1px solid var(--gold-2);
+      flex-shrink: 0;
+    }
+    .dropdown-cat-item span {
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--gold-1);
     }
 
     .search-box-wrap {
@@ -462,6 +527,12 @@
       justify-content: center;
       gap: 6px;
       cursor: pointer;
+    }
+
+    .similar-products-section {
+      margin-top: 34px;
+      padding-top: 18px;
+      border-top: 2px solid rgba(229, 184, 75, 0.45);
     }
 
     /* Facebook-Style Single Store Full Page */
@@ -784,12 +855,43 @@
       white-space: nowrap;
     }
 
+    /* Horizontal Scroll Support for Homepage Sections */
+    .h-scroll-row {
+      display: flex !important;
+      flex-direction: row !important;
+      overflow-x: auto !important;
+      scroll-behavior: smooth;
+      gap: 14px !important;
+      padding-bottom: 10px !important;
+      scrollbar-width: thin;
+      scrollbar-color: var(--gold-2) rgba(255, 255, 255, 0.06);
+    }
+    .h-scroll-row::-webkit-scrollbar {
+      height: 7px;
+    }
+    .h-scroll-row::-webkit-scrollbar-thumb {
+      background: linear-gradient(90deg, var(--gold-3), var(--gold-2), var(--gold-1));
+      border-radius: 999px;
+    }
+    .h-scroll-row::-webkit-scrollbar-track {
+      background: rgba(255, 255, 255, 0.05);
+      border-radius: 999px;
+    }
+    .h-scroll-row > * {
+      flex: 0 0 232px;
+      min-width: 232px;
+    }
+
     /* 4. Categories Grid */
     .categories-grid {
       display: grid;
       grid-template-columns: repeat(8, 1fr);
       gap: 12px;
       padding: 0 22px 16px;
+    }
+    .categories-grid.h-scroll-row > * {
+      flex: 0 0 146px;
+      min-width: 146px;
     }
 
     .category-card {
@@ -944,6 +1046,25 @@
       font-size: 16px;
       font-weight: 900;
       cursor: pointer;
+    }
+
+    .secondary-action-gold-btn {
+      width: 100%;
+      margin-top: 8px;
+      background: linear-gradient(180deg, #1f2942 0%, #0d121f 100%);
+      border: 1.5px solid var(--gold-2);
+      color: var(--gold-1);
+      border-radius: 10px;
+      padding: 8px 12px;
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 900;
+      cursor: pointer;
+      transition: 0.2s ease;
+    }
+    .secondary-action-gold-btn:hover {
+      background: linear-gradient(180deg, var(--gold-1), var(--gold-2), var(--gold-3));
+      color: #160f02;
     }
 
     .products-row-4 {
@@ -1433,7 +1554,7 @@
     .modal-backdrop.open { display: flex; }
 
     .login-box, .visitor-modal-box {
-      width: 500px;
+      width: 520px;
       max-height: 88vh;
       overflow-y: auto;
       background: linear-gradient(180deg, #161f34 0%, #090d16 100%);
@@ -1620,7 +1741,7 @@
         </div>
       </div>
 
-      <!-- 2. Main Navigation & Search Bar (Draggable Left/Right) -->
+      <!-- 2. Main Navigation & Search Bar -->
       <header id="mainNav" class="main-nav" title="اسحب يمين أو شمال لتحريك البار الرئيسي">
         <nav id="navLinksContainer" class="nav-links"></nav>
 
@@ -1641,6 +1762,15 @@
           </button>
         </div>
       </header>
+
+      <!-- Header Dropdown Menu for "الأقسام" -->
+      <div id="headerCategoriesDropdown" class="header-categories-dropdown">
+        <div style="display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid rgba(229,184,75,0.35);padding-bottom:8px;">
+          <span style="font-size:16px;font-weight:900;color:var(--gold-1);">كل الأقسام</span>
+          <button type="button" class="admin-btn-danger" style="padding:3px 9px;" onclick="closeHeaderCategoriesDropdown()">✕</button>
+        </div>
+        <div id="headerDropdownCategoriesGrid" class="dropdown-cat-grid"></div>
+      </div>
     </div>
 
     <!-- Page A: محلات سقارة -->
@@ -1677,8 +1807,11 @@
         <label style="font-size:13px;color:#e2e8f0;font-weight:800;display:block;margin-bottom:4px;">اسم المحل:</label>
         <input id="storeCreateNameInp" type="text" class="admin-field" placeholder="اكتب اسم المحل..." />
 
-        <label style="font-size:13px;color:#e2e8f0;font-weight:800;display:block;margin-bottom:4px;">البريد الإلكتروني للمحل (بدون كلمة سر):</label>
-        <input id="storeCreateEmailInp" type="email" autocomplete="email" class="admin-field" placeholder="example@mail.com" />
+        <label style="font-size:13px;color:#e2e8f0;font-weight:800;display:block;margin-bottom:4px;">البريد الإلكتروني (الجيميل) للمحل:</label>
+        <input id="storeCreateEmailInp" type="email" autocomplete="email" class="admin-field" placeholder="example@gmail.com" />
+
+        <label style="font-size:13px;color:#e2e8f0;font-weight:800;display:block;margin-bottom:4px;">رقم الموبايل:</label>
+        <input id="storeCreatePhoneInp" type="text" class="admin-field" placeholder="مثال: 01000000000" />
 
         <label style="font-size:13px;color:#e2e8f0;font-weight:800;display:block;margin-bottom:4px;">صورة المحل (من معرض الصور):</label>
         <input id="storeCreateGalleryInp" type="file" accept="image/*" class="admin-field" onchange="handleCreateStoreGallerySelect(event)" />
@@ -1692,9 +1825,6 @@
 
         <label style="font-size:13px;color:#e2e8f0;font-weight:800;display:block;margin-bottom:4px;">عنوان المحل:</label>
         <input id="storeCreateAddressInp" type="text" class="admin-field" placeholder="مثال: سقارة - البدرشين - الجيزة" />
-
-        <label style="font-size:13px;color:#e2e8f0;font-weight:800;display:block;margin-bottom:4px;">رقم التليفون:</label>
-        <input id="storeCreatePhoneInp" type="text" class="admin-field" placeholder="مثال: 01000000000" />
 
         <button type="button" class="admin-btn" style="width:100%;font-size:15px;margin-top:6px;" onclick="submitNewSaqqaraStore()">حفظ وإنشاء المحل</button>
       </div>
@@ -1772,46 +1902,43 @@
         <button type="button" class="admin-btn" style="width:100%;" onclick="saveStoreOwnerEdits()">حفظ التعديلات</button>
       </div>
 
-      <!-- Full Product Creation Form Inside Store -->
+      <!-- Quick Product Creation Form Inside Store (Name + Condition + Category required; Seller info auto-filled) -->
       <div id="storeAddProductBox" class="inline-form-box">
         <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
           <h4 style="color:var(--gold-1);font-size:18px;font-weight:900;">إضافة منتج جديد للمحل</h4>
           <button type="button" class="admin-btn-danger" onclick="toggleStoreAddProductBox(false)">✕</button>
         </div>
 
-        <label style="font-size:12px;color:#e2e8f0;font-weight:700;">اسم المنتج:</label>
+        <label style="font-size:12px;color:#e2e8f0;font-weight:700;">اسم المنتج (مطلوب):</label>
         <input id="stNewProdTitleInp" type="text" class="admin-field" placeholder="مثال: ساعة ذكية أصلية" />
 
-        <label style="font-size:12px;color:#e2e8f0;font-weight:700;">حالة المنتج:</label>
+        <label style="font-size:12px;color:#e2e8f0;font-weight:700;">حالة المنتج (مطلوب):</label>
         <select id="stNewProdConditionInp" class="admin-field">
           <option value="جديدة">جديدة</option>
           <option value="مستعملة">مستعملة</option>
         </select>
 
-        <label style="font-size:12px;color:#e2e8f0;font-weight:700;">مواصفات المنتج:</label>
-        <textarea id="stNewProdSpecsInp" rows="2" class="admin-field" placeholder="اكتب مواصفات المنتج بالتفصيل..."></textarea>
+        <label style="font-size:12px;color:#e2e8f0;font-weight:700;">القسم التابع له المنتج (مطلوب):</label>
+        <select id="stNewProdCategoryInp" class="admin-field"></select>
 
-        <label style="font-size:12px;color:#e2e8f0;font-weight:700;">السعر الأصلي (ج.م):</label>
+        <label style="font-size:12px;color:#e2e8f0;font-weight:700;">السعر (اختياري - افتراضي 500 ج.م):</label>
         <input id="stNewProdPriceInp" type="number" min="0" step="any" class="admin-field" placeholder="مثال: 1000" oninput="syncDiscountFields('st')" />
 
         <div class="admin-grid-2" style="gap:10px;margin-bottom:4px;">
           <div>
-            <label style="font-size:12px;color:#e2e8f0;font-weight:700;">قيمة الخصم (% أو مبلغ):</label>
-            <input id="stNewProdDiscountInp" type="text" class="admin-field" placeholder="مثال: 20% أو 200" oninput="syncFromDiscountPercent('st')" />
+            <label style="font-size:12px;color:#e2e8f0;font-weight:700;">قيمة الخصم (اختياري):</label>
+            <input id="stNewProdDiscountInp" type="text" class="admin-field" placeholder="مثال: 20%" oninput="syncFromDiscountPercent('st')" />
           </div>
           <div>
-            <label style="font-size:12px;color:#e2e8f0;font-weight:700;">السعر بعد الخصم (ج.م):</label>
+            <label style="font-size:12px;color:#e2e8f0;font-weight:700;">السعر بعد الخصم (اختياري):</label>
             <input id="stNewProdAfterDiscountInp" type="number" min="0" step="any" class="admin-field" placeholder="مثال: 800" oninput="syncFromAfterDiscount('st')" />
           </div>
         </div>
 
-        <label style="font-size:12px;color:#e2e8f0;font-weight:700;">رقم موبايل المحل (اختياري - يُستخدم رقم المحل تلقائياً إن تُرك فارغاً):</label>
-        <input id="stNewProdPhoneInp" type="text" class="admin-field" placeholder="مثال: 01000000000" />
-
-        <label style="font-size:12px;color:#e2e8f0;font-weight:700;">صورة المنتج (من معرض الصور):</label>
+        <label style="font-size:12px;color:#e2e8f0;font-weight:700;">صورة المنتج (من معرض الصور - اختياري):</label>
         <input id="stNewProdFileInp" type="file" accept="image/*" class="admin-field" onchange="handleStoreNewProdGallery(event)" />
 
-        <button type="button" class="admin-btn" style="width:100%;" onclick="addProductToCurrentStore()">نشر المنتج في المحل والصفحة الرئيسية</button>
+        <button type="button" class="admin-btn" style="width:100%;" onclick="addProductToCurrentStore()">نشر المنتج في المحل والقسم والصفحة الرئيسية</button>
       </div>
 
       <div class="wing-header-wrap">
@@ -1847,7 +1974,7 @@
       <div id="collectionProductsGrid" class="stores-cards-grid"></div>
     </section>
 
-    <!-- Page D: Full Product Detail Page (Image Right, Info & Seller Contact Left) -->
+    <!-- Page D: Full Product Detail Page (Image Right, Info & Seller Contact Left + Similar Products Below) -->
     <section id="productDetailFullPage" class="full-sub-page">
       <div class="sub-page-top-bar">
         <button type="button" class="back-prev-btn" onclick="goBackPage()">❮ رجوع</button>
@@ -1864,6 +1991,19 @@
       </div>
 
       <div id="productDetailShowcaseBody" class="product-full-showcase"></div>
+
+      <div class="similar-products-section">
+        <div class="wing-header-wrap" style="margin-top:0;">
+          <svg class="wing-svg" viewBox="0 0 200 50">
+            <path d="M10,12 Q90,8 190,25 Q95,24 20,26 Q100,32 185,36 Q90,38 35,42" fill="none" stroke="#e5b84b" stroke-width="3" stroke-linecap="round"/>
+          </svg>
+          <div class="wing-title-box"><h2>منتجات مشابهة</h2></div>
+          <svg class="wing-svg" viewBox="0 0 200 50">
+            <path d="M190,12 Q110,8 10,25 Q105,24 180,26 Q100,32 15,36 Q110,38 165,42" fill="none" stroke="#e5b84b" stroke-width="3" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <div id="similarProductsGrid" class="stores-cards-grid"></div>
+      </div>
     </section>
 
     <!-- Main Storefront Home Page -->
@@ -1925,7 +2065,7 @@
           </svg>
         </div>
 
-        <div id="categoriesGrid" class="categories-grid"></div>
+        <div id="categoriesGrid" class="categories-grid h-scroll-row"></div>
       </section>
 
       <!-- 5. Daily Deals Section (الخصم والعروض) -->
@@ -1962,16 +2102,21 @@
               </div>
             </div>
 
-            <button class="deals-all-btn" onclick="openAllDealsPage()">
-              مشاهدة جميع العروض &raquo;
-            </button>
+            <div style="width:100%;">
+              <button class="deals-all-btn" onclick="openAllDealsPage()">
+                مشاهدة جميع العروض &raquo;
+              </button>
+              <button type="button" class="secondary-action-gold-btn" onclick="triggerProtectedPublish('offer')">
+                + إضافة عرض
+              </button>
+            </div>
           </div>
 
-          <div id="dealsProductsGrid" class="products-row-4"></div>
+          <div id="dealsProductsGrid" class="products-row-4 h-scroll-row"></div>
         </div>
       </section>
 
-      <!-- 6. Best Sellers / Latest Arrivals Section (أحدث المنتجات) -->
+      <!-- 6. Best Sellers / Latest Arrivals Section -->
       <section id="bestsellers">
         <div class="wing-header-wrap">
           <svg class="wing-svg" viewBox="0 0 200 50">
@@ -1990,10 +2135,15 @@
               <p class="new-arrivals-sub">أحدث المنتجات بأفضل الأسعار</p>
             </div>
             <img class="new-arrivals-img" src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&w=500&q=80" alt="وصل حديثاً" onclick="openBestSellersPage()" style="cursor:pointer;" />
-            <button class="deals-all-btn" onclick="openBestSellersPage()">تسوق الآن</button>
+            <div style="width:100%;">
+              <button class="deals-all-btn" onclick="openBestSellersPage()">تسوق الآن</button>
+              <button type="button" class="secondary-action-gold-btn" onclick="triggerProtectedPublish('product')">
+                + إضافة منتج
+              </button>
+            </div>
           </div>
 
-          <div id="bestsellersGrid" class="bestsellers-grid-5"></div>
+          <div id="bestsellersGrid" class="bestsellers-grid-5 h-scroll-row"></div>
         </div>
       </section>
 
@@ -2050,7 +2200,7 @@
         </div>
 
         <div class="testimonials-stats-wrap">
-          <div class="testimonials-grid">
+          <div class="testimonials-grid h-scroll-row">
             <div class="review-card" onclick="openInfoModal('تقييم العميلة: منى أحمد', '★★★★★ - موقع رائع وخدمة ممتازة والتوصيل أسرع من المتوقع.')">
               <img class="review-avatar" src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=200&q=80" alt="منى أحمد" />
               <div>
@@ -2268,17 +2418,17 @@
           </div>
 
           <div class="admin-card">
-            <h4>إضافة منتج (مع بيانات التاجر أو المحل للاتصال والواتساب)</h4>
-            <input id="newProdTitle" type="text" class="admin-field" placeholder="اسم المنتج..." />
+            <h4>إضافة منتج (مع اختيار القسم - بيانات البائع تظهر تلقائياً)</h4>
+            <input id="newProdTitle" type="text" class="admin-field" placeholder="اسم المنتج (مطلوب)..." />
 
-            <label style="font-size:12px;color:#e2e8f0;font-weight:700;">حالة المنتج:</label>
+            <label style="font-size:12px;color:#e2e8f0;font-weight:700;">حالة المنتج (مطلوب):</label>
             <select id="newProdCondition" class="admin-field">
               <option value="جديدة">جديدة</option>
               <option value="مستعملة">مستعملة</option>
             </select>
 
-            <label style="font-size:12px;color:#e2e8f0;font-weight:700;">مواصفات المنتج:</label>
-            <textarea id="newProdSpecs" rows="2" class="admin-field" placeholder="اكتب مواصفات المنتج..."></textarea>
+            <label style="font-size:12px;color:#e2e8f0;font-weight:700;">القسم التابع له المنتج (مطلوب):</label>
+            <select id="newProdCategory" class="admin-field"></select>
 
             <input id="newProdPrice" type="number" min="0" step="any" class="admin-field" placeholder="السعر الأصلي (مثال: 1000)" oninput="syncDiscountFields('adm')" />
 
@@ -2293,21 +2443,6 @@
               </div>
             </div>
 
-            <div class="admin-grid-2" style="gap:8px;margin-bottom:4px;">
-              <div>
-                <label style="font-size:12px;color:#e2e8f0;font-weight:700;">نوع البائع:</label>
-                <select id="newProdSellerType" class="admin-field">
-                  <option value="تاجر">تاجر</option>
-                  <option value="محل">محل</option>
-                </select>
-              </div>
-              <div>
-                <label style="font-size:12px;color:#e2e8f0;font-weight:700;">اسم التاجر أو المحل:</label>
-                <input id="newProdSellerName" type="text" class="admin-field" placeholder="اسم التاجر أو المحل..." />
-              </div>
-            </div>
-
-            <input id="newProdSellerPhone" type="text" class="admin-field" placeholder="رقم موبايل التاجر أو المحل (للاتصال والواتساب)..." />
             <input id="newProdImg" type="text" class="admin-field" placeholder="رابط صورة المنتج (اختياري)..." />
             <button class="admin-btn" style="margin-bottom:10px;" onclick="addProductFromAdmin()">+ نشر المنتج في الصفحة الرئيسية</button>
 
@@ -2323,8 +2458,8 @@
       <!-- Tab 2: Registered Merchants & Stores Accounts -->
       <div id="adminTabContentAccounts" style="display:none;">
         <div class="admin-card">
-          <h4>جميع حسابات التجار والمحلات المسجلة (بالبريد الإلكتروني بدون رقم سري)</h4>
-          <p style="font-size:12px;color:#cbd5e1;margin-bottom:12px;">يعرض هذا القسم كل الحسابات المسجلة للتجار والمحلات مع بريدهم الإلكتروني وبيانات التواصل والحالة.</p>
+          <h4>جميع حسابات التجار والمحلات المسجلة (بالجيميل ورقم الموبايل)</h4>
+          <p style="font-size:12px;color:#cbd5e1;margin-bottom:12px;">يعرض هذا القسم كل الحسابات المسجلة للتجار والمحلات مع بريدهم الإلكتروني ورقم الموبايل وبياناتهم الكاملة.</p>
           <div id="adminMerchantAccountsList"></div>
         </div>
       </div>
@@ -2334,7 +2469,7 @@
   <div id="toast" class="toast-msg"></div>
 
   <script>
-    const STORAGE_KEY = "saqqara_online_full_config_v6";
+    const STORAGE_KEY = "saqqara_online_full_config_v7";
 
     const DEFAULT_COVER_SVG = "data:image/svg+xml;utf8," + encodeURIComponent(
       `<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="310" viewBox="0 0 1280 310">
@@ -2368,7 +2503,7 @@
       showCart: true,
       navLinks: [
         { label: "الرئيسية", href: "#hero", visible: true },
-        { label: "الأقسام", href: "#categories", visible: true },
+        { label: "الأقسام", href: "#categories", visible: true, isCategoriesDropdown: true },
         { label: "العروض", href: "#deals", visible: true },
         { label: "الأكثر مبيعاً", href: "#bestsellers", visible: true },
         { label: "من نحن", href: "#why-us", visible: true },
@@ -2388,10 +2523,13 @@
         {
           title: "سماعة رأس لاسلكية عصرية",
           condition: "جديدة",
+          category: "الإلكترونيات",
           specs: "اتصال بلوتوث مستقر، صوت محيطي عالي النقاء، بطارية تدوم طويلاً، وسائد أذن مريحة.",
           sellerType: "محل",
           sellerName: "معرض سقارة للإلكترونيات",
           sellerPhone: "01000000000",
+          sellerEmail: "saqqara.tech@gmail.com",
+          sellerAddress: "قرية سقارة - مركز البدرشين - الجيزة",
           oldPrice: "1,800 ج.م",
           newPrice: "1,170 ج.م",
           discount: "-35%",
@@ -2400,10 +2538,13 @@
         {
           title: "قلاية هوائية رقمية صحية",
           condition: "جديدة",
+          category: "الأجهزة المنزلية",
           specs: "تحكم رقمي باللمس، طهي صحي بأقل زيت، سلة سهلة التنظيف، مؤقت أمان متكامل.",
           sellerType: "تاجر",
           sellerName: "مؤسسة سقارة المنزلية",
           sellerPhone: "01000000000",
+          sellerEmail: "saqqara.home@gmail.com",
+          sellerAddress: "سقارة - الجيزة",
           oldPrice: "3,000 ج.م",
           newPrice: "1,650 ج.م",
           discount: "-45%",
@@ -2412,10 +2553,13 @@
         {
           title: "ساعة ذكية رياضية متطورة",
           condition: "جديدة",
+          category: "الإلكترونيات",
           specs: "شاشة واضحة، متابعة الأنشطة اليومية والإشعارات، سوار مريح للاستخدام المستمر.",
           sellerType: "محل",
           sellerName: "معرض سقارة للإلكترونيات",
           sellerPhone: "01000000000",
+          sellerEmail: "saqqara.tech@gmail.com",
+          sellerAddress: "قرية سقارة - مركز البدرشين - الجيزة",
           oldPrice: "2,500 ج.م",
           newPrice: "1,499 ج.م",
           discount: "-40%",
@@ -2424,10 +2568,13 @@
         {
           title: "سماعات أذن لاسلكية بيضاء",
           condition: "جديدة",
+          category: "الإلكترونيات",
           specs: "تصميم خفيف ومريح، علبة شحن مدمجة، اقتران سريع ومكالمات واضحة.",
           sellerType: "تاجر",
           sellerName: "متجر البدرشين للتقنية",
           sellerPhone: "01000000000",
+          sellerEmail: "badrshein.tech@gmail.com",
+          sellerAddress: "البدرشين - الجيزة",
           oldPrice: "1,200 ج.م",
           newPrice: "599 ج.م",
           discount: "-50%",
@@ -2438,10 +2585,13 @@
         {
           title: "كرسي ألعاب مريح",
           condition: "جديدة",
+          category: "الأجهزة المنزلية",
           specs: "دعم للظهر والرقبة، ارتفاع قابل للتعديل، قاعدة ثابتة للاستخدام الطويل.",
           sellerType: "تاجر",
           sellerName: "مؤسسة سقارة للأثاث",
           sellerPhone: "01000000000",
+          sellerEmail: "saqqara.home@gmail.com",
+          sellerAddress: "سقارة - الجيزة",
           price: "2,499 ج.م",
           rating: "4.8",
           img: "https://images.unsplash.com/photo-1598550476439-6847785fcea6?auto=format&fit=crop&w=400&q=80"
@@ -2449,10 +2599,13 @@
         {
           title: "باور بنك سريع الشحن",
           condition: "جديدة",
+          category: "الإلكترونيات",
           specs: "سعة عملية، شحن سريع متعدد المنافذ، حماية ضد ارتفاع الحرارة والتيار الزائد.",
           sellerType: "محل",
           sellerName: "معرض سقارة للإلكترونيات",
           sellerPhone: "01000000000",
+          sellerEmail: "saqqara.tech@gmail.com",
+          sellerAddress: "قرية سقارة - مركز البدرشين - الجيزة",
           price: "749 ج.م",
           rating: "4.7",
           img: "https://images.unsplash.com/photo-1609091839311-d5365f9ff1c5?auto=format&fit=crop&w=400&q=80"
@@ -2460,10 +2613,13 @@
         {
           title: "قلاية هوائية صحية",
           condition: "جديدة",
+          category: "الأجهزة المنزلية",
           specs: "أداء سريع وتوزيع متساوٍ للحرارة لإعداد وجبات مقرمشة بسهولة.",
           sellerType: "تاجر",
           sellerName: "مؤسسة سقارة المنزلية",
           sellerPhone: "01000000000",
+          sellerEmail: "saqqara.home@gmail.com",
+          sellerAddress: "سقارة - الجيزة",
           price: "1,650 ج.م",
           rating: "4.6",
           img: "https://images.unsplash.com/photo-1626082927389-6cd097cdc6ec?auto=format&fit=crop&w=400&q=80"
@@ -2471,10 +2627,13 @@
         {
           title: "ساعة ذكية متعددة الوظائف",
           condition: "جديدة",
+          category: "الإلكترونيات",
           specs: "مقاومة لرذاذ الماء، تنبيهات فورية، بطارية عملية تدوم لعدة أيام.",
           sellerType: "محل",
           sellerName: "معرض سقارة للإلكترونيات",
           sellerPhone: "01000000000",
+          sellerEmail: "saqqara.tech@gmail.com",
+          sellerAddress: "قرية سقارة - مركز البدرشين - الجيزة",
           price: "1,499 ج.م",
           rating: "4.7",
           img: "https://images.unsplash.com/photo-1579586337278-3befd40fd17a?auto=format&fit=crop&w=400&q=80"
@@ -2482,10 +2641,13 @@
         {
           title: "سماعات بلوتوث لاسلكية",
           condition: "جديدة",
+          category: "الإلكترونيات",
           specs: "صوت واضح وثبات أثناء الحركة والمكالمات اليومية.",
           sellerType: "تاجر",
           sellerName: "متجر البدرشين للتقنية",
           sellerPhone: "01000000000",
+          sellerEmail: "badrshein.tech@gmail.com",
+          sellerAddress: "البدرشين - الجيزة",
           price: "599 ج.م",
           rating: "4.8",
           img: "https://images.unsplash.com/photo-1606220588913-b3aacb4d2f46?auto=format&fit=crop&w=400&q=80"
@@ -2495,7 +2657,7 @@
         {
           id: "st_1",
           name: "معرض سقارة للإلكترونيات",
-          email: "saqqara.tech@mail.com",
+          email: "saqqara.tech@gmail.com",
           avatar: "https://images.unsplash.com/photo-1496181133206-80ce9b88a853?auto=format&fit=crop&w=500&q=80",
           cover: DEFAULT_COVER_SVG,
           ownerName: "أحمد العسيلي",
@@ -2505,10 +2667,13 @@
             {
               title: "ساعة ذكية رياضية متطورة",
               condition: "جديدة",
+              category: "الإلكترونيات",
               specs: "شاشة واضحة، متابعة الأنشطة اليومية والإشعارات، سوار مريح للاستخدام المستمر.",
               sellerType: "محل",
               sellerName: "معرض سقارة للإلكترونيات",
               sellerPhone: "01000000000",
+              sellerEmail: "saqqara.tech@gmail.com",
+              sellerAddress: "قرية سقارة - مركز البدرشين - الجيزة",
               price: "1,499 ج.م",
               img: "https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=400&q=80"
             }
@@ -2519,20 +2684,14 @@
         {
           id: "acc_1",
           accountType: "محل",
-          email: "saqqara.tech@mail.com",
+          email: "saqqara.tech@gmail.com",
           displayName: "معرض سقارة للإلكترونيات",
           ownerName: "أحمد العسيلي",
           phone: "01000000000",
           address: "قرية سقارة - مركز البدرشين - الجيزة"
         }
       ],
-      activeMerchantEmail: "",
-      visitorProfile: {
-        name: "زائر سقارة أونلاين",
-        email: "",
-        phone: "01000000000",
-        address: "سقارة - الجيزة - مصر"
-      }
+      activeMerchantEmail: ""
     };
 
     const DEFAULT_HERO_SLIDES = [
@@ -2558,10 +2717,32 @@
     let pendingNewStoreImageDataUrl = "";
     let pendingStoreProdImageDataUrl = "";
     let pendingBannerAdImageDataUrl = "";
+    let pendingQuickPublishImageDataUrl = "";
     let activeStoreIndex = -1;
     let heroAutoTimer = null;
     let pageHistoryStack = [{ view: "home" }];
     let suppressHistoryPush = false;
+    let pendingProtectedActionType = null; // "offer" | "product"
+
+    function getActiveMerchantAccount() {
+      if (!siteConfig.activeMerchantEmail) return null;
+      return (siteConfig.merchantAccounts || []).find(
+        a => a.email.toLowerCase() === siteConfig.activeMerchantEmail.toLowerCase()
+      ) || null;
+    }
+
+    function populateCategorySelects() {
+      const cats = siteConfig.categories && siteConfig.categories.length
+        ? siteConfig.categories
+        : DEFAULT_CONFIG.categories;
+      const opts = cats.map(c => `<option value="${c.name.replace(/"/g, "&quot;")}">${c.name}</option>`).join("");
+      const stSel = document.getElementById("stNewProdCategoryInp");
+      const admSel = document.getElementById("newProdCategory");
+      const quickSel = document.getElementById("quickPubCategoryInp");
+      if (stSel) stSel.innerHTML = opts;
+      if (admSel) admSel.innerHTML = opts;
+      if (quickSel) quickSel.innerHTML = opts;
+    }
 
     function getActiveHeroSlides() {
       if (Array.isArray(siteConfig.bannerAds) && siteConfig.bannerAds.length > 0) {
@@ -2599,9 +2780,14 @@
 
     /* Two-way sync between Original Price, Discount Value/Percent, and Price After Discount */
     function syncDiscountFields(prefix) {
-      const priceEl = document.getElementById(prefix === "st" ? "stNewProdPriceInp" : "newProdPrice");
-      const discEl = document.getElementById(prefix === "st" ? "stNewProdDiscountInp" : "newProdDiscount");
-      const afterEl = document.getElementById(prefix === "st" ? "stNewProdAfterDiscountInp" : "newProdAfterDiscount");
+      const ids = prefix === "st"
+        ? ["stNewProdPriceInp", "stNewProdDiscountInp", "stNewProdAfterDiscountInp"]
+        : prefix === "quick"
+          ? ["quickPubPriceInp", "quickPubDiscountInp", "quickPubAfterDiscountInp"]
+          : ["newProdPrice", "newProdDiscount", "newProdAfterDiscount"];
+      const priceEl = document.getElementById(ids[0]);
+      const discEl = document.getElementById(ids[1]);
+      const afterEl = document.getElementById(ids[2]);
       const price = parseFloat(priceEl.value);
       if (isNaN(price) || price <= 0) return;
       if (afterEl.value !== "") {
@@ -2612,9 +2798,14 @@
     }
 
     function syncFromDiscountPercent(prefix) {
-      const priceEl = document.getElementById(prefix === "st" ? "stNewProdPriceInp" : "newProdPrice");
-      const discEl = document.getElementById(prefix === "st" ? "stNewProdDiscountInp" : "newProdDiscount");
-      const afterEl = document.getElementById(prefix === "st" ? "stNewProdAfterDiscountInp" : "newProdAfterDiscount");
+      const ids = prefix === "st"
+        ? ["stNewProdPriceInp", "stNewProdDiscountInp", "stNewProdAfterDiscountInp"]
+        : prefix === "quick"
+          ? ["quickPubPriceInp", "quickPubDiscountInp", "quickPubAfterDiscountInp"]
+          : ["newProdPrice", "newProdDiscount", "newProdAfterDiscount"];
+      const priceEl = document.getElementById(ids[0]);
+      const discEl = document.getElementById(ids[1]);
+      const afterEl = document.getElementById(ids[2]);
       const price = parseFloat(priceEl.value);
       const rawDisc = discEl.value.trim();
       if (isNaN(price) || price <= 0 || !rawDisc) return;
@@ -2633,9 +2824,14 @@
     }
 
     function syncFromAfterDiscount(prefix) {
-      const priceEl = document.getElementById(prefix === "st" ? "stNewProdPriceInp" : "newProdPrice");
-      const discEl = document.getElementById(prefix === "st" ? "stNewProdDiscountInp" : "newProdDiscount");
-      const afterEl = document.getElementById(prefix === "st" ? "stNewProdAfterDiscountInp" : "newProdAfterDiscount");
+      const ids = prefix === "st"
+        ? ["stNewProdPriceInp", "stNewProdDiscountInp", "stNewProdAfterDiscountInp"]
+        : prefix === "quick"
+          ? ["quickPubPriceInp", "quickPubDiscountInp", "quickPubAfterDiscountInp"]
+          : ["newProdPrice", "newProdDiscount", "newProdAfterDiscount"];
+      const priceEl = document.getElementById(ids[0]);
+      const discEl = document.getElementById(ids[1]);
+      const afterEl = document.getElementById(ids[2]);
       const price = parseFloat(priceEl.value);
       const after = parseFloat(afterEl.value);
       if (isNaN(price) || price <= 0 || isNaN(after) || after < 0 || after > price) return;
@@ -2643,8 +2839,24 @@
       discEl.value = pct + "%";
     }
 
-    function publishNewProductToHomepage({ title, condition, specs, sellerType, sellerName, sellerPhone, priceNum, rawDiscount, afterDiscountNum, img }) {
-      const hasDiscount = (!isNaN(afterDiscountNum) && afterDiscountNum > 0 && afterDiscountNum < priceNum) ||
+    function publishNewProductToHomepage({
+      title,
+      condition,
+      category,
+      specs,
+      sellerType,
+      sellerName,
+      sellerPhone,
+      sellerEmail,
+      sellerAddress,
+      priceNum,
+      rawDiscount,
+      afterDiscountNum,
+      img,
+      forceAsOffer = false
+    }) {
+      const hasDiscount = forceAsOffer ||
+        (!isNaN(afterDiscountNum) && afterDiscountNum > 0 && afterDiscountNum < priceNum) ||
         (rawDiscount && parseFloat(rawDiscount.replace(/[^\d.]/g, "")) > 0);
 
       let finalAfterNum = priceNum;
@@ -2668,33 +2880,48 @@
             const pct = priceNum > 0 ? Math.round((amt / priceNum) * 100) : 0;
             badgeLabel = pct > 0 ? "-" + pct + "%" : "عرض";
           }
+        } else {
+          finalAfterNum = Math.max(1, Math.round(priceNum * 0.8));
+          badgeLabel = "-20%";
         }
       }
 
       const displayPriceStr = formatEgp(finalAfterNum);
+      const resolvedCategory = category || (siteConfig.categories[0] && siteConfig.categories[0].name) || "الإلكترونيات";
       const baseProd = {
         title,
         condition: condition || "جديدة",
-        specs: specs || "منتج متوفر لدى البائع بجودة جيدة.",
+        category: resolvedCategory,
+        specs: specs || `منتج (${condition || "جديدة"}) ضمن قسم ${resolvedCategory} لدى ${sellerName || siteConfig.brandName}.`,
         sellerType: sellerType || "محل",
         sellerName: sellerName || siteConfig.brandName,
         sellerPhone: sellerPhone || siteConfig.supportPhone,
+        sellerEmail: sellerEmail || "",
+        sellerAddress: sellerAddress || "سقارة - الجيزة",
         img
       };
 
-      siteConfig.bestSellers.unshift({
-        ...baseProd,
-        price: displayPriceStr,
-        rating: "5.0"
-      });
-
-      if (hasDiscount) {
+      if (forceAsOffer) {
         siteConfig.dealProducts.unshift({
           ...baseProd,
           oldPrice: formatEgp(priceNum),
           newPrice: displayPriceStr,
-          discount: badgeLabel || "عرض"
+          discount: badgeLabel || "-20%"
         });
+      } else {
+        siteConfig.bestSellers.unshift({
+          ...baseProd,
+          price: displayPriceStr,
+          rating: "5.0"
+        });
+        if (hasDiscount) {
+          siteConfig.dealProducts.unshift({
+            ...baseProd,
+            oldPrice: formatEgp(priceNum),
+            newPrice: displayPriceStr,
+            discount: badgeLabel || "عرض"
+          });
+        }
       }
 
       return { displayPriceStr, hasDiscount, baseProd };
@@ -2753,6 +2980,224 @@
       window.__toastTimer = setTimeout(() => { el.style.display = "none"; }, 2400);
     }
 
+    /* Mandatory Registration Gate for "+ إضافة عرض" & "+ إضافة منتج" */
+    function triggerProtectedPublish(actionType) {
+      closeHeaderCategoriesDropdown();
+      pendingProtectedActionType = actionType;
+      const acc = getActiveMerchantAccount();
+      if (!acc) {
+        openMandatoryMerchantRegistrationModal(actionType);
+        return;
+      }
+      openQuickPublishModal(actionType, acc);
+    }
+
+    function openMandatoryMerchantRegistrationModal(actionType) {
+      const actionLabel = actionType === "offer" ? "إضافة عرض" : "إضافة منتج";
+      const savedEmails = (siteConfig.merchantAccounts || []).map(a => a.email);
+      const quickChips = savedEmails.length
+        ? `<div style="margin-bottom:10px;">
+             <div style="font-size:11px;color:#cbd5e1;margin-bottom:4px;">بريد مسجل مسبقاً (اضغط لاختياره):</div>
+             ${savedEmails.map(em => `<span class="quick-email-chip" onclick="fillMerchantQuickEmail('${em.replace(/'/g,"\\'")}')">${em}</span>`).join("")}
+           </div>`
+        : "";
+
+      openVisitorModal(`
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+          <h3 style="color:var(--gold-1);font-size:20px;font-weight:900;">تسجيل صاحب محل أو تاجر (إلزامي)</h3>
+          <button class="admin-btn-danger" onclick="closeModal('visitorModal')">✕</button>
+        </div>
+        <p style="font-size:13px;color:#fde68a;font-weight:700;margin-bottom:12px;">
+          لتتمكن من <strong>${actionLabel}</strong>، يجب تسجيل حسابك كصاحب محل أو تاجر أولاً (الجيميل ورقم الموبايل) وسيتم حفظ بياناتك تلقائياً لكل منتجاتك القادمة.
+        </p>
+
+        ${quickChips}
+
+        <label style="font-size:12px;color:#e2e8f0;font-weight:700;">البريد الإلكتروني (الجيميل - مطلوب):</label>
+        <input id="merchEmailInp" type="email" autocomplete="email" class="admin-field" placeholder="name@gmail.com" />
+
+        <label style="font-size:12px;color:#e2e8f0;font-weight:700;">رقم الموبايل (مطلوب):</label>
+        <input id="merchPhoneInp" type="text" class="admin-field" placeholder="مثال: 01000000000" />
+
+        <label style="font-size:12px;color:#e2e8f0;font-weight:700;">نوع الحساب:</label>
+        <select id="merchTypeInp" class="admin-field">
+          <option value="صاحب محل">صاحب محل</option>
+          <option value="تاجر">تاجر</option>
+        </select>
+
+        <label style="font-size:12px;color:#e2e8f0;font-weight:700;">اسم المحل أو التاجر:</label>
+        <input id="merchDisplayNameInp" type="text" class="admin-field" placeholder="اكتب اسم المحل أو التاجر..." />
+
+        <label style="font-size:12px;color:#e2e8f0;font-weight:700;">العنوان:</label>
+        <input id="merchAddressInp" type="text" class="admin-field" placeholder="سقارة - الجيزة" />
+
+        <button class="admin-btn" style="width:100%;font-size:15px;" onclick="completeMandatoryRegistrationAndContinue()">
+          تأكيد التسجيل والمتابعة إلى ${actionLabel}
+        </button>
+      `);
+    }
+
+    function completeMandatoryRegistrationAndContinue() {
+      const email = document.getElementById("merchEmailInp").value.trim();
+      const phone = document.getElementById("merchPhoneInp").value.trim();
+      if (!email) return showToast("إدخال البريد الإلكتروني (الجيميل) إلزامي");
+      if (!phone) return showToast("إدخال رقم الموبايل إلزامي");
+
+      const rawType = document.getElementById("merchTypeInp").value;
+      const accountType = rawType === "تاجر" ? "تاجر" : "محل";
+      const displayName = document.getElementById("merchDisplayNameInp").value.trim() || email;
+      const address = document.getElementById("merchAddressInp").value.trim() || "سقارة - الجيزة";
+
+      registerOrUpdateMerchantAccount({
+        accountType,
+        email,
+        displayName,
+        ownerName: displayName,
+        phone,
+        address
+      });
+
+      persistConfig();
+      const act = pendingProtectedActionType || "product";
+      const acc = getActiveMerchantAccount();
+      openQuickPublishModal(act, acc);
+    }
+
+    function openQuickPublishModal(actionType, acc) {
+      pendingQuickPublishImageDataUrl = "";
+      const isOffer = actionType === "offer";
+      const heading = isOffer ? "إضافة عرض جديد على منتج" : "إضافة منتج جديد (الاسم والحالة والقسم)";
+      const sellerTypeLabel = acc.accountType === "تاجر" ? "تاجر" : "محل";
+
+      openVisitorModal(`
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+          <h3 style="color:var(--gold-1);font-size:20px;font-weight:900;">${heading}</h3>
+          <button class="admin-btn-danger" onclick="closeModal('visitorModal')">✕</button>
+        </div>
+        <div style="background:rgba(229,184,75,0.1);border:1px solid rgba(229,184,75,0.4);border-radius:10px;padding:8px 12px;margin-bottom:12px;font-size:12px;color:#f8eed0;font-weight:700;">
+          الحساب النشط: <strong>${acc.displayName}</strong> (${sellerTypeLabel}) | الجيميل: <strong>${acc.email}</strong> | الموبايل: <strong>${acc.phone}</strong> — تظهر بياناتك تلقائياً عند فتح المنتج.
+        </div>
+
+        <label style="font-size:12px;color:#e2e8f0;font-weight:800;">اسم المنتج (مطلوب):</label>
+        <input id="quickPubTitleInp" type="text" class="admin-field" placeholder="اكتب اسم المنتج..." />
+
+        <label style="font-size:12px;color:#e2e8f0;font-weight:800;">حالة المنتج (مطلوب):</label>
+        <select id="quickPubConditionInp" class="admin-field">
+          <option value="جديدة">جديدة</option>
+          <option value="مستعملة">مستعملة</option>
+        </select>
+
+        <label style="font-size:12px;color:#e2e8f0;font-weight:800;">القسم التابع له المنتج (مطلوب):</label>
+        <select id="quickPubCategoryInp" class="admin-field"></select>
+
+        <label style="font-size:12px;color:#e2e8f0;font-weight:800;">السعر الأصلي (اختياري - افتراضي 500 ج.م):</label>
+        <input id="quickPubPriceInp" type="number" min="0" step="any" class="admin-field" placeholder="مثال: 1000" oninput="syncDiscountFields('quick')" />
+
+        <div class="admin-grid-2" style="gap:8px;margin-bottom:4px;">
+          <div>
+            <label style="font-size:12px;color:#e2e8f0;font-weight:700;">قيمة الخصم (${isOffer ? "مفضل" : "اختياري"}):</label>
+            <input id="quickPubDiscountInp" type="text" class="admin-field" placeholder="${isOffer ? "مثال: 25%" : "اختياري"}" oninput="syncFromDiscountPercent('quick')" />
+          </div>
+          <div>
+            <label style="font-size:12px;color:#e2e8f0;font-weight:700;">السعر بعد الخصم (اختياري):</label>
+            <input id="quickPubAfterDiscountInp" type="number" min="0" step="any" class="admin-field" placeholder="اختياري" oninput="syncFromAfterDiscount('quick')" />
+          </div>
+        </div>
+
+        <label style="font-size:12px;color:#e2e8f0;font-weight:700;">صورة المنتج (من معرض الصور - اختياري):</label>
+        <input id="quickPubFileInp" type="file" accept="image/*" class="admin-field" onchange="handleQuickPublishGallery(event)" />
+
+        <button class="admin-btn" style="width:100%;font-size:15px;margin-top:6px;" onclick="submitQuickPublishedItem('${actionType}')">
+          ${isOffer ? "نشر العرض الآن" : "نشر المنتج الآن"}
+        </button>
+      `);
+      populateCategorySelects();
+    }
+
+    function handleQuickPublishGallery(e) {
+      const file = e.target.files[0];
+      if (!file) return;
+      readImageFileResized(file, 600, (dataUrl) => {
+        pendingQuickPublishImageDataUrl = dataUrl;
+      });
+    }
+
+    function submitQuickPublishedItem(actionType) {
+      const acc = getActiveMerchantAccount();
+      if (!acc) return openMandatoryMerchantRegistrationModal(actionType);
+
+      const title = document.getElementById("quickPubTitleInp").value.trim();
+      if (!title) return showToast("اكتب اسم المنتج أولاً");
+
+      const condition = document.getElementById("quickPubConditionInp").value || "جديدة";
+      const category = document.getElementById("quickPubCategoryInp").value || (siteConfig.categories[0] && siteConfig.categories[0].name) || "الإلكترونيات";
+      const rawPrice = parseFloat(document.getElementById("quickPubPriceInp").value);
+      const priceNum = (!isNaN(rawPrice) && rawPrice > 0) ? rawPrice : 500;
+      const rawDiscount = document.getElementById("quickPubDiscountInp").value.trim();
+      const afterDiscountNum = parseFloat(document.getElementById("quickPubAfterDiscountInp").value);
+      const img = pendingQuickPublishImageDataUrl || "https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&w=400&q=80";
+
+      const isOffer = actionType === "offer";
+      const sellerType = acc.accountType === "تاجر" ? "تاجر" : "محل";
+
+      publishNewProductToHomepage({
+        title,
+        condition,
+        category,
+        specs: `الحالة: ${condition} | القسم: ${category} | مقدم من: ${acc.displayName}.`,
+        sellerType,
+        sellerName: acc.displayName,
+        sellerPhone: acc.phone,
+        sellerEmail: acc.email,
+        sellerAddress: acc.address || "سقارة - الجيزة",
+        priceNum,
+        rawDiscount,
+        afterDiscountNum,
+        img,
+        forceAsOffer: isOffer
+      });
+
+      persistConfig();
+      closeModal("visitorModal");
+      showToast(isOffer ? "تم نشر العرض بنجاح في العروض والخصومات" : "تم نشر المنتج بنجاح في القسم ووصل حديثاً");
+    }
+
+    /* Header Categories Dropdown */
+    function toggleHeaderCategoriesDropdown(ev) {
+      if (ev) ev.stopPropagation();
+      const dd = document.getElementById("headerCategoriesDropdown");
+      const grid = document.getElementById("headerDropdownCategoriesGrid");
+      const cats = siteConfig.categories && siteConfig.categories.length
+        ? siteConfig.categories
+        : DEFAULT_CONFIG.categories;
+      grid.innerHTML = cats.map(c => `
+        <div class="dropdown-cat-item" data-cat-name="${c.name.replace(/"/g, "&quot;")}">
+          <img src="${c.img}" alt="${c.name}" />
+          <span>${c.name}</span>
+        </div>
+      `).join("");
+      grid.querySelectorAll(".dropdown-cat-item").forEach(el => {
+        el.onclick = (e) => {
+          e.stopPropagation();
+          closeHeaderCategoriesDropdown();
+          openCategoryFullPage(el.getAttribute("data-cat-name"));
+        };
+      });
+      dd.classList.toggle("open");
+    }
+
+    function closeHeaderCategoriesDropdown() {
+      const dd = document.getElementById("headerCategoriesDropdown");
+      if (dd) dd.classList.remove("open");
+    }
+
+    document.addEventListener("click", (e) => {
+      const dd = document.getElementById("headerCategoriesDropdown");
+      if (dd && dd.classList.contains("open") && !dd.contains(e.target) && !e.target.closest(".cat-dropdown-trigger")) {
+        dd.classList.remove("open");
+      }
+    });
+
     /* History & Back Gesture / Back Button Support */
     function recordViewInHistory(viewState) {
       if (suppressHistoryPush) return;
@@ -2767,6 +3212,7 @@
 
     function applyViewState(viewState, fromHistoryPop) {
       suppressHistoryPush = true;
+      closeHeaderCategoriesDropdown();
       hideAllMainViews();
 
       if (!viewState || viewState.view === "home") {
@@ -2780,7 +3226,7 @@
         renderSingleStorePage();
       } else if (viewState.view === "collection") {
         document.getElementById("collectionFullPage").classList.add("open");
-        renderCollectionView(viewState.mode, viewState.label);
+        renderCollectionView(viewState.mode, viewState.label, viewState.categoryName);
       } else if (viewState.view === "productDetail") {
         document.getElementById("productDetailFullPage").classList.add("open");
         renderProductDetailView(viewState.product);
@@ -2864,19 +3310,19 @@
     }
 
     function openAllDealsPage() {
-      const st = { view: "collection", mode: "deals", label: "جميع عروض وخصومات اليوم" };
+      const st = { view: "collection", mode: "deals", label: "جميع عروض وخصومات اليوم", categoryName: "" };
       recordViewInHistory(st);
       applyViewState(st, false);
     }
 
     function openBestSellersPage() {
-      const st = { view: "collection", mode: "bestsellers", label: "الأكثر مبيعاً وأحدث المنتجات" };
+      const st = { view: "collection", mode: "bestsellers", label: "الأكثر مبيعاً وأحدث المنتجات", categoryName: "" };
       recordViewInHistory(st);
       applyViewState(st, false);
     }
 
     function openCategoryFullPage(catName) {
-      const st = { view: "collection", mode: "category", label: "قسم: " + catName };
+      const st = { view: "collection", mode: "category", label: "قسم: " + catName, categoryName: catName };
       recordViewInHistory(st);
       applyViewState(st, false);
     }
@@ -2888,6 +3334,7 @@
     }
 
     function goToSection(id) {
+      closeHeaderCategoriesDropdown();
       applyViewState({ view: "home" }, true);
       recordViewInHistory({ view: "home" });
       setTimeout(() => {
@@ -2899,8 +3346,8 @@
       });
     }
 
-    /* Render Full Collection Page (Deals / Best Sellers / Category) */
-    function renderCollectionView(mode, label) {
+    /* Render Full Collection Page (Deals / Best Sellers / Category Products) */
+    function renderCollectionView(mode, label, categoryName) {
       document.getElementById("collectionPageTitle").textContent = label || "جميع المنتجات";
       const grid = document.getElementById("collectionProductsGrid");
 
@@ -2912,9 +3359,24 @@
         list = [...siteConfig.bestSellers];
         document.getElementById("collectionPageSub").textContent = "استعرض الأكثر مبيعاً وأحدث المنتجات المضافة";
       } else {
-        const storeProds = (siteConfig.userStores || []).flatMap(s => s.products || []);
-        list = [...siteConfig.bestSellers, ...siteConfig.dealProducts.map(p => ({ ...p, price: p.newPrice })), ...storeProds];
-        document.getElementById("collectionPageSub").textContent = "جميع المنتجات المتاحة للتسوق داخل " + label;
+        const storeProds = (siteConfig.userStores || []).flatMap(s => (s.products || []).map(p => ({
+          ...p,
+          sellerType: p.sellerType || "محل",
+          sellerName: p.sellerName || s.name,
+          sellerPhone: p.sellerPhone || s.phone || siteConfig.supportPhone,
+          sellerEmail: p.sellerEmail || s.email || "",
+          sellerAddress: p.sellerAddress || s.address || "سقارة - الجيزة"
+        })));
+        const allCombined = [
+          ...siteConfig.bestSellers,
+          ...siteConfig.dealProducts.map(p => ({ ...p, price: p.newPrice })),
+          ...storeProds
+        ];
+        const matched = allCombined.filter(p => (p.category || "") === categoryName);
+        list = matched.length ? matched : allCombined;
+        document.getElementById("collectionPageSub").textContent = matched.length
+          ? `منتجات قسم "${categoryName}" (${matched.length} منتج)`
+          : `جميع المنتجات المتاحة في المتجر لـ "${label}"`;
       }
 
       if (!list.length) {
@@ -2946,10 +3408,13 @@
         cardEl.onclick = () => openProductFullPage({
           title: item.title,
           condition: item.condition || "جديدة",
+          category: item.category || categoryName || "الإلكترونيات",
           specs: item.specs || "منتج متوفر بجودة عالية من سقارة أونلاين.",
           sellerType: item.sellerType || "محل",
           sellerName: item.sellerName || siteConfig.brandName,
           sellerPhone: item.sellerPhone || siteConfig.supportPhone,
+          sellerEmail: item.sellerEmail || "",
+          sellerAddress: item.sellerAddress || "سقارة - الجيزة",
           price: pr,
           oldPrice: item.oldPrice || "",
           discount: item.discount || "",
@@ -2962,7 +3427,7 @@
       });
     }
 
-    /* Render Full Product Detail Page (Image Right, Info & Seller Contact Left) */
+    /* Render Full Product Detail Page (Image Right, Info & Seller Contact Left + Similar Products) */
     function renderProductDetailView(prod) {
       if (!prod) return;
       document.getElementById("detailWingTitle").textContent = prod.title;
@@ -2970,6 +3435,8 @@
       const sellerLabel = prod.sellerType === "تاجر" ? "التاجر" : "المحل";
       const sellerName = prod.sellerName || siteConfig.brandName;
       const sellerPhone = prod.sellerPhone || siteConfig.supportPhone;
+      const sellerEmail = prod.sellerEmail || "";
+      const sellerAddress = prod.sellerAddress || "سقارة - الجيزة";
       const telHref = "tel:" + sanitizePhoneForTel(sellerPhone);
       const waDigits = sanitizePhoneForWa(sellerPhone);
       const waHref = `https://wa.me/${waDigits}?text=${encodeURIComponent("مرحباً، أستفسر بخصوص منتج: " + prod.title)}`;
@@ -2982,6 +3449,7 @@
           </div>
           <div style="margin-top:14px;display:flex;justify-content:center;gap:12px;flex-wrap:wrap;">
             <span class="fb-meta-pill">حالة المنتج: <strong>${prod.condition || "جديدة"}</strong></span>
+            ${prod.category ? `<span class="fb-meta-pill">القسم: <strong>${prod.category}</strong></span>` : ""}
             ${prod.discount ? `<span class="fb-meta-pill" style="background:rgba(217,30,42,0.22);border-color:#ff5252;">خصم: <strong>${prod.discount}</strong></span>` : ""}
           </div>
         </div>
@@ -2996,20 +3464,22 @@
           </div>
 
           <div style="margin-bottom:16px;">
-            <div style="font-size:15px;font-weight:900;color:var(--gold-1);margin-bottom:6px;">مواصفات المنتج:</div>
+            <div style="font-size:15px;font-weight:900;color:var(--gold-1);margin-bottom:6px;">مواصفات ومعلومات المنتج:</div>
             <p style="font-size:14px;font-weight:700;color:#e6ecf8;line-height:1.65;background:rgba(0,0,0,0.35);padding:12px;border-radius:10px;border:1px solid rgba(229,184,75,0.25);">
               ${prod.specs || "منتج متوفر لدى البائع بجودة عالية."}
             </p>
           </div>
 
           <div style="margin-bottom:16px;background:rgba(229,184,75,0.08);border:1px solid rgba(229,184,75,0.4);border-radius:12px;padding:14px;">
-            <div style="font-size:15px;font-weight:900;color:var(--gold-1);margin-bottom:8px;">بيانات ${sellerLabel}:</div>
+            <div style="font-size:15px;font-weight:900;color:var(--gold-1);margin-bottom:8px;">بيانات ${sellerLabel} (تظهر تلقائياً):</div>
             <div style="font-size:14px;font-weight:800;color:#ffffff;margin-bottom:6px;">
               🏷️ اسم ${sellerLabel}: <span style="color:var(--gold-1);">${sellerName}</span>
             </div>
-            <div style="font-size:14px;font-weight:800;color:#ffffff;">
+            <div style="font-size:14px;font-weight:800;color:#ffffff;margin-bottom:6px;">
               📱 رقم موبايل ${sellerLabel}: <span style="color:var(--gold-1);">${sellerPhone}</span>
             </div>
+            ${sellerEmail ? `<div style="font-size:13px;font-weight:800;color:#e2e8f0;margin-bottom:6px;">✉️ البريد الإلكتروني: <span style="color:var(--gold-1);">${sellerEmail}</span></div>` : ""}
+            <div style="font-size:13px;font-weight:800;color:#e2e8f0;">📍 العنوان: <span style="color:#f8eed0;">${sellerAddress}</span></div>
 
             <div class="contact-action-row">
               <a href="${telHref}" class="call-seller-btn">📞 اتصال تليفوني</a>
@@ -3022,6 +3492,76 @@
           </button>
         </div>
       `;
+
+      renderSimilarProducts(prod);
+    }
+
+    function renderSimilarProducts(currentProd) {
+      const simGrid = document.getElementById("similarProductsGrid");
+      const storeProds = (siteConfig.userStores || []).flatMap(s => (s.products || []).map(p => ({
+        ...p,
+        sellerType: p.sellerType || "محل",
+        sellerName: p.sellerName || s.name,
+        sellerPhone: p.sellerPhone || s.phone || siteConfig.supportPhone,
+        sellerEmail: p.sellerEmail || s.email || "",
+        sellerAddress: p.sellerAddress || s.address || "سقارة - الجيزة"
+      })));
+      const pool = [
+        ...siteConfig.bestSellers,
+        ...siteConfig.dealProducts.map(p => ({ ...p, price: p.newPrice })),
+        ...storeProds
+      ].filter(p => p.title !== currentProd.title);
+
+      const sameCat = pool.filter(p => currentProd.category && p.category === currentProd.category);
+      const others = pool.filter(p => !currentProd.category || p.category !== currentProd.category);
+      const similarList = [...sameCat, ...others].slice(0, 4);
+
+      if (!similarList.length) {
+        simGrid.innerHTML = `<p style="grid-column:1/-1;text-align:center;color:#cbd5e1;font-size:14px;">لا توجد منتجات مشابهة إضافية حالياً.</p>`;
+        return;
+      }
+
+      simGrid.innerHTML = similarList.map((p, idx) => {
+        const pr = p.newPrice || p.price;
+        return `
+          <div class="product-card" data-sim-idx="${idx}">
+            ${p.discount ? `<span class="discount-tag">${p.discount}</span>` : ""}
+            <div class="product-img-wrap"><img src="${p.img}" alt="${p.title}" /></div>
+            <span class="condition-tag">${p.condition || "جديدة"}</span>
+            <div class="product-title">${p.title}</div>
+            <div class="stars-row">★★★★★</div>
+            <div class="price-box">
+              ${p.oldPrice ? `<span class="old-price">${p.oldPrice}</span>` : ""}
+              <span class="new-price ${p.oldPrice ? "" : "gold-price"}">${pr}</span>
+            </div>
+            <button class="add-cart-btn">أضف إلى السلة 🛒</button>
+          </div>
+        `;
+      }).join("");
+
+      simGrid.querySelectorAll(".product-card").forEach((cardEl, i) => {
+        const item = similarList[i];
+        const pr = item.newPrice || item.price;
+        cardEl.onclick = () => openProductFullPage({
+          title: item.title,
+          condition: item.condition || "جديدة",
+          category: item.category || currentProd.category || "الإلكترونيات",
+          specs: item.specs || "منتج متوفر بجودة عالية من سقارة أونلاين.",
+          sellerType: item.sellerType || "محل",
+          sellerName: item.sellerName || siteConfig.brandName,
+          sellerPhone: item.sellerPhone || siteConfig.supportPhone,
+          sellerEmail: item.sellerEmail || "",
+          sellerAddress: item.sellerAddress || "سقارة - الجيزة",
+          price: pr,
+          oldPrice: item.oldPrice || "",
+          discount: item.discount || "",
+          img: item.img
+        });
+        cardEl.querySelector(".add-cart-btn").onclick = (ev) => {
+          ev.stopPropagation();
+          addToCart(item.title, pr, item.img);
+        };
+      });
     }
 
     /* Saqqara Stores Directory & Create Store Logic */
@@ -3030,14 +3570,15 @@
       const shouldOpen = typeof forceState === "boolean" ? forceState : !box.classList.contains("open");
       box.classList.toggle("open", shouldOpen);
       if (shouldOpen) {
+        const activeAcc = getActiveMerchantAccount();
         pendingNewStoreImageDataUrl = "";
         document.getElementById("storeCreateNameInp").value = "";
-        document.getElementById("storeCreateEmailInp").value = siteConfig.activeMerchantEmail || "";
+        document.getElementById("storeCreateEmailInp").value = activeAcc ? activeAcc.email : "";
+        document.getElementById("storeCreatePhoneInp").value = activeAcc ? activeAcc.phone : "";
         document.getElementById("storeCreateGalleryInp").value = "";
         document.getElementById("storeCreatePreviewWrap").style.display = "none";
-        document.getElementById("storeCreateOwnerInp").value = "";
-        document.getElementById("storeCreateAddressInp").value = "";
-        document.getElementById("storeCreatePhoneInp").value = "";
+        document.getElementById("storeCreateOwnerInp").value = activeAcc ? activeAcc.displayName : "";
+        document.getElementById("storeCreateAddressInp").value = activeAcc ? activeAcc.address : "";
       }
     }
 
@@ -3065,7 +3606,7 @@
       } else {
         siteConfig.merchantAccounts.unshift({
           id: "acc_" + Date.now(),
-          accountType: accountType || "تاجر",
+          accountType: accountType || "صاحب محل",
           email: cleanEmail,
           displayName: displayName || ownerName || cleanEmail,
           ownerName: ownerName || displayName || "صاحب الحساب",
@@ -3081,10 +3622,10 @@
       if (!name) return showToast("اكتب اسم المحل أولاً");
 
       const email = document.getElementById("storeCreateEmailInp").value.trim();
+      const phone = document.getElementById("storeCreatePhoneInp").value.trim() || "01000000000";
       const avatar = pendingNewStoreImageDataUrl || DEFAULT_STORE_AVATAR;
       const ownerName = document.getElementById("storeCreateOwnerInp").value.trim() || "صاحب المحل";
       const address = document.getElementById("storeCreateAddressInp").value.trim() || "سقارة - الجيزة";
-      const phone = document.getElementById("storeCreatePhoneInp").value.trim() || "01000000000";
 
       if (!Array.isArray(siteConfig.userStores)) siteConfig.userStores = [];
       siteConfig.userStores.push({
@@ -3101,7 +3642,7 @@
 
       if (email) {
         registerOrUpdateMerchantAccount({
-          accountType: "محل",
+          accountType: "صاحب محل",
           email,
           displayName: name,
           ownerName,
@@ -3184,10 +3725,13 @@
         cardEl.onclick = () => openProductFullPage({
           title: p.title,
           condition: p.condition || "جديدة",
-          specs: p.specs || "منتج متوفر في " + st.name,
+          category: p.category || (siteConfig.categories[0] && siteConfig.categories[0].name) || "الإلكترونيات",
+          specs: p.specs || `الحالة: ${p.condition || "جديدة"} | متوفر في ${st.name}.`,
           sellerType: "محل",
           sellerName: st.name,
-          sellerPhone: p.sellerPhone || st.phone || siteConfig.supportPhone,
+          sellerPhone: st.phone || siteConfig.supportPhone,
+          sellerEmail: st.email || "",
+          sellerAddress: st.address || "سقارة - الجيزة",
           price: p.price,
           img: p.img
         });
@@ -3248,19 +3792,17 @@
     }
 
     function toggleStoreAddProductBox(forceState) {
-      const st = siteConfig.userStores[activeStoreIndex];
       const box = document.getElementById("storeAddProductBox");
       const shouldOpen = typeof forceState === "boolean" ? forceState : !box.classList.contains("open");
       box.classList.toggle("open", shouldOpen);
       if (shouldOpen) {
+        populateCategorySelects();
         pendingStoreProdImageDataUrl = "";
         document.getElementById("stNewProdTitleInp").value = "";
         document.getElementById("stNewProdConditionInp").value = "جديدة";
-        document.getElementById("stNewProdSpecsInp").value = "";
         document.getElementById("stNewProdPriceInp").value = "";
         document.getElementById("stNewProdDiscountInp").value = "";
         document.getElementById("stNewProdAfterDiscountInp").value = "";
-        document.getElementById("stNewProdPhoneInp").value = (st && st.phone) ? st.phone : "";
         document.getElementById("stNewProdFileInp").value = "";
       }
     }
@@ -3277,25 +3819,28 @@
       const st = siteConfig.userStores[activeStoreIndex];
       if (!st) return;
       const title = document.getElementById("stNewProdTitleInp").value.trim();
-      const condition = document.getElementById("stNewProdConditionInp").value;
-      const specs = document.getElementById("stNewProdSpecsInp").value.trim() || "منتج متوفر لدى " + st.name;
-      const priceNum = parseFloat(document.getElementById("stNewProdPriceInp").value);
+      if (!title) return showToast("اكتب اسم المنتج أولاً");
+
+      const condition = document.getElementById("stNewProdConditionInp").value || "جديدة";
+      const category = document.getElementById("stNewProdCategoryInp").value || (siteConfig.categories[0] && siteConfig.categories[0].name) || "الإلكترونيات";
+      const rawPrice = parseFloat(document.getElementById("stNewProdPriceInp").value);
+      const priceNum = (!isNaN(rawPrice) && rawPrice > 0) ? rawPrice : 500;
       const rawDiscount = document.getElementById("stNewProdDiscountInp").value.trim();
       const afterDiscountNum = parseFloat(document.getElementById("stNewProdAfterDiscountInp").value);
-      const sellerPhone = document.getElementById("stNewProdPhoneInp").value.trim() || st.phone || siteConfig.supportPhone;
-
-      if (!title || isNaN(priceNum) || priceNum <= 0) {
-        return showToast("أدخل اسم المنتج والسعر الأصلي بشكل صحيح");
-      }
+      const sellerPhone = st.phone || siteConfig.supportPhone;
+      const specs = `الحالة: ${condition} | القسم: ${category} | متوفر في ${st.name}.`;
 
       const img = pendingStoreProdImageDataUrl || "https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&w=400&q=80";
       const { displayPriceStr, hasDiscount } = publishNewProductToHomepage({
         title,
         condition,
+        category,
         specs,
         sellerType: "محل",
         sellerName: st.name,
         sellerPhone,
+        sellerEmail: st.email || "",
+        sellerAddress: st.address || "سقارة - الجيزة",
         priceNum,
         rawDiscount,
         afterDiscountNum,
@@ -3306,10 +3851,13 @@
       st.products.unshift({
         title,
         condition,
+        category,
         specs,
         sellerType: "محل",
         sellerName: st.name,
         sellerPhone,
+        sellerEmail: st.email || "",
+        sellerAddress: st.address || "سقارة - الجيزة",
         price: displayPriceStr,
         img
       });
@@ -3318,8 +3866,8 @@
       toggleStoreAddProductBox(false);
       renderSingleStorePage();
       showToast(hasDiscount
-        ? "تم نشر المنتج في المحل وفي أحدث المنتجات والخصم والعروض"
-        : "تم نشر المنتج في المحل وفي أحدث المنتجات بالصفحة الرئيسية");
+        ? "تم نشر المنتج في المحل والقسم والخصم والعروض"
+        : "تم نشر المنتج في المحل والقسم ووصل حديثاً");
     }
 
     /* Hero Banner Auto-Slide & Custom Banner Ads */
@@ -3380,24 +3928,31 @@
       document.getElementById("footerEmailVal").textContent = siteConfig.supportEmail;
       document.getElementById("footerHoursVal").textContent = siteConfig.supportHours;
       document.getElementById("copyrightText").textContent = `© 2025 ${siteConfig.brandName} - جميع الحقوق محفوظة -`;
-      document.getElementById("accountNavLabel").textContent = siteConfig.activeMerchantEmail ? "حسابي (تاجر/محل)" : "حسابي";
+      const activeAcc = getActiveMerchantAccount();
+      document.getElementById("accountNavLabel").textContent = activeAcc ? `حسابي (${activeAcc.accountType})` : "حسابي";
 
       document.getElementById("navSearchWrap").style.display = siteConfig.showSearch ? "flex" : "none";
       document.getElementById("navActionsWrap").style.display = siteConfig.showCart ? "flex" : "none";
 
       renderHeroDots();
       setHeroSlide(currentSlide);
+      populateCategorySelects();
 
       const navContainer = document.getElementById("navLinksContainer");
       navContainer.innerHTML = "";
       siteConfig.navLinks.forEach((item, idx) => {
         if (!item.visible) return;
+        const isCatLink = item.isCategoriesDropdown || item.label === "الأقسام";
         const a = document.createElement("a");
         a.href = item.href;
-        a.className = "nav-link" + (idx === 0 ? " active" : "");
-        a.textContent = item.label;
+        a.className = "nav-link" + (idx === 0 ? " active" : "") + (isCatLink ? " cat-dropdown-trigger" : "");
+        a.textContent = isCatLink ? (item.label + " ▾") : item.label;
         a.onclick = (e) => {
           e.preventDefault();
+          if (isCatLink) {
+            toggleHeaderCategoriesDropdown(e);
+            return;
+          }
           const secId = (item.href || "#hero").replace("#", "");
           goToSection(secId);
         };
@@ -3440,10 +3995,13 @@
         card.onclick = () => openProductFullPage({
           title: p.title,
           condition: p.condition || "جديدة",
+          category: p.category || "الإلكترونيات",
           specs: p.specs || "منتج عرض خاص من سقارة أونلاين.",
           sellerType: p.sellerType || "محل",
           sellerName: p.sellerName || siteConfig.brandName,
           sellerPhone: p.sellerPhone || siteConfig.supportPhone,
+          sellerEmail: p.sellerEmail || "",
+          sellerAddress: p.sellerAddress || "سقارة - الجيزة",
           price: p.newPrice,
           oldPrice: p.oldPrice || "",
           discount: p.discount || "",
@@ -3476,10 +4034,13 @@
         card.onclick = () => openProductFullPage({
           title: p.title,
           condition: p.condition || "جديدة",
+          category: p.category || "الإلكترونيات",
           specs: p.specs || "منتج متوفر بجودة عالية من سقارة أونلاين.",
           sellerType: p.sellerType || "محل",
           sellerName: p.sellerName || siteConfig.brandName,
           sellerPhone: p.sellerPhone || siteConfig.supportPhone,
+          sellerEmail: p.sellerEmail || "",
+          sellerAddress: p.sellerAddress || "سقارة - الجيزة",
           price: p.price,
           img: p.img
         });
@@ -3512,10 +4073,6 @@
     function openVisitorModal(htmlContent) {
       document.getElementById("visitorModalBox").innerHTML = htmlContent;
       document.getElementById("visitorModal").classList.add("open");
-    }
-
-    function openAllDealsModal() {
-      openAllDealsPage();
     }
 
     function openCartModal() {
@@ -3571,10 +4128,10 @@
       showToast("تم تسجيل طلبك بنجاح! سنتواصل معك لتأكيد الشحن");
     }
 
-    /* Quick Email Login for Merchants & Stores (No Password) */
+    /* Quick Gmail & Phone Registration for Merchants & Stores */
     function openAccountModal() {
       const savedEmails = (siteConfig.merchantAccounts || []).map(a => a.email);
-      const currentAcc = (siteConfig.merchantAccounts || []).find(a => a.email === siteConfig.activeMerchantEmail) || {};
+      const currentAcc = getActiveMerchantAccount() || {};
       const quickChips = savedEmails.length
         ? `<div style="margin-bottom:10px;">
              <div style="font-size:11px;color:#cbd5e1;margin-bottom:4px;">بريدك المسجل سابقاً (اضغط لاختياره فوراً):</div>
@@ -3584,27 +4141,27 @@
 
       openVisitorModal(`
         <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
-          <h3 style="color:var(--gold-1);font-size:20px;font-weight:900;">دخول وتسجيل التاجر / المحل بالبريد الإلكتروني</h3>
+          <h3 style="color:var(--gold-1);font-size:20px;font-weight:900;">تسجيل ودخول صاحب المحل / التاجر</h3>
           <button class="admin-btn-danger" onclick="closeModal('visitorModal')">✕</button>
         </div>
-        <p style="font-size:12px;color:#cbd5e1;margin-bottom:10px;">تسجيل سريع بالبريد الإلكتروني بدون كلمة مرور.</p>
+        <p style="font-size:12px;color:#cbd5e1;margin-bottom:10px;">سجّل الجيميل ورقم الموبايل مرة واحدة ليظهرا تلقائياً مع كل منتجاتك.</p>
 
         ${quickChips}
 
-        <label style="font-size:12px;color:#e2e8f0;font-weight:700;">البريد الإلكتروني:</label>
-        <input id="merchEmailInp" type="email" autocomplete="email" class="admin-field" value="${siteConfig.activeMerchantEmail || ""}" placeholder="name@example.com" />
-
-        <label style="font-size:12px;color:#e2e8f0;font-weight:700;">نوع الحساب:</label>
-        <select id="merchTypeInp" class="admin-field">
-          <option value="تاجر" ${currentAcc.accountType === "تاجر" ? "selected" : ""}>تاجر</option>
-          <option value="محل" ${currentAcc.accountType === "محل" ? "selected" : ""}>محل</option>
-        </select>
-
-        <label style="font-size:12px;color:#e2e8f0;font-weight:700;">اسم التاجر أو المحل:</label>
-        <input id="merchDisplayNameInp" type="text" class="admin-field" value="${currentAcc.displayName || ""}" placeholder="اكتب اسم التاجر أو المحل..." />
+        <label style="font-size:12px;color:#e2e8f0;font-weight:700;">البريد الإلكتروني (الجيميل):</label>
+        <input id="merchEmailInp" type="email" autocomplete="email" class="admin-field" value="${currentAcc.email || ""}" placeholder="name@gmail.com" />
 
         <label style="font-size:12px;color:#e2e8f0;font-weight:700;">رقم الموبايل:</label>
         <input id="merchPhoneInp" type="text" class="admin-field" value="${currentAcc.phone || ""}" placeholder="01000000000" />
+
+        <label style="font-size:12px;color:#e2e8f0;font-weight:700;">نوع الحساب:</label>
+        <select id="merchTypeInp" class="admin-field">
+          <option value="صاحب محل" ${currentAcc.accountType === "صاحب محل" ? "selected" : ""}>صاحب محل</option>
+          <option value="تاجر" ${currentAcc.accountType === "تاجر" ? "selected" : ""}>تاجر</option>
+        </select>
+
+        <label style="font-size:12px;color:#e2e8f0;font-weight:700;">اسم المحل أو التاجر:</label>
+        <input id="merchDisplayNameInp" type="text" class="admin-field" value="${currentAcc.displayName || ""}" placeholder="اكتب اسم المحل أو التاجر..." />
 
         <label style="font-size:12px;color:#e2e8f0;font-weight:700;">العنوان:</label>
         <input id="merchAddressInp" type="text" class="admin-field" value="${currentAcc.address || ""}" placeholder="سقارة - الجيزة" />
@@ -3618,7 +4175,7 @@
       if (inp) inp.value = email;
       const acc = (siteConfig.merchantAccounts || []).find(a => a.email === email);
       if (acc) {
-        if (document.getElementById("merchTypeInp")) document.getElementById("merchTypeInp").value = acc.accountType || "تاجر";
+        if (document.getElementById("merchTypeInp")) document.getElementById("merchTypeInp").value = acc.accountType || "صاحب محل";
         if (document.getElementById("merchDisplayNameInp")) document.getElementById("merchDisplayNameInp").value = acc.displayName || "";
         if (document.getElementById("merchPhoneInp")) document.getElementById("merchPhoneInp").value = acc.phone || "";
         if (document.getElementById("merchAddressInp")) document.getElementById("merchAddressInp").value = acc.address || "";
@@ -3627,12 +4184,13 @@
 
     function saveMerchantQuickLogin() {
       const email = document.getElementById("merchEmailInp").value.trim();
-      if (!email) return showToast("أدخل البريد الإلكتروني أولاً");
+      const phone = document.getElementById("merchPhoneInp").value.trim();
+      if (!email) return showToast("أدخل البريد الإلكتروني (الجيميل) أولاً");
+      if (!phone) return showToast("أدخل رقم الموبايل أولاً");
 
       const accountType = document.getElementById("merchTypeInp").value;
       const displayName = document.getElementById("merchDisplayNameInp").value.trim() || email;
-      const phone = document.getElementById("merchPhoneInp").value.trim();
-      const address = document.getElementById("merchAddressInp").value.trim();
+      const address = document.getElementById("merchAddressInp").value.trim() || "سقارة - الجيزة";
 
       registerOrUpdateMerchantAccount({
         accountType,
@@ -3645,7 +4203,7 @@
 
       persistConfig();
       closeModal("visitorModal");
-      showToast("تم تسجيل الدخول بالبريد: " + email);
+      showToast("تم حفظ بيانات " + accountType + ": " + email);
     }
 
     function openSupportModal() {
@@ -3801,8 +4359,8 @@
       wrap.innerHTML = accs.map((a, idx) => `
         <div class="admin-list-item">
           <div>
-            <div style="color:var(--gold-1);font-weight:900;">${a.displayName || a.email} <span style="color:#93c5fd;">(${a.accountType || "تاجر"})</span></div>
-            <div style="font-size:12px;color:#e2e8f0;">✉️ البريد: <strong>${a.email}</strong> | 📱 الموبايل: <strong>${a.phone || "-"}</strong> | 📍 العنوان: <strong>${a.address || "-"}</strong></div>
+            <div style="color:var(--gold-1);font-weight:900;">${a.displayName || a.email} <span style="color:#93c5fd;">(${a.accountType || "صاحب محل"})</span></div>
+            <div style="font-size:12px;color:#e2e8f0;">✉️ الجيميل: <strong>${a.email}</strong> | 📱 الموبايل: <strong>${a.phone || "-"}</strong> | 📍 العنوان: <strong>${a.address || "-"}</strong></div>
           </div>
           <button class="admin-btn-danger" onclick="deleteMerchantAccount(${idx})">حذف الحساب</button>
         </div>
@@ -3819,6 +4377,7 @@
     }
 
     function populateAdminForm() {
+      populateCategorySelects();
       document.getElementById("cfgBrandName").value = siteConfig.brandName;
       document.getElementById("cfgSubtitle").value = siteConfig.subtitle;
       document.getElementById("cfgHeroIntervalSec").value = siteConfig.heroAutoSlideSec || 20;
@@ -3944,27 +4503,27 @@
 
     function addProductFromAdmin() {
       const title = document.getElementById("newProdTitle").value.trim();
-      const condition = document.getElementById("newProdCondition").value;
-      const specs = document.getElementById("newProdSpecs").value.trim() || "منتج متوفر بجودة عالية من سقارة أونلاين.";
-      const priceNum = parseFloat(document.getElementById("newProdPrice").value);
+      if (!title) return showToast("أدخل اسم المنتج أولاً");
+
+      const condition = document.getElementById("newProdCondition").value || "جديدة";
+      const category = document.getElementById("newProdCategory").value || (siteConfig.categories[0] && siteConfig.categories[0].name) || "الإلكترونيات";
+      const rawPrice = parseFloat(document.getElementById("newProdPrice").value);
+      const priceNum = (!isNaN(rawPrice) && rawPrice > 0) ? rawPrice : 500;
       const rawDiscount = document.getElementById("newProdDiscount").value.trim();
       const afterDiscountNum = parseFloat(document.getElementById("newProdAfterDiscount").value);
-      const sellerType = document.getElementById("newProdSellerType").value;
-      const sellerName = document.getElementById("newProdSellerName").value.trim() || siteConfig.brandName;
-      const sellerPhone = document.getElementById("newProdSellerPhone").value.trim() || siteConfig.supportPhone;
+      const activeAcc = getActiveMerchantAccount();
       const img = document.getElementById("newProdImg").value.trim() || "https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&w=400&q=80";
-
-      if (!title || isNaN(priceNum) || priceNum <= 0) {
-        return showToast("أدخل اسم المنتج والسعر الأصلي");
-      }
 
       const { hasDiscount } = publishNewProductToHomepage({
         title,
         condition,
-        specs,
-        sellerType,
-        sellerName,
-        sellerPhone,
+        category,
+        specs: `الحالة: ${condition} | القسم: ${category} | منشور عبر ${siteConfig.brandName}.`,
+        sellerType: activeAcc ? (activeAcc.accountType === "تاجر" ? "تاجر" : "محل") : "محل",
+        sellerName: activeAcc ? activeAcc.displayName : siteConfig.brandName,
+        sellerPhone: activeAcc ? activeAcc.phone : siteConfig.supportPhone,
+        sellerEmail: activeAcc ? activeAcc.email : "",
+        sellerAddress: activeAcc ? activeAcc.address : "سقارة - الجيزة",
         priceNum,
         rawDiscount,
         afterDiscountNum,
@@ -3972,12 +4531,9 @@
       });
 
       document.getElementById("newProdTitle").value = "";
-      document.getElementById("newProdSpecs").value = "";
       document.getElementById("newProdPrice").value = "";
       document.getElementById("newProdDiscount").value = "";
       document.getElementById("newProdAfterDiscount").value = "";
-      document.getElementById("newProdSellerName").value = "";
-      document.getElementById("newProdSellerPhone").value = "";
       document.getElementById("newProdImg").value = "";
 
       persistConfig();
