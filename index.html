@@ -91,7 +91,6 @@
       min-width: 0;
     }
 
-    /* زر القائمة أيقونة فقط بدون مربع أو حدود */
     .hamburger-menu-btn {
       background: transparent;
       border: none;
@@ -172,7 +171,6 @@
       margin-top: 1px;
     }
 
-    /* أزرار الهيدر: أيقونات فقط بدون مربعات أو حدود أو نصوص */
     .nav-actions {
       display: flex;
       align-items: center;
@@ -334,7 +332,6 @@
       transform: scale(0.96);
     }
 
-    /* الشريط أسفل مربع البحث: الرئيسية + الأقسام + محلات سقارة + تجار سقارة */
     .header-bottom-nav-row {
       width: 100%;
       display: flex;
@@ -396,7 +393,6 @@
       transform: scale(0.96);
     }
 
-    /* القائمة الجانبية */
     .side-drawer-backdrop {
       position: fixed;
       inset: 0;
@@ -644,6 +640,12 @@
       gap: 14px;
       margin-top: 14px;
       width: 100%;
+    }
+
+    .directory-used-subsection {
+      margin-top: 30px;
+      padding-top: 18px;
+      border-top: 2px solid rgba(229, 184, 75, 0.45);
     }
 
     .store-card-clean {
@@ -1697,7 +1699,6 @@
       margin-bottom: 10px;
     }
 
-    /* قسم المستعمل أسفل الأكثر مبيعاً */
     .used-section-box {
       margin: 0 16px 18px;
       padding: 14px;
@@ -2266,7 +2267,6 @@
             </a>
           </div>
 
-          <!-- أيقونات الهيدر: تسجيل الدخول، الرسائل، السلة (أيقونات فقط بدون مربعات أو نصوص) -->
           <div id="navActionsWrap" class="nav-actions">
             <button type="button" id="accountNavBtn" class="icon-only-nav-btn" title="حسابي / تسجيل الدخول" aria-label="حسابي" onclick="openAccountModal()">
               <span id="accountNavVisual">
@@ -2297,7 +2297,6 @@
           </div>
         </div>
 
-        <!-- شريط البحث -->
         <div id="navSearchWrap" class="header-search-row">
           <div class="search-box-wrap">
             <input id="searchInput" type="text" class="search-input" placeholder="ابحث في سقارة أونلاين..." oninput="handleLiveSearchInput()" onkeydown="if(event.key==='Enter') openSearchResultsPage()" />
@@ -2310,7 +2309,7 @@
           </div>
         </div>
 
-        <!-- الشريط أسفل مربع البحث: الرئيسية + الأقسام + محلات سقارة + تجار سقارة -->
+        <!-- الشريط اللي فيه الرئيسية والأقسام ومحلات سقارة وتجار سقارة -->
         <div class="header-bottom-nav-row">
           <nav id="navLinksContainer" class="nav-links" aria-label="روابط التنقل">
             <button type="button" id="barHomeBtn" class="nav-link active" onclick="navigateToHomeTop()">الرئيسية</button>
@@ -2367,9 +2366,11 @@
       <div id="searchResultsProductsGrid" class="stores-cards-grid"></div>
     </section>
 
+    <!-- صفحة محلات سقارة / تجار سقارة: تعرض كل المحلات + قسم المستعمل -->
     <section id="saqqaraStoresPage" class="full-sub-page">
       <div class="sub-page-top-bar">
         <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
+          <button type="button" class="back-prev-btn" onclick="goBackPage()">❮ رجوع</button>
           <button type="button" id="directoryAddEntityBtn" class="create-store-cta-btn" onclick="handleCreateStoreButtonClick()">
             <span style="font-size:20px;line-height:1;">+</span>
             <span id="directoryAddEntityLabel">إنشاء محل</span>
@@ -2424,7 +2425,32 @@
         <button type="button" id="submitCreateEntityBtn" class="admin-btn" style="width:100%;font-size:15px;margin-top:6px;" onclick="submitNewSaqqaraStore()">حفظ وإنشاء</button>
       </div>
 
+      <div class="wing-header-wrap" style="margin-top:4px;">
+        <svg class="wing-svg" viewBox="0 0 200 50">
+          <path d="M10,12 Q90,8 190,25 Q95,24 20,26 Q100,32 185,36 Q90,38 35,42" fill="none" stroke="#e5b84b" stroke-width="3" stroke-linecap="round"/>
+        </svg>
+        <div class="wing-title-box"><h2 id="directoryMainHeading">كل محلات سقارة</h2></div>
+        <svg class="wing-svg" viewBox="0 0 200 50">
+          <path d="M190,12 Q110,8 10,25 Q105,24 180,26 Q100,32 15,36 Q110,38 165,42" fill="none" stroke="#e5b84b" stroke-width="3" stroke-linecap="round"/>
+        </svg>
+      </div>
+
+      <!-- كل المحلات -->
       <div id="storesCardsContainer" class="stores-cards-grid"></div>
+
+      <!-- قسم المستعمل داخل صفحة محلات سقارة -->
+      <div id="directoryUsedSection" class="directory-used-subsection">
+        <div class="wing-header-wrap" style="margin-top:0;">
+          <svg class="wing-svg" viewBox="0 0 200 50">
+            <path d="M10,12 Q90,8 190,25 Q95,24 20,26 Q100,32 185,36 Q90,38 35,42" fill="none" stroke="#e5b84b" stroke-width="3" stroke-linecap="round"/>
+          </svg>
+          <div class="wing-title-box"><h2>قسم المستعمل</h2></div>
+          <svg class="wing-svg" viewBox="0 0 200 50">
+            <path d="M190,12 Q110,8 10,25 Q105,24 180,26 Q100,32 15,36 Q110,38 165,42" fill="none" stroke="#e5b84b" stroke-width="3" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <div id="directoryUsedProductsGrid" class="stores-cards-grid"></div>
+      </div>
     </section>
 
     <section id="singleStoreProfilePage" class="full-sub-page">
@@ -2646,7 +2672,6 @@
       </div>
     </section>
 
-    <!-- صفحة تفاصيل المنتج: بدون أزرار رجوع / العودة للرئيسية أو عنوان المنتج العلوي -->
     <section id="productDetailFullPage" class="full-sub-page">
       <div id="productDetailShowcaseBody" class="product-full-showcase"></div>
 
@@ -2798,7 +2823,6 @@
         </div>
       </section>
 
-      <!-- قسم المستعمل أسفل الأكثر مبيعاً -->
       <section id="usedItemsSection">
         <div class="wing-header-wrap">
           <svg class="wing-svg" viewBox="0 0 200 50">
@@ -3167,13 +3191,13 @@
     const FIREBASE_DB_URL = "https://saqqara-store-default-rtdb.europe-west1.firebasedatabase.app";
     const FIREBASE_STORE_PATH = "/saqqara_store_config.json";
 
-    const STORAGE_KEY = "saqqara_online_full_config_v20";
-    const SESSION_EMAIL_KEY = "saqqara_online_active_email_v20";
-    const VISITORS_COUNT_KEY = "saqqara_online_visitors_v20";
+    const STORAGE_KEY = "saqqara_online_full_config_v21";
+    const SESSION_EMAIL_KEY = "saqqara_online_active_email_v21";
+    const VISITORS_COUNT_KEY = "saqqara_online_visitors_v21";
     const LEGACY_KEYS = [
+      "saqqara_online_full_config_v20",
       "saqqara_online_full_config_v19",
-      "saqqara_online_full_config_v18",
-      "saqqara_online_full_config_v17"
+      "saqqara_online_full_config_v18"
     ];
 
     const DEFAULT_COVER_SVG = "data:image/svg+xml;utf8," + encodeURIComponent(
@@ -4854,6 +4878,12 @@
       ];
     }
 
+    function getUsedProductsList() {
+      return getAllProductsCombined().filter(
+        p => (p.condition || "") === "مستعملة" || (p.category || "") === "المستعمل"
+      );
+    }
+
     function renderCollectionView(mode, label, categoryName) {
       document.getElementById("collectionPageTitle").textContent = label || "جميع المنتجات";
       const grid = document.getElementById("collectionProductsGrid");
@@ -4866,8 +4896,7 @@
         list = [...siteConfig.bestSellers];
         document.getElementById("collectionPageSub").textContent = "الأكثر مبيعاً وأحدث المنتجات المضافة";
       } else if (mode === "used") {
-        const all = getAllProductsCombined();
-        list = all.filter(p => (p.condition || "") === "مستعملة" || (p.category || "") === "المستعمل");
+        list = getUsedProductsList();
         document.getElementById("collectionPageSub").textContent = `منتجات قسم المستعمل (${list.length} منتج)`;
       } else {
         const allCombined = getAllProductsCombined();
@@ -5012,258 +5041,155 @@
         openSendMessageToSellerModal(sellerEmail, sellerName, prod.title);
       };
 
-      renderSimilarProducts(prod);
+      const allProds = getAllProductsCombined().filter(item => item.title !== prod.title);
+      const similarList = allProds.slice(0, 8);
+      const simGrid = document.getElementById("similarProductsGrid");
+
+      simGrid.innerHTML = similarList.length
+        ? similarList.map((sp, idx) => {
+            const spr = sp.newPrice || sp.price;
+            return `
+              <div class="product-card" data-sim-idx="${idx}">
+                ${sp.discount ? `<span class="discount-tag">${sp.discount}</span>` : ""}
+                <div class="product-img-wrap"><img src="${sp.img}" alt="${sp.title}" /></div>
+                <span class="condition-tag">${sp.condition || "جديدة"}</span>
+                <div class="product-title">${sp.title}</div>
+                <div class="stars-row">★★★★★</div>
+                <div class="price-box">
+                  ${sp.oldPrice ? `<span class="old-price">${sp.oldPrice}</span>` : ""}
+                  <span class="new-price ${sp.oldPrice ? "" : "gold-price"}">${spr}</span>
+                </div>
+                <button class="add-cart-btn">أضف إلى السلة 🛒</button>
+              </div>
+            `;
+          }).join("")
+        : `<p style="grid-column:1/-1;text-align:center;color:#cbd5e1;font-size:14px;">لا توجد منتجات أخرى حالياً.</p>`;
+
+      simGrid.querySelectorAll(".product-card").forEach((cardEl, idx) => {
+        const sp = similarList[idx];
+        const spr = sp.newPrice || sp.price;
+        cardEl.onclick = () => openProductFullPage({
+          title: sp.title,
+          condition: sp.condition || "جديدة",
+          category: sp.category || "الإلكترونيات",
+          specs: sp.specs || "منتج متوفر - سقارة أونلاين",
+          sellerName: sp.sellerName || siteConfig.brandName,
+          sellerAvatar: resolveSellerAvatar(sp),
+          sellerPhone: sp.sellerPhone || siteConfig.supportPhone,
+          sellerEmail: sp.sellerEmail || "",
+          sellerAddress: sp.sellerAddress || "سقارة - الجيزة",
+          price: spr,
+          oldPrice: sp.oldPrice || "",
+          discount: sp.discount || "",
+          img: sp.img
+        });
+        cardEl.querySelector(".add-cart-btn").onclick = (ev) => {
+          ev.stopPropagation();
+          addToCart(sp.title, spr, sp.img, sp.sellerEmail || "", sp.sellerName || siteConfig.brandName);
+        };
+      });
     }
 
-    function openSendMessageToSellerModal(sellerEmail, sellerName, prodTitle = "") {
-      const acc = getActiveMerchantAccount();
-      if (!acc) return;
+    function openSendMessageToSellerModal(sellerEmail, sellerName, prodTitle) {
+      const targetEmail = (sellerEmail || "").trim().toLowerCase();
+      const targetName = sellerName || "صاحب المنتج";
+
       openVisitorModal(`
         <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
-          <h3 style="color:var(--gold-1);font-size:18px;font-weight:900;">إرسال رسالة إلى: ${sellerName}</h3>
+          <h3 style="color:var(--gold-1);font-size:18px;font-weight:900;">مراسلة: ${targetName}</h3>
           <button class="admin-btn-danger" onclick="closeModal('visitorModal')">✕</button>
         </div>
-        <p style="font-size:12.5px;color:#cbd5e1;margin-bottom:10px;">المرسل: <strong>${acc.displayName}</strong> (${acc.email})</p>
-        <textarea id="directSellerMsgInp" rows="3" class="admin-field" placeholder="اكتب رسالتك هنا...">${prodTitle ? "مرحباً، أستفسر بخصوص منتج: " + prodTitle : ""}</textarea>
-        <button class="admin-btn" style="width:100%;" onclick="submitDirectMessageToSeller('${(sellerEmail || sellerName).replace(/'/g,"\\'")}', '${sellerName.replace(/'/g,"\\'")}')">إرسال الرسالة</button>
+        <p style="font-size:12.5px;color:#cbd5e1;margin-bottom:10px;">بخصوص: <strong style="color:var(--gold-1);">${prodTitle}</strong></p>
+        <textarea id="directSellerMsgInp" rows="3" class="admin-field" placeholder="اكتب رسالتك هنا..."></textarea>
+        <button class="admin-btn" style="width:100%;font-size:14.5px;" onclick="submitDirectMessageToSeller('${targetEmail.replace(/'/g,"\\'")}', '${targetName.replace(/'/g,"\\'")}', '${(prodTitle || "").replace(/'/g,"\\'")}')">إرسال الرسالة</button>
       `);
     }
 
-    function submitDirectMessageToSeller(sellerEmail, sellerName) {
+    function submitDirectMessageToSeller(targetEmail, targetName, prodTitle) {
       const acc = getActiveMerchantAccount();
       if (!acc) return;
       const text = document.getElementById("directSellerMsgInp").value.trim();
-      if (!text) return showToast("اكتب الرسالة أولاً");
+      if (!text) return showToast("اكتب نص الرسالة أولاً");
 
-      const myEmail = (acc.email || "").trim().toLowerCase();
-      const myName = acc.displayName || acc.ownerName;
-      const toKey = (sellerEmail || sellerName || siteConfig.supportEmail).trim().toLowerCase();
+      let resolvedEmail = (targetEmail || "").trim().toLowerCase();
+      if (!resolvedEmail) {
+        const allEnt = [...(siteConfig.userStores || []), ...(siteConfig.userMerchants || [])];
+        const found = allEnt.find(e => e.name === targetName);
+        if (found && found.email) resolvedEmail = found.email.trim().toLowerCase();
+      }
+      if (!resolvedEmail) {
+        resolvedEmail = (siteConfig.supportEmail || "info@saqqara.online").trim().toLowerCase();
+      }
+
+      const senderEmail = (acc.email || "").trim().toLowerCase();
+      const senderName = acc.displayName || acc.ownerName;
 
       if (!Array.isArray(siteConfig.pageMessages)) siteConfig.pageMessages = [];
       siteConfig.pageMessages.unshift({
         id: "pm_" + Date.now(),
         timestamp: Date.now(),
-        fromEmail: myEmail,
-        fromName: myName,
-        toEmail: toKey,
-        toName: sellerName,
-        text,
+        fromEmail: senderEmail,
+        fromName: senderName,
+        toEmail: resolvedEmail,
+        toName: targetName,
+        text: prodTitle ? `[بخصوص: ${prodTitle}] ${text}` : text,
         read: false,
-        readBy: [myEmail],
+        readBy: [senderEmail],
         timeStr: "الآن"
       });
 
       persistConfig();
       closeModal("visitorModal");
-      openDockedMessenger(toKey);
-      showToast("تم إرسال رسالتك إلى " + sellerName);
+      showToast("تم إرسال رسالتك إلى " + targetName);
+      openDockedMessenger(resolvedEmail);
     }
 
-    function renderSimilarProducts(currentProd) {
-      const grid = document.getElementById("similarProductsGrid");
-      const all = getAllProductsCombined().filter(p => p.title !== currentProd.title);
-      const sameCat = all.filter(p => (p.category || "") && p.category === currentProd.category);
-      const list = (sameCat.length ? sameCat : all).slice(0, 4);
-
-      if (!list.length) {
-        grid.innerHTML = `<p style="grid-column:1/-1;text-align:center;color:#cbd5e1;font-size:13.5px;font-weight:700;">لا توجد منتجات مشابهة حالياً.</p>`;
-        return;
-      }
-
-      grid.innerHTML = list.map((p, idx) => {
-        const pr = p.newPrice || p.price;
-        return `
-          <div class="product-card" data-sim-idx="${idx}">
-            ${p.discount ? `<span class="discount-tag">${p.discount}</span>` : ""}
-            <div class="product-img-wrap"><img src="${p.img}" alt="${p.title}" /></div>
-            <span class="condition-tag">${p.condition || "جديدة"}</span>
-            <div class="product-title">${p.title}</div>
-            <div class="stars-row">★★★★★</div>
-            <div class="price-box">
-              ${p.oldPrice ? `<span class="old-price">${p.oldPrice}</span>` : ""}
-              <span class="new-price ${p.oldPrice ? "" : "gold-price"}">${pr}</span>
-            </div>
-            <button class="add-cart-btn">أضف إلى السلة 🛒</button>
-          </div>
-        `;
-      }).join("");
-
-      grid.querySelectorAll(".product-card").forEach((cardEl, i) => {
-        const item = list[i];
-        const pr = item.newPrice || item.price;
-        cardEl.onclick = () => openProductFullPage({
-          title: item.title,
-          condition: item.condition || "جديدة",
-          category: item.category || currentProd.category || "الإلكترونيات",
-          specs: item.specs || "منتج متوفر - سقارة أونلاين",
-          sellerName: item.sellerName || siteConfig.brandName,
-          sellerAvatar: resolveSellerAvatar(item),
-          sellerPhone: item.sellerPhone || siteConfig.supportPhone,
-          sellerEmail: item.sellerEmail || "",
-          sellerAddress: item.sellerAddress || "سقارة - الجيزة",
-          price: pr,
-          oldPrice: item.oldPrice || "",
-          discount: item.discount || "",
-          img: item.img
-        });
-        cardEl.querySelector(".add-cart-btn").onclick = (ev) => {
-          ev.stopPropagation();
-          addToCart(item.title, pr, item.img, item.sellerEmail || "", item.sellerName || siteConfig.brandName);
-        };
-      });
-    }
-
-    function handleLiveSearchInput() {
-      const q = document.getElementById("searchInput").value.trim();
-      const fullInp = document.getElementById("fullPageSearchInp");
-      if (fullInp && fullInp.value !== q) fullInp.value = q;
-      if (!q) return;
-      const st = { view: "search", query: q };
-      if (pageHistoryStack[pageHistoryStack.length - 1]?.view !== "search") {
-        recordViewInHistory(st);
-      } else {
-        pageHistoryStack[pageHistoryStack.length - 1] = st;
-      }
-      applyViewState(st, true);
-    }
-
-    function syncSearchFromFullPage(val) {
-      const topInp = document.getElementById("searchInput");
-      if (topInp) topInp.value = val;
-      renderSearchResultsPage(val);
-    }
-
-    function openSearchResultsPage() {
-      const q = document.getElementById("searchInput").value.trim();
-      if (!q) return showToast("اكتب كلمة للبحث في سقارة أونلاين");
-      const st = { view: "search", query: q };
-      recordViewInHistory(st);
-      applyViewState(st, false);
-    }
-
-    function renderSearchResultsPage(rawQuery) {
-      const q = (rawQuery || "").trim().toLowerCase();
-      document.getElementById("searchPageWingTitle").textContent = q ? `نتائج البحث: "${rawQuery}"` : "نتائج البحث";
-      const all = getAllProductsCombined();
-      const matched = q
-        ? all.filter(p =>
-            (p.title || "").toLowerCase().includes(q) ||
-            (p.specs || "").toLowerCase().includes(q) ||
-            (p.sellerName || "").toLowerCase().includes(q) ||
-            (p.category || "").toLowerCase().includes(q) ||
-            (p.condition || "").toLowerCase().includes(q)
-          )
-        : all;
-
-      document.getElementById("searchResultsSummary").textContent = q
-        ? (matched.length ? `تم العثور على ${matched.length} منتج يطابق "${rawQuery}"` : `لا توجد منتجات مطابقة لـ "${rawQuery}"`)
-        : `عرض جميع المنتجات (${matched.length} منتج)`;
-
-      const grid = document.getElementById("searchResultsProductsGrid");
-      grid.innerHTML = matched.map((p, idx) => {
-        const pr = p.newPrice || p.price;
-        return `
-          <div class="product-card" data-sr-idx="${idx}">
-            ${p.discount ? `<span class="discount-tag">${p.discount}</span>` : ""}
-            <div class="product-img-wrap"><img src="${p.img}" alt="${p.title}" /></div>
-            <span class="condition-tag">${p.condition || "جديدة"}</span>
-            <div class="product-title">${p.title}</div>
-            <div class="stars-row">★★★★★</div>
-            <div class="price-box">
-              ${p.oldPrice ? `<span class="old-price">${p.oldPrice}</span>` : ""}
-              <span class="new-price ${p.oldPrice ? "" : "gold-price"}">${pr}</span>
-            </div>
-            <button class="add-cart-btn">أضف إلى السلة 🛒</button>
-          </div>
-        `;
-      }).join("");
-
-      grid.querySelectorAll(".product-card").forEach((cardEl, i) => {
-        const item = matched[i];
-        const pr = item.newPrice || item.price;
-        cardEl.onclick = () => openProductFullPage({
-          title: item.title,
-          condition: item.condition || "جديدة",
-          category: item.category || "الإلكترونيات",
-          specs: item.specs || "منتج متوفر - سقارة أونلاين",
-          sellerName: item.sellerName || siteConfig.brandName,
-          sellerAvatar: resolveSellerAvatar(item),
-          sellerPhone: item.sellerPhone || siteConfig.supportPhone,
-          sellerEmail: item.sellerEmail || "",
-          sellerAddress: item.sellerAddress || "سقارة - الجيزة",
-          price: pr,
-          oldPrice: item.oldPrice || "",
-          discount: item.discount || "",
-          img: item.img
-        });
-        cardEl.querySelector(".add-cart-btn").onclick = (ev) => {
-          ev.stopPropagation();
-          addToCart(item.title, pr, item.img, item.sellerEmail || "", item.sellerName || siteConfig.brandName);
-        };
-      });
-    }
-
-    function renderSaqqaraStoresDirectory() {
-      const isMerch = activeDirectoryType === "merchants";
-      document.getElementById("directoryAddEntityLabel").textContent = isMerch ? "إضافة تاجر" : "إنشاء محل";
-      document.getElementById("inlineCreateFormTitle").textContent = isMerch ? "إضافة تاجر جديد في سقارة" : "إنشاء محل جديد في سقارة";
-
-      const list = isMerch ? (siteConfig.userMerchants || []) : (siteConfig.userStores || []);
-      const container = document.getElementById("storesCardsContainer");
-
-      if (!list.length) {
-        container.innerHTML = `<p style="grid-column:1/-1;text-align:center;color:#cbd5e1;font-size:15px;font-weight:700;">لا توجد ${isMerch ? "تجار" : "محلات"} مسجلة بعد. اضغط على "${isMerch ? "+ إضافة تاجر" : "+ إنشاء محل"}" لإضافة أول واحد.</p>`;
-        return;
-      }
-
-      container.innerHTML = list.map((st, idx) => `
-        <div class="store-card-clean" data-store-idx="${idx}">
-          <div class="store-card-clean-img">
-            <img src="${st.avatar || BLANK_AVATAR_SVG}" alt="${st.name}" />
-          </div>
-          <div class="store-card-clean-title">${st.name}</div>
-        </div>
-      `).join("");
-
-      container.querySelectorAll(".store-card-clean").forEach(cardEl => {
-        const idx = parseInt(cardEl.getAttribute("data-store-idx"), 10);
-        cardEl.onclick = () => openSingleStorePage(idx, isMerch ? "merchant" : "store");
-      });
-    }
-
-    function toggleInlineCreateStoreForm(forceOpen) {
-      const isMerch = activeDirectoryType === "merchants";
+    function openChatWithCurrentProfile() {
       const acc = getActiveMerchantAccount();
-      if (!acc) return handleCreateStoreButtonClick();
+      const list = activeProfileType === "merchant" ? (siteConfig.userMerchants || []) : (siteConfig.userStores || []);
+      const entity = list[activeStoreIndex];
+      if (!entity) return;
 
+      if (!acc) {
+        openRegistrationModal({
+          title: "سجّل في الموقع أولاً للمراسلة",
+          subtitle: "يجب تسجيل الدخول أولاً قبل بدء المراسلة.",
+          onSuccess: () => openSendMessageToSellerModal(entity.email || "", entity.name, entity.name)
+        });
+        return;
+      }
+
+      if (isCurrentUserOwnerOfEntity(entity)) {
+        openDockedMessenger();
+        return;
+      }
+
+      openSendMessageToSellerModal(entity.email || "", entity.name, entity.name);
+    }
+
+    function toggleInlineCreateStoreForm(forceState) {
       const box = document.getElementById("inlineCreateStoreBox");
-      const shouldOpen = typeof forceOpen === "boolean" ? forceOpen : !box.classList.contains("open");
+      const shouldOpen = typeof forceState === "boolean" ? forceState : !box.classList.contains("open");
       box.classList.toggle("open", shouldOpen);
 
       if (shouldOpen) {
-        pendingNewStoreImageDataUrl = "";
-        pendingNewStoreCoverDataUrl = "";
-        document.getElementById("storeCreatePreviewWrap").style.display = "none";
+        const isMerch = activeDirectoryType === "merchants";
+        document.getElementById("inlineCreateFormTitle").textContent = isMerch ? "إضافة تاجر جديد" : "إنشاء محل جديد";
+        document.getElementById("submitCreateEntityBtn").textContent = isMerch ? "حفظ وإضافة التاجر" : "حفظ وإنشاء المحل";
 
-        const existing = getExistingEntityForAccount(acc, activeDirectoryType);
-        document.getElementById("storeCreateActiveUserBanner").innerHTML = existing
-          ? `حسابك (${acc.displayName}) لديه ${isMerch ? "تاجر" : "محل"} مسجل باسم: <strong>${existing.name}</strong> — حفظ البيانات سيحدّث بياناته.`
-          : `أنت مسجل باسم: <strong>${acc.displayName}</strong> (${acc.email}) — يمكنك الآن ${isMerch ? "إضافة تاجر" : "إنشاء محل"}.`;
-
-        document.getElementById("storeCreateNameInp").value = existing ? existing.name : "";
-        document.getElementById("storeCreatePhoneInp").value = existing ? existing.phone : (acc.phone || "");
-        document.getElementById("storeCreateOwnerInp").value = existing ? existing.ownerName : (acc.displayName || "");
-        document.getElementById("storeCreateAddressInp").value = existing ? existing.address : (acc.address || "سقارة - البدرشين - الجيزة");
-
-        if (existing && existing.avatar && existing.avatar !== BLANK_AVATAR_SVG) {
-          pendingNewStoreImageDataUrl = existing.avatar;
-          document.getElementById("storeCreatePreviewImg").src = existing.avatar;
-          document.getElementById("storeCreatePreviewWrap").style.display = "block";
-        }
-        if (existing && existing.cover && existing.cover !== DEFAULT_COVER_SVG) {
-          pendingNewStoreCoverDataUrl = existing.cover;
-          document.getElementById("storeCreateCoverPreviewImg").src = existing.cover;
-          document.getElementById("storeCreatePreviewWrap").style.display = "block";
+        const acc = getActiveMerchantAccount();
+        const banner = document.getElementById("storeCreateActiveUserBanner");
+        if (acc) {
+          banner.innerHTML = `مسجل باسم: <strong>${acc.displayName}</strong> | الجيميل: <strong>${acc.email}</strong>`;
+          if (!document.getElementById("storeCreateOwnerInp").value) {
+            document.getElementById("storeCreateOwnerInp").value = acc.displayName || acc.ownerName || "";
+          }
+          if (!document.getElementById("storeCreatePhoneInp").value) {
+            document.getElementById("storeCreatePhoneInp").value = acc.phone || "";
+          }
+          if (!document.getElementById("storeCreateAddressInp").value) {
+            document.getElementById("storeCreateAddressInp").value = acc.address || "";
+          }
         }
       }
     }
@@ -5273,11 +5199,8 @@
       if (!file) return;
       readImageFileResized(file, 900, (dataUrl) => {
         pendingNewStoreCoverDataUrl = dataUrl;
-        document.getElementById("storeCreateCoverPreviewImg").src = dataUrl;
-        if (!pendingNewStoreImageDataUrl) {
-          document.getElementById("storeCreatePreviewImg").src = BLANK_AVATAR_SVG;
-        }
         document.getElementById("storeCreatePreviewWrap").style.display = "block";
+        document.getElementById("storeCreateCoverPreviewImg").src = dataUrl;
       });
     }
 
@@ -5286,200 +5209,421 @@
       if (!file) return;
       readImageFileResized(file, 450, (dataUrl) => {
         pendingNewStoreImageDataUrl = dataUrl;
-        document.getElementById("storeCreatePreviewImg").src = dataUrl;
-        if (!pendingNewStoreCoverDataUrl) {
-          document.getElementById("storeCreateCoverPreviewImg").src = DEFAULT_COVER_SVG;
-        }
         document.getElementById("storeCreatePreviewWrap").style.display = "block";
+        document.getElementById("storeCreatePreviewImg").src = dataUrl;
       });
     }
 
     function submitNewSaqqaraStore() {
-      const isMerch = activeDirectoryType === "merchants";
       const acc = getActiveMerchantAccount();
       if (!acc) return handleCreateStoreButtonClick();
 
+      const isMerch = activeDirectoryType === "merchants";
       const name = document.getElementById("storeCreateNameInp").value.trim();
       const phoneRaw = document.getElementById("storeCreatePhoneInp").value.trim();
-      const ownerName = document.getElementById("storeCreateOwnerInp").value.trim() || acc.displayName;
-      const address = document.getElementById("storeCreateAddressInp").value.trim() || "قرية سقارة - مركز البدرشين - الجيزة";
+      const ownerName = document.getElementById("storeCreateOwnerInp").value.trim() || acc.displayName || acc.ownerName;
+      const address = document.getElementById("storeCreateAddressInp").value.trim() || "سقارة - البدرشين - الجيزة";
 
       if (!name) return showToast(isMerch ? "اكتب اسم التاجر أولاً" : "اكتب اسم المحل أولاً");
-      if (!validateEgyptianMobile(phoneRaw)) return showToast("يجب إدخال رقم موبايل مصري صحيح (11 رقماً يبدأ بـ 010 أو 011 أو 012 أو 015)");
+      if (!validateEgyptianMobile(phoneRaw)) {
+        return showToast("رقم الموبايل يجب أن يكون رقماً مصرياً صحيحاً (010 / 011 / 012 / 015)");
+      }
 
       const cleanPhone = normalizeEgyptianPhone(phoneRaw);
-      const avatar = pendingNewStoreImageDataUrl || resolveAccountAvatar(acc) || BLANK_AVATAR_SVG;
-      const cover = pendingNewStoreCoverDataUrl || acc.cover || DEFAULT_COVER_SVG;
+      const avatarUrl = pendingNewStoreImageDataUrl || resolveAccountAvatar(acc) || BLANK_AVATAR_SVG;
+      const coverUrl = pendingNewStoreCoverDataUrl || acc.cover || DEFAULT_COVER_SVG;
+      const emailLower = (acc.email || "").trim().toLowerCase();
 
-      acc.ownerName = ownerName;
-      acc.phone = cleanPhone;
-      acc.address = address;
-      if (avatar && avatar !== BLANK_AVATAR_SVG) acc.avatar = avatar;
-      if (cover && cover !== DEFAULT_COVER_SVG) acc.cover = cover;
-      if (!isMerch) acc.hasStore = true;
-
-      const targetList = isMerch ? siteConfig.userMerchants : siteConfig.userStores;
-      const existing = getExistingEntityForAccount(acc, activeDirectoryType);
-
-      let targetIdx = -1;
-      if (existing) {
-        existing.name = name;
-        existing.ownerName = ownerName;
-        existing.phone = cleanPhone;
-        existing.address = address;
-        existing.avatar = avatar;
-        existing.cover = cover;
-        targetIdx = targetList.findIndex(item => item === existing);
+      if (!isMerch) {
+        const existingStore = getExistingEntityForAccount(acc, "stores");
+        if (existingStore) {
+          existingStore.name = name;
+          existingStore.phone = cleanPhone;
+          existingStore.ownerName = ownerName;
+          existingStore.address = address;
+          existingStore.avatar = avatarUrl;
+          existingStore.cover = coverUrl;
+        } else {
+          if (!Array.isArray(siteConfig.userStores)) siteConfig.userStores = [];
+          siteConfig.userStores.push({
+            id: "st_" + Date.now(),
+            name,
+            email: emailLower,
+            password: acc.password || "123",
+            avatar: avatarUrl,
+            cover: coverUrl,
+            ownerName,
+            address,
+            phone: cleanPhone,
+            products: []
+          });
+        }
+        acc.hasStore = true;
       } else {
-        targetList.push({
-          id: (isMerch ? "mr_" : "st_") + Date.now(),
+        if (!Array.isArray(siteConfig.userMerchants)) siteConfig.userMerchants = [];
+        siteConfig.userMerchants.push({
+          id: "mr_" + Date.now(),
           name,
-          email: acc.email,
-          password: acc.password,
-          avatar,
-          cover,
+          email: emailLower,
+          password: acc.password || "123",
+          avatar: avatarUrl,
+          cover: coverUrl,
           ownerName,
           address,
           phone: cleanPhone,
           products: []
         });
-        targetIdx = targetList.length - 1;
       }
+
+      acc.ownerName = ownerName;
+      acc.phone = cleanPhone;
+      acc.address = address;
+      if (avatarUrl && avatarUrl !== BLANK_AVATAR_SVG) acc.avatar = avatarUrl;
+      acc.cover = coverUrl;
+
+      pendingNewStoreImageDataUrl = "";
+      pendingNewStoreCoverDataUrl = "";
+      document.getElementById("storeCreateNameInp").value = "";
+      document.getElementById("storeCreatePhoneInp").value = "";
+      document.getElementById("storeCreateOwnerInp").value = "";
+      document.getElementById("storeCreateAddressInp").value = "";
+      document.getElementById("storeCreateCoverInp").value = "";
+      document.getElementById("storeCreateGalleryInp").value = "";
+      document.getElementById("storeCreatePreviewWrap").style.display = "none";
 
       toggleInlineCreateStoreForm(false);
       persistConfig();
       renderSaqqaraStoresDirectory();
-      showToast(isMerch ? "تم حفظ بيانات التاجر بنجاح" : "تم إنشاء المحل بنجاح");
-      if (targetIdx >= 0) {
-        openSingleStorePage(targetIdx, isMerch ? "merchant" : "store");
-      }
+      showToast(isMerch ? "تمت إضافة التاجر بنجاح" : "تم إنشاء المحل بنجاح");
     }
 
-    function getActiveStoreObj() {
-      const list = activeProfileType === "merchant" ? (siteConfig.userMerchants || []) : (siteConfig.userStores || []);
-      return list[activeStoreIndex] || null;
+    function renderDirectoryUsedProducts() {
+      const grid = document.getElementById("directoryUsedProductsGrid");
+      if (!grid) return;
+      const usedList = getUsedProductsList();
+      if (!usedList.length) {
+        grid.innerHTML = `<p style="grid-column:1/-1;text-align:center;color:#cbd5e1;font-size:14px;font-weight:800;">لا توجد منتجات مستعملة معروضة حالياً.</p>`;
+        return;
+      }
+
+      grid.innerHTML = usedList.map((p, idx) => {
+        const pr = p.newPrice || p.price;
+        return `
+          <div class="product-card" data-dir-used-idx="${idx}">
+            ${p.discount ? `<span class="discount-tag">${p.discount}</span>` : ""}
+            <div class="product-img-wrap"><img src="${p.img}" alt="${p.title}" /></div>
+            <span class="condition-tag">${p.condition || "مستعملة"}</span>
+            <div class="product-title">${p.title}</div>
+            <div class="stars-row">★★★★★</div>
+            <div class="price-box">
+              ${p.oldPrice ? `<span class="old-price">${p.oldPrice}</span>` : ""}
+              <span class="new-price ${p.oldPrice ? "" : "gold-price"}">${pr}</span>
+            </div>
+            <button class="add-cart-btn">أضف إلى السلة 🛒</button>
+          </div>
+        `;
+      }).join("");
+
+      grid.querySelectorAll(".product-card").forEach((cardEl, idx) => {
+        const p = usedList[idx];
+        const pr = p.newPrice || p.price;
+        cardEl.onclick = () => openProductFullPage({
+          title: p.title,
+          condition: p.condition || "مستعملة",
+          category: p.category || "المستعمل",
+          specs: p.specs || "منتج مستعمل - سقارة أونلاين",
+          sellerName: p.sellerName || siteConfig.brandName,
+          sellerAvatar: resolveSellerAvatar(p),
+          sellerPhone: p.sellerPhone || siteConfig.supportPhone,
+          sellerEmail: p.sellerEmail || "",
+          sellerAddress: p.sellerAddress || "سقارة - الجيزة",
+          price: pr,
+          oldPrice: p.oldPrice || "",
+          discount: p.discount || "",
+          img: p.img
+        });
+        cardEl.querySelector(".add-cart-btn").onclick = (ev) => {
+          ev.stopPropagation();
+          addToCart(p.title, pr, p.img, p.sellerEmail || "", p.sellerName || siteConfig.brandName);
+        };
+      });
+    }
+
+    function renderSaqqaraStoresDirectory() {
+      const isMerch = activeDirectoryType === "merchants";
+      document.getElementById("directoryMainHeading").textContent = isMerch ? "تجار سقارة" : "محلات سقارة";
+      document.getElementById("directoryAddEntityLabel").textContent = isMerch ? "إضافة تاجر" : "إنشاء محل";
+
+      const container = document.getElementById("storesCardsContainer");
+      const list = isMerch ? (siteConfig.userMerchants || []) : (siteConfig.userStores || []);
+
+      if (!list.length) {
+        container.innerHTML = `
+          <div style="grid-column:1/-1;text-align:center;padding:22px;background:rgba(229,184,75,0.06);border:1.5px dashed rgba(229,184,75,0.5);border-radius:14px;">
+            <p style="font-size:15px;font-weight:800;color:var(--gold-1);margin-bottom:10px;">
+              ${isMerch ? "لا يوجد تجار مسجلون بعد." : "لا توجد محلات مسجلة بعد."}
+            </p>
+            <button type="button" class="create-store-cta-btn" onclick="handleCreateStoreButtonClick()">
+              <span>+</span>
+              <span>${isMerch ? "إضافة تاجر الآن" : "إنشاء محل الآن"}</span>
+            </button>
+          </div>
+        `;
+      } else {
+        container.innerHTML = list.map((st, idx) => {
+          const displayImg = st.avatar || BLANK_AVATAR_SVG;
+          return `
+            <div class="store-card-clean" data-store-idx="${idx}">
+              <div class="store-card-clean-img">
+                <img src="${displayImg}" alt="${st.name}" />
+              </div>
+              <div class="store-card-clean-title">${st.name}</div>
+            </div>
+          `;
+        }).join("");
+
+        container.querySelectorAll(".store-card-clean").forEach(cardEl => {
+          cardEl.onclick = () => {
+            const idx = parseInt(cardEl.getAttribute("data-store-idx"), 10);
+            openSingleStorePage(idx, isMerch ? "merchant" : "store");
+          };
+        });
+      }
+
+      renderDirectoryUsedProducts();
     }
 
     function renderSingleStorePage() {
-      const st = getActiveStoreObj();
+      const list = activeProfileType === "merchant" ? (siteConfig.userMerchants || []) : (siteConfig.userStores || []);
+      const st = list[activeStoreIndex];
       if (!st) return;
 
       const isOwner = isCurrentUserOwnerOfEntity(st);
+      const avatarSrc = st.avatar || BLANK_AVATAR_SVG;
 
       document.getElementById("fbStoreCoverImg").src = st.cover || DEFAULT_COVER_SVG;
-      document.getElementById("fbStoreAvatarImg").src = st.avatar || BLANK_AVATAR_SVG;
+      document.getElementById("fbStoreAvatarImg").src = avatarSrc;
       document.getElementById("fbStoreNameTitle").textContent = st.name;
       document.getElementById("fbOwnerNameVal").textContent = st.ownerName || st.name;
-      document.getElementById("fbOwnerAddressVal").textContent = st.address || "سقارة - الجيزة";
-      document.getElementById("fbOwnerPhoneVal").textContent = st.phone || siteConfig.supportPhone;
+      document.getElementById("fbOwnerAddressVal").textContent = st.address || "سقارة - البدرشين - الجيزة";
+      document.getElementById("fbOwnerPhoneVal").textContent = st.phone || "غير محدد";
 
       document.getElementById("fbChangeCoverBtn").style.display = isOwner ? "inline-flex" : "none";
       document.getElementById("fbChangeAvatarBtn").style.display = isOwner ? "inline-flex" : "none";
       document.getElementById("ownerProfileControlsRow").style.display = isOwner ? "flex" : "none";
+      document.getElementById("singleProfileAddProdBtn").style.display = (isOwner && activeProfileType === "store") ? "inline-flex" : "none";
 
-      const acc = getActiveMerchantAccount();
-      const isOwnProfile = acc && (acc.email || "").toLowerCase() === (st.email || "").toLowerCase();
-      document.getElementById("profileSendMsgBtn").style.display = isOwnProfile ? "none" : "inline-flex";
+      const msgBtn = document.getElementById("profileSendMsgBtn");
+      msgBtn.textContent = isOwner ? "💬 الرسائل" : "💬 مراسلة";
 
       if (!isOwner) {
         toggleStoreOwnerEditBox(false);
         toggleStoreAddProductBox(false);
       }
 
-      populateCategorySelects();
-      renderStoreProductsGrid(st, isOwner);
-      renderCustomerActivityInProfile(st);
-    }
+      document.getElementById("singleProfileProductsWingTitle").textContent = "المنتجات";
 
-    function openChatWithCurrentProfile() {
-      const st = getActiveStoreObj();
-      if (!st) return;
-      const acc = getActiveMerchantAccount();
-      const partnerKey = (st.email || st.name || "").trim().toLowerCase();
-      if (!acc) {
-        openRegistrationModal({
-          title: "تسجيل الدخول للمراسلة",
-          subtitle: "يجب تسجيل الدخول أولاً لمراسلة " + st.name,
-          onSuccess: () => openDockedMessenger(partnerKey)
+      const prods = st.products || [];
+      const grid = document.getElementById("singleStoreProductsGrid");
+
+      if (!prods.length) {
+        grid.innerHTML = `<p style="grid-column:1/-1;text-align:center;color:#cbd5e1;font-size:15px;font-weight:800;">لا توجد منتجات مضافة بعد.</p>`;
+      } else {
+        grid.innerHTML = prods.map((p, pIdx) => `
+          <div class="product-card" data-pidx="${pIdx}">
+            <div class="product-img-wrap"><img src="${p.img}" alt="${p.title}" /></div>
+            <span class="condition-tag">${p.condition || "جديدة"}</span>
+            <div class="product-title">${p.title}</div>
+            <div class="stars-row">★★★★★</div>
+            <div class="price-box">
+              <span class="new-price gold-price">${p.price}</span>
+            </div>
+            <button class="add-cart-btn">أضف إلى السلة 🛒</button>
+            ${isOwner ? `
+              <div class="owner-prod-actions-row">
+                <button type="button" class="owner-edit-prod-btn">✏️ تعديل</button>
+                <button type="button" class="owner-del-prod-btn">🗑️ حذف</button>
+              </div>
+            ` : ""}
+          </div>
+        `).join("");
+
+        grid.querySelectorAll(".product-card").forEach(cardEl => {
+          const pIdx = parseInt(cardEl.getAttribute("data-pidx"), 10);
+          const item = prods[pIdx];
+          cardEl.onclick = () => openProductFullPage({
+            title: item.title,
+            condition: item.condition || "جديدة",
+            category: item.category || "الإلكترونيات",
+            specs: item.specs || "منتج متوفر - سقارة أونلاين",
+            sellerName: st.name,
+            sellerAvatar: avatarSrc,
+            sellerPhone: item.sellerPhone || st.phone || siteConfig.supportPhone,
+            sellerEmail: item.sellerEmail || st.email || "",
+            sellerAddress: item.sellerAddress || st.address || "سقارة - الجيزة",
+            price: item.price,
+            img: item.img
+          });
+          cardEl.querySelector(".add-cart-btn").onclick = (ev) => {
+            ev.stopPropagation();
+            addToCart(item.title, item.price, item.img, item.sellerEmail || st.email || "", st.name);
+          };
+
+          const editBtn = cardEl.querySelector(".owner-edit-prod-btn");
+          if (editBtn) {
+            editBtn.onclick = (ev) => {
+              ev.stopPropagation();
+              openEditStoreProductModal(pIdx);
+            };
+          }
+
+          const delBtn = cardEl.querySelector(".owner-del-prod-btn");
+          if (delBtn) {
+            delBtn.onclick = (ev) => {
+              ev.stopPropagation();
+              deleteStoreProduct(pIdx);
+            };
+          }
         });
-        return;
-      }
-      openDockedMessenger(partnerKey);
-    }
-
-    function renderCustomerActivityInProfile(st) {
-      const section = document.getElementById("profileCustomerActivitySection");
-      const grid = document.getElementById("singleProfileActivityGrid");
-      const acc = findAccountByEmail(st.email);
-      const isOwn = getActiveMerchantAccount() && (getActiveMerchantAccount().email || "").toLowerCase() === (st.email || "").toLowerCase();
-
-      if (!acc || !isOwn) {
-        section.style.display = "none";
-        return;
       }
 
-      const cartList = acc.cartProducts || [];
-      const orderList = acc.orderedProducts || [];
-      const combined = [
-        ...orderList.map(x => ({ ...x, badge: "طلب" })),
-        ...cartList.map(x => ({ ...x, badge: "في السلة" }))
+      const accOwner = findAccountByEmail(st.email || "");
+      const activitySection = document.getElementById("profileCustomerActivitySection");
+      const activityGrid = document.getElementById("singleProfileActivityGrid");
+      const combinedActivity = [
+        ...(accOwner && Array.isArray(accOwner.cartProducts) ? accOwner.cartProducts : []),
+        ...(accOwner && Array.isArray(accOwner.orderedProducts) ? accOwner.orderedProducts : [])
       ];
 
-      section.style.display = "block";
-      if (!combined.length) {
-        grid.innerHTML = `<p style="grid-column:1/-1;text-align:center;color:#cbd5e1;font-size:13.5px;font-weight:700;">لا توجد منتجات في السلة أو الطلبات بعد.</p>`;
-        return;
+      if (activitySection && activityGrid) {
+        if (combinedActivity.length > 0) {
+          activitySection.style.display = "block";
+          activityGrid.innerHTML = combinedActivity.slice(0, 8).map(act => `
+            <div class="product-card" style="cursor:default;">
+              <div class="product-img-wrap"><img src="${act.img || BLANK_AVATAR_SVG}" alt="${act.title}" /></div>
+              <span class="condition-tag">${act.sellerName || siteConfig.brandName}</span>
+              <div class="product-title">${act.title}</div>
+              <div class="price-box">
+                <span class="new-price gold-price">${act.price}</span>
+              </div>
+            </div>
+          `).join("");
+        } else {
+          activitySection.style.display = "none";
+        }
       }
+    }
 
-      grid.innerHTML = combined.map(item => `
-        <div class="product-card" style="cursor:default;">
-          <div class="product-img-wrap"><img src="${item.img}" alt="${item.title}" /></div>
-          <span class="condition-tag">${item.badge}</span>
-          <div class="product-title">${item.title}</div>
-          <div class="price-box">
-            <span class="new-price gold-price">${item.price}</span>
-            <span style="font-size:11.5px;color:#cbd5e1;font-weight:800;">العدد: ${item.qty || 1}</span>
-          </div>
+    function openEditStoreProductModal(pIdx) {
+      const list = activeProfileType === "merchant" ? (siteConfig.userMerchants || []) : (siteConfig.userStores || []);
+      const st = list[activeStoreIndex];
+      if (!st || !st.products || !st.products[pIdx]) return;
+      const item = st.products[pIdx];
+
+      openVisitorModal(`
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+          <h3 style="color:var(--gold-1);font-size:18px;font-weight:900;">تعديل المنتج</h3>
+          <button class="admin-btn-danger" onclick="closeModal('visitorModal')">✕</button>
         </div>
-      `).join("");
+        <label style="font-size:12px;color:#e2e8f0;font-weight:800;">اسم المنتج:</label>
+        <input id="editProdTitleInp" type="text" class="admin-field" value="${(item.title || "").replace(/"/g, "&quot;")}" />
+
+        <label style="font-size:12px;color:#e2e8f0;font-weight:800;">السعر:</label>
+        <input id="editProdPriceInp" type="text" class="admin-field" value="${(item.price || "").replace(/"/g, "&quot;")}" />
+
+        <label style="font-size:12px;color:#e2e8f0;font-weight:800;">حالة المنتج:</label>
+        <select id="editProdConditionInp" class="admin-field">
+          <option value="جديدة" ${(item.condition || "جديدة") === "جديدة" ? "selected" : ""}>جديدة</option>
+          <option value="مستعملة" ${(item.condition || "") === "مستعملة" ? "selected" : ""}>مستعملة</option>
+        </select>
+
+        <button class="admin-btn" style="width:100%;font-size:14.5px;" onclick="saveEditedStoreProduct(${pIdx})">حفظ التعديلات</button>
+      `);
+    }
+
+    function saveEditedStoreProduct(pIdx) {
+      const list = activeProfileType === "merchant" ? (siteConfig.userMerchants || []) : (siteConfig.userStores || []);
+      const st = list[activeStoreIndex];
+      if (!st || !st.products || !st.products[pIdx]) return;
+
+      const oldTitle = st.products[pIdx].title;
+      const newTitle = document.getElementById("editProdTitleInp").value.trim() || oldTitle;
+      const newPriceRaw = document.getElementById("editProdPriceInp").value.trim() || st.products[pIdx].price;
+      const newPrice = newPriceRaw.includes("ج.م") ? newPriceRaw : formatEgp(parsePriceNum(newPriceRaw));
+      const newCondition = document.getElementById("editProdConditionInp").value || "جديدة";
+
+      st.products[pIdx].title = newTitle;
+      st.products[pIdx].price = newPrice;
+      st.products[pIdx].condition = newCondition;
+
+      siteConfig.bestSellers.forEach(p => {
+        if (p.title === oldTitle) { p.title = newTitle; p.price = newPrice; p.condition = newCondition; }
+      });
+      siteConfig.dealProducts.forEach(p => {
+        if (p.title === oldTitle) { p.title = newTitle; p.newPrice = newPrice; p.condition = newCondition; }
+      });
+
+      persistConfig();
+      closeModal("visitorModal");
+      renderSingleStorePage();
+      showToast("تم تعديل المنتج بنجاح");
+    }
+
+    function deleteStoreProduct(pIdx) {
+      const list = activeProfileType === "merchant" ? (siteConfig.userMerchants || []) : (siteConfig.userStores || []);
+      const st = list[activeStoreIndex];
+      if (!st || !st.products || !st.products[pIdx]) return;
+      const deletedTitle = st.products[pIdx].title;
+
+      st.products.splice(pIdx, 1);
+      siteConfig.bestSellers = siteConfig.bestSellers.filter(p => p.title !== deletedTitle);
+      siteConfig.dealProducts = siteConfig.dealProducts.filter(p => p.title !== deletedTitle);
+
+      persistConfig();
+      renderSingleStorePage();
+      showToast("تم حذف المنتج");
     }
 
     function handleStoreCoverChange(e) {
-      const st = getActiveStoreObj();
-      if (!st || !isCurrentUserOwnerOfEntity(st)) return showToast("يمكن لصاحب الحساب فقط تغيير صورة الغلاف");
+      const list = activeProfileType === "merchant" ? (siteConfig.userMerchants || []) : (siteConfig.userStores || []);
+      const st = list[activeStoreIndex];
+      if (!st || !isCurrentUserOwnerOfEntity(st)) return showToast("متاح لصاحب الصفحة فقط");
       const file = e.target.files[0];
       if (!file) return;
-      readImageFileResized(file, 960, (dataUrl) => {
+      readImageFileResized(file, 950, (dataUrl) => {
         st.cover = dataUrl;
         const acc = getActiveMerchantAccount();
-        if (acc) acc.cover = dataUrl;
+        if (acc && isCurrentUserOwnerOfEntity(st)) acc.cover = dataUrl;
         persistConfig();
         renderSingleStorePage();
-        showToast("تم تحديث صورة الغلاف");
+        showToast("تم تحديث صورة الغلاف بنجاح");
       });
     }
 
     function handleStoreAvatarChange(e) {
-      const st = getActiveStoreObj();
-      if (!st || !isCurrentUserOwnerOfEntity(st)) return showToast("يمكن لصاحب الحساب فقط تغيير الصورة الشخصية");
+      const list = activeProfileType === "merchant" ? (siteConfig.userMerchants || []) : (siteConfig.userStores || []);
+      const st = list[activeStoreIndex];
+      if (!st || !isCurrentUserOwnerOfEntity(st)) return showToast("متاح لصاحب الصفحة فقط");
       const file = e.target.files[0];
       if (!file) return;
       readImageFileResized(file, 450, (dataUrl) => {
         st.avatar = dataUrl;
         const acc = getActiveMerchantAccount();
-        if (acc) acc.avatar = dataUrl;
+        if (acc && isCurrentUserOwnerOfEntity(st)) acc.avatar = dataUrl;
         persistConfig();
         renderSingleStorePage();
-        showToast("تم تحديث الصورة الشخصية");
+        showToast("تم تحديث الصورة الشخصية بنجاح");
       });
     }
 
-    function toggleStoreOwnerEditBox(forceOpen) {
-      const st = getActiveStoreObj();
-      if (!st || !isCurrentUserOwnerOfEntity(st)) return showToast("يمكن لصاحب الحساب فقط تعديل البيانات");
+    function toggleStoreOwnerEditBox(forceState) {
+      const list = activeProfileType === "merchant" ? (siteConfig.userMerchants || []) : (siteConfig.userStores || []);
+      const st = list[activeStoreIndex];
+      if (!st) return;
       const box = document.getElementById("storeOwnerEditBox");
-      const shouldOpen = typeof forceOpen === "boolean" ? forceOpen : !box.classList.contains("open");
+      const shouldOpen = typeof forceState === "boolean" ? forceState : !box.classList.contains("open");
       box.classList.toggle("open", shouldOpen);
+
       if (shouldOpen) {
         document.getElementById("editStNameInp").value = st.name || "";
         document.getElementById("editStOwnerInp").value = st.ownerName || "";
@@ -5490,34 +5634,32 @@
     }
 
     function saveStoreOwnerEdits() {
-      const st = getActiveStoreObj();
-      if (!st || !isCurrentUserOwnerOfEntity(st)) return showToast("يمكن لصاحب الحساب فقط حفظ التعديلات");
+      const list = activeProfileType === "merchant" ? (siteConfig.userMerchants || []) : (siteConfig.userStores || []);
+      const st = list[activeStoreIndex];
+      if (!st || !isCurrentUserOwnerOfEntity(st)) return showToast("متاح لصاحب الصفحة فقط");
 
-      const newName = document.getElementById("editStNameInp").value.trim();
-      const newOwner = document.getElementById("editStOwnerInp").value.trim();
-      const newAddress = document.getElementById("editStAddressInp").value.trim();
-      const newPhoneRaw = document.getElementById("editStPhoneInp").value.trim();
-      const newPass = document.getElementById("editStPassInp").value.trim();
+      const name = document.getElementById("editStNameInp").value.trim();
+      const ownerName = document.getElementById("editStOwnerInp").value.trim();
+      const address = document.getElementById("editStAddressInp").value.trim();
+      const phoneRaw = document.getElementById("editStPhoneInp").value.trim();
+      const pass = document.getElementById("editStPassInp").value.trim();
 
-      if (!newName) return showToast("اكتب الاسم أولاً");
-      if (!validateEgyptianMobile(newPhoneRaw)) return showToast("أدخل رقم موبايل مصري صحيح");
+      if (!name) return showToast("الاسم مطلوب");
+      if (!validateEgyptianMobile(phoneRaw)) return showToast("أدخل رقم موبايل مصري صحيح");
 
-      const cleanPhone = normalizeEgyptianPhone(newPhoneRaw);
-      st.name = newName;
-      if (newOwner) st.ownerName = newOwner;
-      if (newAddress) st.address = newAddress;
-      st.phone = cleanPhone;
-      if (newPass) st.password = newPass;
+      st.name = name;
+      st.ownerName = ownerName || name;
+      st.address = address;
+      st.phone = normalizeEgyptianPhone(phoneRaw);
+      if (pass) st.password = pass;
 
       const acc = getActiveMerchantAccount();
       if (acc) {
-        if (newOwner) {
-          acc.displayName = newOwner;
-          acc.ownerName = newOwner;
-        }
-        acc.address = st.address;
-        acc.phone = cleanPhone;
-        if (newPass) acc.password = newPass;
+        acc.displayName = ownerName || name;
+        acc.ownerName = ownerName || name;
+        acc.phone = st.phone;
+        acc.address = address;
+        if (pass) acc.password = pass;
       }
 
       toggleStoreOwnerEditBox(false);
@@ -5526,29 +5668,24 @@
       showToast("تم حفظ التعديلات بنجاح");
     }
 
-    function toggleStoreAddProductBox(forceOpen) {
-      const st = getActiveStoreObj();
-      if (!st || !isCurrentUserOwnerOfEntity(st)) return showToast("يمكن لصاحب الحساب فقط إضافة منتجات هنا");
+    function toggleStoreAddProductBox(forceState) {
       const box = document.getElementById("storeAddProductBox");
-      const shouldOpen = typeof forceOpen === "boolean" ? forceOpen : !box.classList.contains("open");
+      const shouldOpen = typeof forceState === "boolean" ? forceState : !box.classList.contains("open");
       box.classList.toggle("open", shouldOpen);
-      if (shouldOpen) {
-        pendingStoreProdImageDataUrl = "";
-        populateCategorySelects();
-      }
+      if (shouldOpen) populateCategorySelects();
     }
 
     function handleStoreNewProdGallery(e) {
       const file = e.target.files[0];
       if (!file) return;
-      readImageFileResized(file, 480, (dataUrl) => {
+      readImageFileResized(file, 450, (dataUrl) => {
         pendingStoreProdImageDataUrl = dataUrl;
       });
     }
 
     function addProductToCurrentStore() {
-      const st = getActiveStoreObj();
-      if (!st || !isCurrentUserOwnerOfEntity(st)) return showToast("يمكن لصاحب الحساب فقط إضافة منتجات هنا");
+      const st = (siteConfig.userStores || [])[activeStoreIndex];
+      if (!st || !isCurrentUserOwnerOfEntity(st)) return showToast("متاح لصاحب المحل فقط");
 
       const title = document.getElementById("stNewProdTitleInp").value.trim();
       if (!title) return showToast("اكتب اسم المنتج أولاً");
@@ -5559,7 +5696,7 @@
       const priceNum = (!isNaN(rawPrice) && rawPrice > 0) ? rawPrice : 500;
       const rawDiscount = document.getElementById("stNewProdDiscountInp").value.trim();
       const afterDiscountNum = parseFloat(document.getElementById("stNewProdAfterDiscountInp").value);
-      const img = pendingStoreProdImageDataUrl || st.avatar || BLANK_AVATAR_SVG;
+      const img = pendingStoreProdImageDataUrl || "https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&w=400&q=80";
 
       requestDisclaimerThenPublish(() => {
         const specs = `الحالة: ${condition} | القسم: ${category} | ${st.name}`;
@@ -5595,233 +5732,230 @@
           img
         });
 
+        pendingStoreProdImageDataUrl = "";
         document.getElementById("stNewProdTitleInp").value = "";
         document.getElementById("stNewProdPriceInp").value = "";
         document.getElementById("stNewProdDiscountInp").value = "";
         document.getElementById("stNewProdAfterDiscountInp").value = "";
-        pendingStoreProdImageDataUrl = "";
+        document.getElementById("stNewProdFileInp").value = "";
         toggleStoreAddProductBox(false);
+
         persistConfig();
         renderSingleStorePage();
-        showToast("تم نشر المنتج في الصفحة الرئيسية وحسابك");
+        showToast("تم نشر المنتج في المحل والصفحة الرئيسية");
       });
     }
 
-    function renderStoreProductsGrid(st, isOwner) {
-      const grid = document.getElementById("singleStoreProductsGrid");
-      const prods = st.products || [];
-      if (!prods.length) {
-        grid.innerHTML = `<p style="grid-column:1/-1;text-align:center;color:#cbd5e1;font-size:14.5px;font-weight:700;">لا توجد منتجات منشورة بعد.</p>`;
+    function handleLiveSearchInput() {
+      const q = document.getElementById("searchInput").value;
+      const fullInp = document.getElementById("fullPageSearchInp");
+      if (fullInp && fullInp.value !== q) fullInp.value = q;
+      if (document.getElementById("searchResultsFullPage").classList.contains("open")) {
+        renderSearchResultsPage(q);
+      }
+    }
+
+    function syncSearchFromFullPage(val) {
+      const mainInp = document.getElementById("searchInput");
+      if (mainInp) mainInp.value = val;
+      renderSearchResultsPage(val);
+    }
+
+    function openSearchResultsPage() {
+      const query = document.getElementById("searchInput").value.trim();
+      const st = { view: "search", query };
+      recordViewInHistory(st);
+      applyViewState(st, false);
+    }
+
+    function renderSearchResultsPage(queryRaw) {
+      const q = (queryRaw || "").trim().toLowerCase();
+      document.getElementById("searchPageWingTitle").textContent = q ? `نتائج البحث عن: "${queryRaw.trim()}"` : "كل المنتجات";
+      const allProds = getAllProductsCombined();
+
+      const matches = q
+        ? allProds.filter(p =>
+            (p.title || "").toLowerCase().includes(q) ||
+            (p.specs || "").toLowerCase().includes(q) ||
+            (p.category || "").toLowerCase().includes(q) ||
+            (p.condition || "").toLowerCase().includes(q) ||
+            (p.sellerName || "").toLowerCase().includes(q)
+          )
+        : allProds;
+
+      const summary = document.getElementById("searchResultsSummary");
+      const grid = document.getElementById("searchResultsProductsGrid");
+      summary.textContent = q ? `تم العثور على ${matches.length} منتج مطابق لبحثك` : `عرض جميع المنتجات (${matches.length} منتج)`;
+
+      if (!matches.length) {
+        grid.innerHTML = `<p style="grid-column:1/-1;text-align:center;color:var(--gold-1);font-size:16px;font-weight:800;">لا توجد منتجات مطابقة لبحثك.</p>`;
         return;
       }
 
-      grid.innerHTML = prods.map((p, idx) => `
-        <div class="product-card" data-sp-idx="${idx}">
-          <div class="product-img-wrap"><img src="${p.img || BLANK_AVATAR_SVG}" alt="${p.title}" /></div>
-          <span class="condition-tag">${p.condition || "جديدة"}</span>
-          <div class="product-title">${p.title}</div>
-          <div class="stars-row">★★★★★</div>
-          <div class="price-box">
-            <span class="new-price gold-price">${p.price}</span>
-          </div>
-          <button class="add-cart-btn">أضف إلى السلة 🛒</button>
-          ${isOwner ? `
-            <div class="owner-prod-actions-row" onclick="event.stopPropagation()">
-              <button type="button" class="owner-edit-prod-btn" onclick="openEditStoreProductModal(${idx})">✏️ تعديل</button>
-              <button type="button" class="owner-del-prod-btn" onclick="deleteStoreProduct(${idx})">🗑️ حذف</button>
+      grid.innerHTML = matches.map((p, idx) => {
+        const pr = p.newPrice || p.price;
+        return `
+          <div class="product-card" data-sr-idx="${idx}">
+            ${p.discount ? `<span class="discount-tag">${p.discount}</span>` : ""}
+            <div class="product-img-wrap"><img src="${p.img}" alt="${p.title}" /></div>
+            <span class="condition-tag">${p.condition || "جديدة"}</span>
+            <div class="product-title">${p.title}</div>
+            <div class="stars-row">★★★★★</div>
+            <div class="price-box">
+              ${p.oldPrice ? `<span class="old-price">${p.oldPrice}</span>` : ""}
+              <span class="new-price ${p.oldPrice ? "" : "gold-price"}">${pr}</span>
             </div>
-          ` : ""}
-        </div>
-      `).join("");
+            <button class="add-cart-btn">أضف إلى السلة 🛒</button>
+          </div>
+        `;
+      }).join("");
 
       grid.querySelectorAll(".product-card").forEach((cardEl, idx) => {
-        const prod = prods[idx];
+        const item = matches[idx];
+        const pr = item.newPrice || item.price;
         cardEl.onclick = () => openProductFullPage({
-          title: prod.title,
-          condition: prod.condition || "جديدة",
-          category: prod.category || "الإلكترونيات",
-          specs: prod.specs || `منتج معروض من ${st.name}`,
-          sellerName: st.name,
-          sellerAvatar: st.avatar || BLANK_AVATAR_SVG,
-          sellerPhone: st.phone || siteConfig.supportPhone,
-          sellerEmail: st.email || "",
-          sellerAddress: st.address || "سقارة - الجيزة",
-          price: prod.price,
-          img: prod.img || BLANK_AVATAR_SVG
+          title: item.title,
+          condition: item.condition || "جديدة",
+          category: item.category || "الإلكترونيات",
+          specs: item.specs || "منتج متوفر - سقارة أونلاين",
+          sellerName: item.sellerName || siteConfig.brandName,
+          sellerAvatar: resolveSellerAvatar(item),
+          sellerPhone: item.sellerPhone || siteConfig.supportPhone,
+          sellerEmail: item.sellerEmail || "",
+          sellerAddress: item.sellerAddress || "سقارة - الجيزة",
+          price: pr,
+          oldPrice: item.oldPrice || "",
+          discount: item.discount || "",
+          img: item.img
         });
         cardEl.querySelector(".add-cart-btn").onclick = (ev) => {
           ev.stopPropagation();
-          addToCart(prod.title, prod.price, prod.img || BLANK_AVATAR_SVG, st.email || "", st.name);
+          addToCart(item.title, pr, item.img, item.sellerEmail || "", item.sellerName || siteConfig.brandName);
         };
       });
     }
 
-    function openEditStoreProductModal(idx) {
-      const st = getActiveStoreObj();
-      if (!st || !isCurrentUserOwnerOfEntity(st) || !st.products[idx]) return;
-      const prod = st.products[idx];
-      openVisitorModal(`
-        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
-          <h3 style="color:var(--gold-1);font-size:18px;font-weight:900;">تعديل المنتج</h3>
-          <button class="admin-btn-danger" onclick="closeModal('visitorModal')">✕</button>
-        </div>
-        <label style="font-size:12px;color:#e2e8f0;font-weight:700;">اسم المنتج:</label>
-        <input id="editProdTitleInp" type="text" class="admin-field" value="${(prod.title || "").replace(/"/g, "&quot;")}" />
-        <label style="font-size:12px;color:#e2e8f0;font-weight:700;">السعر:</label>
-        <input id="editProdPriceInp" type="text" class="admin-field" value="${(prod.price || "").replace(/"/g, "&quot;")}" />
-        <button class="admin-btn" style="width:100%;" onclick="saveEditedStoreProduct(${idx})">حفظ تعديل المنتج</button>
-      `);
-    }
-
-    function saveEditedStoreProduct(idx) {
-      const st = getActiveStoreObj();
-      if (!st || !isCurrentUserOwnerOfEntity(st) || !st.products[idx]) return;
-      const oldTitle = st.products[idx].title;
-      const newTitle = document.getElementById("editProdTitleInp").value.trim();
-      const newPrice = document.getElementById("editProdPriceInp").value.trim();
-      if (!newTitle || !newPrice) return showToast("أدخل اسم المنتج والسعر");
-
-      st.products[idx].title = newTitle;
-      st.products[idx].price = newPrice;
-
-      siteConfig.bestSellers.forEach(p => { if (p.title === oldTitle) { p.title = newTitle; p.price = newPrice; } });
-      siteConfig.dealProducts.forEach(p => { if (p.title === oldTitle) { p.title = newTitle; p.newPrice = newPrice; } });
-
-      closeModal("visitorModal");
-      persistConfig();
-      renderSingleStorePage();
-      showToast("تم تعديل المنتج بنجاح");
-    }
-
-    function deleteStoreProduct(idx) {
-      const st = getActiveStoreObj();
-      if (!st || !isCurrentUserOwnerOfEntity(st) || !st.products[idx]) return;
-      const deletedTitle = st.products[idx].title;
-      st.products.splice(idx, 1);
-
-      siteConfig.bestSellers = siteConfig.bestSellers.filter(p => p.title !== deletedTitle);
-      siteConfig.dealProducts = siteConfig.dealProducts.filter(p => p.title !== deletedTitle);
-
-      persistConfig();
-      renderSingleStorePage();
-      showToast("تم حذف المنتج");
-    }
-
     function openAccountModal() {
-      closeHeaderCategoriesDropdown();
       const acc = getActiveMerchantAccount();
       if (!acc) {
         openRegistrationModal({
           title: "تسجيل الدخول أو إنشاء حساب",
-          subtitle: "أدخل اسم المستخدم، البريد الإلكتروني (جيميل فعلي)، رقم الموبايل المصري، وكلمة المرور.",
+          subtitle: "سجّل باسم المستخدم وجيميل فعلي ورقم موبايل مصري للمتابعة.",
           onSuccess: () => openAccountModal()
         });
         return;
       }
 
-      const storeObj = getExistingEntityForAccount(acc, "stores");
-      const merchObj = getExistingEntityForAccount(acc, "merchants");
+      const displayName = acc.displayName || acc.ownerName;
       const avatarSrc = resolveAccountAvatar(acc);
-      const userName = acc.displayName || acc.ownerName;
+      const hasAvatar = avatarSrc && avatarSrc !== BLANK_AVATAR_SVG;
+      const ownerStore = getExistingEntityForAccount(acc, "stores");
+      const cartList = Array.isArray(acc.cartProducts) ? acc.cartProducts : [];
+      const orderList = Array.isArray(acc.orderedProducts) ? acc.orderedProducts : [];
 
       openVisitorModal(`
-        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
-          <h3 style="color:var(--gold-1);font-size:19px;font-weight:900;">حسابي</h3>
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;">
+          <h3 style="color:var(--gold-1);font-size:20px;font-weight:900;">حسابي</h3>
           <button class="admin-btn-danger" onclick="closeModal('visitorModal')">✕</button>
         </div>
 
-        <div style="display:flex;align-items:center;gap:14px;background:rgba(229,184,75,0.1);border:1.5px solid rgba(229,184,75,0.45);border-radius:14px;padding:12px;margin-bottom:14px;">
-          <img src="${avatarSrc}" alt="${userName}" style="width:68px;height:68px;border-radius:50%;object-fit:cover;border:2.5px solid var(--gold-2);flex-shrink:0;" />
+        <div style="display:flex;align-items:center;gap:14px;background:rgba(229,184,75,0.08);border:1.5px solid rgba(229,184,75,0.45);border-radius:14px;padding:14px;margin-bottom:14px;">
+          ${hasAvatar ? `<img src="${avatarSrc}" alt="${displayName}" style="width:74px;height:74px;border-radius:50%;object-fit:cover;border:3px solid var(--gold-2);" />` : ""}
           <div>
-            <div style="font-size:18px;font-weight:900;color:var(--gold-1);">${userName}</div>
-            <div style="font-size:12.5px;color:#e6ecf8;font-weight:700;">✉️ ${acc.email}</div>
-            <div style="font-size:12.5px;color:#e6ecf8;font-weight:700;">📱 ${acc.phone}</div>
+            <div style="font-size:19px;font-weight:900;color:var(--gold-1);">${displayName}</div>
+            <div style="font-size:12.5px;font-weight:700;color:#e6ecf8;">✉️ الجيميل: ${acc.email}</div>
+            <div style="font-size:12.5px;font-weight:700;color:#e6ecf8;">📱 الموبايل: ${acc.phone}</div>
+            ${acc.address ? `<div style="font-size:12.5px;font-weight:700;color:#e6ecf8;">📍 العنوان: ${acc.address}</div>` : ""}
           </div>
         </div>
 
-        <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:10px;">
-          <button class="admin-btn" onclick="openMyStorePageFromAccount()">
-            ${storeObj ? "🏪 صفحة المحل الخاص بي" : "+ إنشاء محل في محلات سقارة"}
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px;">
+          <button class="admin-btn" style="font-size:13.5px;" onclick="openMyStorePageFromAccount()">
+            ${ownerStore ? "🏪 الدخول إلى محلي" : "+ إنشاء محل في محلات سقارة"}
           </button>
-          <button class="secondary-action-gold-btn" style="margin-top:0;" onclick="openMyMerchantFromAccount()">
-            ${merchObj ? "🤝 صفحة التاجر الخاصة بي" : "+ إضافة تاجر في تجار سقارة"}
+          <button class="admin-btn" style="font-size:13.5px;" onclick="closeModal('visitorModal'); openDockedMessenger();">
+            💬 الرسائل والمحادثات
           </button>
         </div>
 
-        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px;">
-          <button class="admin-btn" style="flex:1;" onclick="closeModal('visitorModal'); openDockedMessenger();">💬 فتح الرسائل</button>
-          <button class="admin-btn-danger" onclick="logoutCurrentUser()">تسجيل الخروج</button>
+        <div style="background:rgba(0,0,0,0.35);border:1px solid rgba(229,184,75,0.3);border-radius:12px;padding:12px;margin-bottom:12px;">
+          <h4 style="color:var(--gold-1);font-size:14px;font-weight:900;margin-bottom:8px;">🛒 المنتجات المضافة للسلة (${cartList.length})</h4>
+          ${cartList.length ? cartList.slice(0, 6).map(item => `
+            <div style="display:flex;justify-content:space-between;font-size:12.5px;padding:5px 0;border-bottom:1px solid rgba(255,255,255,0.06);">
+              <span>${item.title} × ${item.qty || 1}</span>
+              <strong style="color:var(--gold-1);">${item.price}</strong>
+            </div>
+          `).join("") : `<p style="font-size:12px;color:#cbd5e1;">لا توجد منتجات في السلة بعد.</p>`}
+        </div>
+
+        <div style="background:rgba(0,0,0,0.35);border:1px solid rgba(229,184,75,0.3);border-radius:12px;padding:12px;margin-bottom:14px;">
+          <h4 style="color:var(--gold-1);font-size:14px;font-weight:900;margin-bottom:8px;">📦 الطلبات المسجلة (${orderList.length})</h4>
+          ${orderList.length ? orderList.slice(0, 6).map(item => `
+            <div style="display:flex;justify-content:space-between;font-size:12.5px;padding:5px 0;border-bottom:1px solid rgba(255,255,255,0.06);">
+              <span>${item.title} × ${item.qty || 1}</span>
+              <strong style="color:#86efac;">${item.price}</strong>
+            </div>
+          `).join("") : `<p style="font-size:12px;color:#cbd5e1;">لا توجد طلبات مسجلة بعد.</p>`}
+        </div>
+
+        <div style="display:flex;gap:10px;">
+          <button class="admin-btn-danger" style="flex:1;" onclick="logoutMerchantAccount()">تسجيل الخروج</button>
+          <button class="admin-btn" onclick="closeModal('visitorModal')">إغلاق</button>
         </div>
       `);
     }
 
-    function openMyMerchantFromAccount() {
-      const acc = getActiveMerchantAccount();
-      if (!acc) return openAccountModal();
-      const merchObj = getExistingEntityForAccount(acc, "merchants");
-      if (!merchObj) {
-        closeModal("visitorModal");
-        switchToSaqqaraStoresPage("merchants");
-        setTimeout(() => toggleInlineCreateStoreForm(true), 80);
-        return;
-      }
-      closeModal("visitorModal");
-      const idx = (siteConfig.userMerchants || []).findIndex(item => item === merchObj);
-      if (idx >= 0) openSingleStorePage(idx, "merchant");
-    }
-
-    function openRegistrationModal({ title, subtitle, onSuccess }) {
-      pendingAfterLoginCallback = onSuccess || null;
+    function openRegistrationModal(options = {}) {
+      pendingAfterLoginCallback = typeof options.onSuccess === "function" ? options.onSuccess : null;
+      const modalTitle = options.title || "تسجيل الدخول أو إنشاء حساب";
+      const modalSubtitle = options.subtitle || "سجّل باسم المستخدم وجيميل فعلي ورقم موبايل مصري للمتابعة.";
       pendingAccountAvatarDataUrl = "";
-      clearLoginFieldErrors();
 
       openVisitorModal(`
-        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
-          <h3 style="color:var(--gold-1);font-size:19px;font-weight:900;">${title || "تسجيل الدخول"}</h3>
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+          <h3 style="color:var(--gold-1);font-size:19px;font-weight:900;">${modalTitle}</h3>
           <button class="admin-btn-danger" onclick="closeModal('visitorModal')">✕</button>
         </div>
-        <p style="font-size:12.5px;color:#cbd5e1;margin-bottom:10px;">${subtitle || ""}</p>
+        <p style="font-size:12.5px;color:#cbd5e1;margin-bottom:12px;">${modalSubtitle}</p>
 
-        <div id="existingAccountHint" style="display:none;background:rgba(30,184,84,0.14);border:1px solid #86efac;color:#bbf7d0;padding:7px 10px;border-radius:8px;font-size:12px;font-weight:800;margin-bottom:10px;"></div>
-
-        <label style="font-size:12px;color:#e2e8f0;font-weight:800;">اسم المستخدم (مطلوب):</label>
+        <label style="font-size:12px;color:#e2e8f0;font-weight:800;">اسم المستخدم *:</label>
         <input id="merchDisplayNameInp" type="text" class="admin-field" placeholder="اكتب اسم المستخدم..." oninput="clearLoginFieldErrors()" />
         <div id="errDisplayName" class="field-error-msg"></div>
 
-        <label style="font-size:12px;color:#e2e8f0;font-weight:800;">البريد الإلكتروني (جيميل فعلي @gmail.com - مطلوب):</label>
-        <input id="merchEmailInp" type="email" class="admin-field" placeholder="example@gmail.com" oninput="clearLoginFieldErrors(); handleLiveEmailLookup();" />
+        <label style="font-size:12px;color:#e2e8f0;font-weight:800;">البريد الإلكتروني (جيميل فعلي @gmail.com) *:</label>
+        <input id="merchEmailInp" type="email" class="admin-field" placeholder="example@gmail.com" oninput="clearLoginFieldErrors(); handleLiveEmailLookup()" />
         <div id="errEmail" class="field-error-msg"></div>
+        <div id="existingAccountHint" style="display:none;background:rgba(229,184,75,0.14);border:1px solid var(--gold-2);border-radius:8px;padding:7px 10px;font-size:12px;color:var(--gold-1);font-weight:800;margin-bottom:8px;"></div>
 
-        <label style="font-size:12px;color:#e2e8f0;font-weight:800;">رقم الموبايل المصري (010 / 011 / 012 / 015 - مطلوب):</label>
-        <input id="merchPhoneInp" type="text" class="admin-field" placeholder="مثال: 01012345678" oninput="clearLoginFieldErrors()" />
+        <label style="font-size:12px;color:#e2e8f0;font-weight:800;">رقم الموبايل المصري *:</label>
+        <input id="merchPhoneInp" type="text" class="admin-field" placeholder="01012345678" oninput="clearLoginFieldErrors()" />
         <div id="errPhone" class="field-error-msg"></div>
 
-        <label style="font-size:12px;color:#e2e8f0;font-weight:800;">كلمة المرور (مطلوبة):</label>
+        <label style="font-size:12px;color:#e2e8f0;font-weight:800;">كلمة المرور *:</label>
         <input id="merchPassInp" type="password" class="admin-field" placeholder="أدخل كلمة المرور..." oninput="clearLoginFieldErrors()" />
         <div id="errPass" class="field-error-msg"></div>
 
         <label style="font-size:12px;color:#e2e8f0;font-weight:800;">العنوان (اختياري):</label>
-        <input id="merchAddressInp" type="text" class="admin-field" placeholder="قرية سقارة - مركز البدرشين - الجيزة" />
+        <input id="merchAddressInp" type="text" class="admin-field" placeholder="سقارة - البدرشين - الجيزة" />
 
-        <label style="font-size:12px;color:#e2e8f0;font-weight:800;">صورة الحساب (من المعرض - اختياري):</label>
-        <input id="merchAvatarFileInp" type="file" accept="image/*" class="admin-field" onchange="handleAccountAvatarGallery(event)" />
-
+        <label style="font-size:12px;color:#e2e8f0;font-weight:800;">الصورة الشخصية (من المعرض - اختياري):</label>
+        <input id="merchAvatarFileInp" type="file" accept="image/*" class="admin-field" onchange="handleAccountAvatarSelect(event)" />
         <div style="display:flex;align-items:center;gap:10px;margin-bottom:12px;">
-          <img id="merchAvatarPreviewImg" src="${BLANK_AVATAR_SVG}" alt="معاينة الصورة" style="width:46px;height:46px;border-radius:50%;object-fit:cover;border:2px solid var(--gold-2);" />
-          <span style="font-size:12px;color:#cbd5e1;font-weight:700;">يمكنك اختيار صورة من المعرض</span>
+          <img id="merchAvatarPreviewImg" src="${BLANK_AVATAR_SVG}" alt="معاينة الصورة" style="width:52px;height:52px;border-radius:50%;object-fit:cover;border:2px solid var(--gold-2);" />
+          <span style="font-size:11.5px;color:#cbd5e1;">اختياري: صورة شخصية واضحة</span>
         </div>
 
-        <button class="admin-btn" style="width:100%;font-size:15px;" onclick="submitMerchantRegistration()">دخول وحفظ الحساب</button>
+        <button class="admin-btn" style="width:100%;font-size:15px;" onclick="submitMerchantRegistration()">دخول / حفظ الحساب</button>
       `);
     }
 
-    function handleAccountAvatarGallery(e) {
+    function handleAccountAvatarSelect(e) {
       const file = e.target.files[0];
       if (!file) return;
-      readImageFileResized(file, 450, (dataUrl) => {
+      readImageFileResized(file, 400, (dataUrl) => {
         pendingAccountAvatarDataUrl = dataUrl;
-        const imgEl = document.getElementById("merchAvatarPreviewImg");
-        if (imgEl) imgEl.src = dataUrl;
+        const img = document.getElementById("merchAvatarPreviewImg");
+        if (img) img.src = dataUrl;
       });
     }
 
@@ -5832,35 +5966,31 @@
       const email = document.getElementById("merchEmailInp").value.trim().toLowerCase();
       const phoneRaw = document.getElementById("merchPhoneInp").value.trim();
       const password = document.getElementById("merchPassInp").value.trim();
-      const address = (document.getElementById("merchAddressInp").value || "").trim() || "قرية سقارة - مركز البدرشين - الجيزة";
+      const address = document.getElementById("merchAddressInp").value.trim() || "سقارة - البدرشين - الجيزة";
 
-      if (!displayName) {
-        return markFieldError("merchDisplayNameInp", "errDisplayName", "يرجى إدخال اسم المستخدم أولاً");
-      }
+      if (!displayName) return markFieldError("merchDisplayNameInp", "errDisplayName", "اكتب اسم المستخدم أولاً");
       if (!validateGmailAddress(email)) {
-        return markFieldError("merchEmailInp", "errEmail", "يجب إدخال بريد إلكتروني جيميل فعلي ينتهي بـ @gmail.com");
+        return markFieldError("merchEmailInp", "errEmail", "أدخل بريد جيميل فعلي صحيح مثل name@gmail.com");
       }
       if (!validateEgyptianMobile(phoneRaw)) {
-        return markFieldError("merchPhoneInp", "errPhone", "يجب إدخال رقم موبايل مصري صحيح (11 رقماً يبدأ بـ 010 أو 011 أو 012 أو 015)");
+        return markFieldError("merchPhoneInp", "errPhone", "أدخل رقم موبايل مصري صحيح (010 / 011 / 012 / 015)");
       }
-      if (!password) {
-        return markFieldError("merchPassInp", "errPass", "يرجى إدخال كلمة المرور");
-      }
+      if (!password) return markFieldError("merchPassInp", "errPass", "أدخل كلمة المرور أولاً");
 
       const cleanPhone = normalizeEgyptianPhone(phoneRaw);
-      let acc = findAccountByEmail(email);
+      let existing = findAccountByEmail(email);
 
-      if (acc) {
-        if (acc.password && acc.password !== password) {
-          return markFieldError("merchPassInp", "errPass", "كلمة المرور غير صحيحة لهذا الجيميل المسجل");
+      if (existing) {
+        if (existing.password && existing.password !== password) {
+          return markFieldError("merchPassInp", "errPass", "كلمة المرور غير صحيحة لهذا الجيميل");
         }
-        acc.displayName = displayName;
-        acc.ownerName = displayName;
-        acc.phone = cleanPhone;
-        acc.address = address;
-        if (pendingAccountAvatarDataUrl) acc.avatar = pendingAccountAvatarDataUrl;
+        existing.displayName = displayName;
+        existing.ownerName = displayName;
+        existing.phone = cleanPhone;
+        existing.address = address;
+        if (pendingAccountAvatarDataUrl) existing.avatar = pendingAccountAvatarDataUrl;
       } else {
-        acc = {
+        existing = {
           id: "acc_" + Date.now(),
           email,
           password,
@@ -5876,398 +6006,56 @@
           orderedProducts: []
         };
         if (!Array.isArray(siteConfig.merchantAccounts)) siteConfig.merchantAccounts = [];
-        siteConfig.merchantAccounts.unshift(acc);
+        siteConfig.merchantAccounts.push(existing);
       }
 
       siteConfig.activeMerchantEmail = email;
-      const nextCallback = pendingAfterLoginCallback;
-      pendingAfterLoginCallback = null;
-
-      closeModal("visitorModal");
+      pendingAccountAvatarDataUrl = "";
       persistConfig();
-      showToast("مرحباً " + displayName + "، تم تسجيل الدخول");
+      closeModal("visitorModal");
+      showToast("مرحباً بك " + displayName);
 
-      if (typeof nextCallback === "function") {
-        nextCallback(acc);
-      }
+      const cb = pendingAfterLoginCallback;
+      pendingAfterLoginCallback = null;
+      if (typeof cb === "function") setTimeout(() => cb(existing), 40);
     }
 
-    function logoutCurrentUser() {
+    function logoutMerchantAccount() {
       siteConfig.activeMerchantEmail = "";
-      activeChatPartnerEmail = "";
       closeFbDockMessenger();
-      try {
-        localStorage.removeItem(SESSION_EMAIL_KEY);
-        sessionStorage.removeItem(SESSION_EMAIL_KEY);
-      } catch (e) {}
-      closeModal("visitorModal");
       persistConfig();
+      closeModal("visitorModal");
       showToast("تم تسجيل الخروج");
     }
 
-    function renderSite() {
-      ensureHeaderAndMessagesAlwaysVisible();
-      const brand = siteConfig.brandName || "سقارة أونلاين";
-      const sub = siteConfig.subtitle || "كل ما تحتاجه .. في مكان واحد";
-      const disc = siteConfig.discountPercent || "70%";
-
-      document.title = brand + " - " + sub;
-      document.getElementById("headerLogoBrandText").textContent = brand;
-      document.getElementById("heroBrandTitle").textContent = brand;
-      document.getElementById("heroSubtitle").textContent = sub;
-      document.getElementById("heroDiscountVal").textContent = disc;
-      document.getElementById("dealsDiscountVal").textContent = disc;
-      document.getElementById("mascotBagText").innerHTML = brand.replace(" ", "<br/>");
-      document.getElementById("footerLogoText").textContent = brand;
-      document.getElementById("footerPhoneVal").textContent = siteConfig.supportPhone;
-      document.getElementById("footerEmailVal").textContent = siteConfig.supportEmail;
-      document.getElementById("footerHoursVal").textContent = siteConfig.supportHours;
-      document.getElementById("copyrightText").textContent = `© 2025 ${brand} - جميع الحقوق محفوظة -`;
-
-      const activeAcc = getActiveMerchantAccount();
-      const navVisualEl = document.getElementById("accountNavVisual");
-      if (navVisualEl) {
-        if (activeAcc) {
-          const av = resolveAccountAvatar(activeAcc);
-          if (av && av !== BLANK_AVATAR_SVG) {
-            navVisualEl.innerHTML = `<img src="${av}" alt="${activeAcc.displayName}" class="account-nav-avatar" />`;
-          } else {
-            navVisualEl.innerHTML = `
-              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <circle cx="12" cy="8" r="4"></circle>
-                <path d="M4 20c1.8-4 14.2-4 16 0"></path>
-              </svg>
-            `;
-          }
-        } else {
-          navVisualEl.innerHTML = `
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <circle cx="12" cy="8" r="4"></circle>
-              <path d="M4 20c1.8-4 14.2-4 16 0"></path>
-            </svg>
-          `;
-        }
-      }
-
-      document.getElementById("navSearchWrap").style.display = siteConfig.showSearch ? "flex" : "none";
-      document.getElementById("navActionsWrap").style.display = siteConfig.showCart ? "flex" : "none";
-
-      renderNavLinks();
-      renderHeroSlide();
-      renderCategories();
-      renderDeals();
-      renderBestSellers();
-      renderUsedItemsSection();
-      renderCommunityStats();
-      updateUnreadMessagesBadge();
-      if (isDockOpen && activeAcc) {
-        renderDockedMessengerContent();
-      }
-    }
-
-    function renderNavLinks() {
-      const container = document.getElementById("navLinksContainer");
-      const currentView = pageHistoryStack[pageHistoryStack.length - 1]?.view || "home";
-      const safeLinks = sanitizeNavLinks(siteConfig.navLinks);
-
-      container.innerHTML = safeLinks.map(item => {
-        if (!item.visible) return "";
-        if (item.href === "#stores") {
-          const isActive = (currentView === "stores" && activeDirectoryType === "stores") || (currentView === "storeProfile" && activeProfileType === "store");
-          return `<button type="button" class="nav-link ${isActive ? "active" : ""}" onclick="switchToSaqqaraStoresPage('stores')">${item.label}</button>`;
-        }
-        if (item.href === "#merchants") {
-          const isActive = (currentView === "stores" && activeDirectoryType === "merchants") || (currentView === "storeProfile" && activeProfileType === "merchant");
-          return `<button type="button" class="nav-link ${isActive ? "active" : ""}" onclick="switchToSaqqaraStoresPage('merchants')">${item.label}</button>`;
-        }
-        if (item.isCategoriesDropdown || item.href === "#categories") {
-          return `<button type="button" class="nav-link cat-dropdown-trigger" onclick="toggleHeaderCategoriesDropdown(event)">${item.label} ▾</button>`;
-        }
-        const isHomeActive = currentView === "home";
-        return `<button type="button" class="nav-link ${isHomeActive ? "active" : ""}" onclick="navigateToHomeTop()">${item.label}</button>`;
-      }).join("");
-    }
-
-    function renderHeroSlide() {
-      const slides = getActiveHeroSlides();
-      if (currentSlide >= slides.length) currentSlide = 0;
-      if (currentSlide < 0) currentSlide = slides.length - 1;
-      const s = slides[currentSlide];
-
-      document.getElementById("heroBrandTitle").textContent = s.title || siteConfig.brandName;
-      document.getElementById("heroSubtitle").textContent = s.sub || siteConfig.subtitle;
-      document.getElementById("heroDiscountVal").textContent = s.disc || siteConfig.discountPercent;
-
-      const bgImg = document.getElementById("heroCustomBgImg");
-      if (s.img) {
-        bgImg.src = s.img;
-        bgImg.classList.add("active");
-      } else {
-        bgImg.src = "";
-        bgImg.classList.remove("active");
-      }
-
-      document.getElementById("heroDots").innerHTML = slides.map((_, i) =>
-        `<span class="hero-dot ${i === currentSlide ? "active" : ""}" onclick="setHeroSlide(${i})"></span>`
-      ).join("");
-    }
-
-    function setHeroSlide(idx) {
-      currentSlide = idx;
-      renderHeroSlide();
-      restartHeroAutoSlide();
-    }
-
-    function cycleHeroSlide(delta) {
-      const slides = getActiveHeroSlides();
-      currentSlide = (currentSlide + delta + slides.length) % slides.length;
-      renderHeroSlide();
-      restartHeroAutoSlide();
-    }
-
-    function restartHeroAutoSlide() {
-      if (heroAutoTimer) clearInterval(heroAutoTimer);
-      const sec = Math.max(2, Number(siteConfig.heroAutoSlideSec) || 20);
-      heroAutoTimer = setInterval(() => {
-        const slides = getActiveHeroSlides();
-        if (slides.length > 1) {
-          currentSlide = (currentSlide + 1) % slides.length;
-          renderHeroSlide();
-        }
-      }, sec * 1000);
-    }
-
-    let heroPointerStartX = 0;
-    let heroPointerDragging = false;
-
-    function initHeroSwipe() {
-      const heroEl = document.getElementById("hero");
-      heroEl.addEventListener("pointerdown", (e) => {
-        if (e.target.closest("button") || e.target.closest(".discount-ribbon-hero")) return;
-        heroPointerStartX = e.clientX;
-        heroPointerDragging = true;
-      });
-      heroEl.addEventListener("pointerup", (e) => {
-        if (!heroPointerDragging) return;
-        heroPointerDragging = false;
-        const dx = e.clientX - heroPointerStartX;
-        if (Math.abs(dx) > 40) {
-          cycleHeroSlide(dx < 0 ? 1 : -1);
-        }
-      });
-      heroEl.addEventListener("pointercancel", () => { heroPointerDragging = false; });
-    }
-
-    function renderCategories() {
-      const grid = document.getElementById("categoriesGrid");
-      const cats = siteConfig.categories && siteConfig.categories.length ? siteConfig.categories : EIGHTEEN_CATEGORIES;
-      document.getElementById("categoriesHeading").textContent = `أقسام المتجر (${cats.length} قسماً)`;
-      grid.innerHTML = cats.map((cat, idx) => `
-        <div class="category-card" data-cat-idx="${idx}">
-          <div class="category-img-box"><img src="${cat.img}" alt="${cat.name}" /></div>
-          <div class="category-name">${cat.name}</div>
-          <span class="category-cta">تصفح &laquo;</span>
-        </div>
-      `).join("");
-
-      grid.querySelectorAll(".category-card").forEach(cardEl => {
-        const idx = parseInt(cardEl.getAttribute("data-cat-idx"), 10);
-        const cat = cats[idx];
-        cardEl.onclick = () => openCategoryFullPage(cat.name);
-      });
-    }
-
-    function renderDeals() {
-      const grid = document.getElementById("dealsProductsGrid");
-      grid.innerHTML = siteConfig.dealProducts.map((p, idx) => `
-        <div class="product-card" data-deal-idx="${idx}">
-          <span class="discount-tag">${p.discount}</span>
-          <div class="product-img-wrap"><img src="${p.img}" alt="${p.title}" /></div>
-          <span class="condition-tag">${p.condition || "جديدة"}</span>
-          <div class="product-title">${p.title}</div>
-          <div class="stars-row">★★★★★</div>
-          <div class="price-box">
-            <span class="old-price">${p.oldPrice}</span>
-            <span class="new-price">${p.newPrice}</span>
-          </div>
-          <button class="add-cart-btn">أضف إلى السلة 🛒</button>
-        </div>
-      `).join("");
-
-      grid.querySelectorAll(".product-card").forEach((cardEl, idx) => {
-        const p = siteConfig.dealProducts[idx];
-        cardEl.onclick = () => openProductFullPage({
-          title: p.title,
-          condition: p.condition || "جديدة",
-          category: p.category || "الإلكترونيات",
-          specs: p.specs || "عرض خاص - سقارة أونلاين",
-          sellerName: p.sellerName || siteConfig.brandName,
-          sellerAvatar: resolveSellerAvatar(p),
-          sellerPhone: p.sellerPhone || siteConfig.supportPhone,
-          sellerEmail: p.sellerEmail || "",
-          sellerAddress: p.sellerAddress || "سقارة - الجيزة",
-          price: p.newPrice,
-          oldPrice: p.oldPrice,
-          discount: p.discount,
-          img: p.img
-        });
-        cardEl.querySelector(".add-cart-btn").onclick = (ev) => {
-          ev.stopPropagation();
-          addToCart(p.title, p.newPrice, p.img, p.sellerEmail || "", p.sellerName || siteConfig.brandName);
-        };
-      });
-    }
-
-    function renderBestSellers() {
-      const grid = document.getElementById("bestsellersGrid");
-      grid.innerHTML = siteConfig.bestSellers.map((p, idx) => `
-        <div class="product-card" data-best-idx="${idx}">
-          <div class="product-img-wrap"><img src="${p.img}" alt="${p.title}" /></div>
-          <span class="condition-tag">${p.condition || "جديدة"}</span>
-          <div class="product-title">${p.title}</div>
-          <div class="stars-row">★★★★★ <span class="rating-val">${p.rating || "4.9"}</span></div>
-          <div class="price-box">
-            <span class="new-price gold-price">${p.price}</span>
-          </div>
-          <button class="add-cart-btn">أضف إلى السلة 🛒</button>
-        </div>
-      `).join("");
-
-      grid.querySelectorAll(".product-card").forEach((cardEl, idx) => {
-        const p = siteConfig.bestSellers[idx];
-        cardEl.onclick = () => openProductFullPage({
-          title: p.title,
-          condition: p.condition || "جديدة",
-          category: p.category || "الإلكترونيات",
-          specs: p.specs || "الأكثر مبيعاً - سقارة أونلاين",
-          sellerName: p.sellerName || siteConfig.brandName,
-          sellerAvatar: resolveSellerAvatar(p),
-          sellerPhone: p.sellerPhone || siteConfig.supportPhone,
-          sellerEmail: p.sellerEmail || "",
-          sellerAddress: p.sellerAddress || "سقارة - الجيزة",
-          price: p.price,
-          img: p.img
-        });
-        cardEl.querySelector(".add-cart-btn").onclick = (ev) => {
-          ev.stopPropagation();
-          addToCart(p.title, p.price, p.img, p.sellerEmail || "", p.sellerName || siteConfig.brandName);
-        };
-      });
-    }
-
-    function renderUsedItemsSection() {
-      const grid = document.getElementById("usedProductsGrid");
-      if (!grid) return;
-      const all = getAllProductsCombined();
-      const usedList = all.filter(p => (p.condition || "") === "مستعملة" || (p.category || "") === "المستعمل");
-
-      if (!usedList.length) {
-        grid.innerHTML = `<p style="color:#cbd5e1;font-size:13.5px;font-weight:700;padding:10px;">لا توجد منتجات مستعملة معروضة حالياً.</p>`;
-        return;
-      }
-
-      grid.innerHTML = usedList.map((p, idx) => {
-        const pr = p.newPrice || p.price;
-        return `
-          <div class="product-card" data-used-idx="${idx}">
-            ${p.discount ? `<span class="discount-tag">${p.discount}</span>` : ""}
-            <div class="product-img-wrap"><img src="${p.img}" alt="${p.title}" /></div>
-            <span class="condition-tag">مستعملة</span>
-            <div class="product-title">${p.title}</div>
-            <div class="stars-row">★★★★★</div>
-            <div class="price-box">
-              ${p.oldPrice ? `<span class="old-price">${p.oldPrice}</span>` : ""}
-              <span class="new-price gold-price">${pr}</span>
-            </div>
-            <button class="add-cart-btn">أضف إلى السلة 🛒</button>
-          </div>
-        `;
-      }).join("");
-
-      grid.querySelectorAll(".product-card").forEach((cardEl, idx) => {
-        const p = usedList[idx];
-        const pr = p.newPrice || p.price;
-        cardEl.onclick = () => openProductFullPage({
-          title: p.title,
-          condition: "مستعملة",
-          category: p.category || "المستعمل",
-          specs: p.specs || "منتج مستعمل - سقارة أونلاين",
-          sellerName: p.sellerName || siteConfig.brandName,
-          sellerAvatar: resolveSellerAvatar(p),
-          sellerPhone: p.sellerPhone || siteConfig.supportPhone,
-          sellerEmail: p.sellerEmail || "",
-          sellerAddress: p.sellerAddress || "سقارة - الجيزة",
-          price: pr,
-          oldPrice: p.oldPrice || "",
-          discount: p.discount || "",
-          img: p.img
-        });
-        cardEl.querySelector(".add-cart-btn").onclick = (ev) => {
-          ev.stopPropagation();
-          addToCart(p.title, pr, p.img, p.sellerEmail || "", p.sellerName || siteConfig.brandName);
-        };
-      });
-    }
-
-    function renderCommunityStats() {
-      const registeredCount = (siteConfig.merchantAccounts || []).length;
-      const salesCount = (siteConfig.salesRecords || []).length;
-      const visitorsCount = Math.max(Number(siteConfig.visitorsCount || 0), getLocalVisitorsCount());
-
-      document.getElementById("statMembersNum").textContent = registeredCount.toLocaleString();
-      document.getElementById("statSalesNum").textContent = salesCount.toLocaleString();
-      document.getElementById("statVisitorsNum").textContent = visitorsCount.toLocaleString();
-    }
-
-    let countdownSeconds = 2 * 3600 + 47 * 60 + 36;
-    setInterval(() => {
-      if (countdownSeconds > 0) countdownSeconds--;
-      const hrs = Math.floor(countdownSeconds / 3600);
-      const mins = Math.floor((countdownSeconds % 3600) / 60);
-      const secs = countdownSeconds % 60;
-      document.getElementById("hrVal").textContent = String(hrs).padStart(2, "0");
-      document.getElementById("minVal").textContent = String(mins).padStart(2, "0");
-      document.getElementById("secVal").textContent = String(secs).padStart(2, "0");
-    }, 1000);
-
-    function openVisitorModal(innerHtml) {
-      document.getElementById("visitorModalBox").innerHTML = innerHtml;
-      document.getElementById("visitorModal").classList.add("open");
-    }
-    function closeModal(id) { document.getElementById(id).classList.remove("open"); }
-
     function openCartModal() {
       if (!cartItems.length) {
-        return openVisitorModal(`
+        openVisitorModal(`
           <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
             <h3 style="color:var(--gold-1);font-size:19px;font-weight:900;">سلة التسوق</h3>
             <button class="admin-btn-danger" onclick="closeModal('visitorModal')">✕</button>
           </div>
-          <p style="color:#cbd5e1;font-size:14px;font-weight:700;text-align:center;padding:18px 0;">سلة التسوق فارغة حالياً.</p>
+          <p style="font-size:14px;color:#e6ecf8;margin-bottom:14px;">سلة التسوق فارغة حالياً.</p>
+          <button class="admin-btn" onclick="closeModal('visitorModal')">متابعة التسوق</button>
         `);
+        return;
       }
 
-      let total = 0;
-      const rowsHtml = cartItems.map((item, idx) => {
-        const sub = item.unitPrice * item.qty;
-        total += sub;
-        return `
-          <div class="admin-list-item">
-            <div style="display:flex;align-items:center;gap:10px;">
-              <img src="${item.img}" alt="${item.title}" style="width:42px;height:42px;object-fit:contain;background:#fff;border-radius:6px;padding:2px;" />
-              <div>
-                <div>${item.title}</div>
-                <div style="font-size:12px;color:var(--gold-1);">${item.priceStr} × ${item.qty}</div>
-              </div>
-            </div>
-            <div style="display:flex;gap:5px;">
-              <button class="admin-btn" onclick="changeCartQty(${idx}, 1)">+</button>
-              <button class="admin-btn" onclick="changeCartQty(${idx}, -1)">-</button>
-              <button class="admin-btn-danger" onclick="removeCartItem(${idx})">حذف</button>
-            </div>
+      const rowsHtml = cartItems.map((item, idx) => `
+        <div class="admin-list-item">
+          <div>
+            <strong>${item.title}</strong><br/>
+            <span style="color:var(--gold-1);">${item.priceStr} × ${item.qty} = ${formatEgp(item.unitPrice * item.qty)}</span>
           </div>
-        `;
-      }).join("");
+          <div style="display:flex;gap:6px;">
+            <button class="admin-btn" onclick="changeCartQty(${idx}, 1)">+</button>
+            <button class="admin-btn" onclick="changeCartQty(${idx}, -1)">-</button>
+            <button class="admin-btn-danger" onclick="removeCartItem(${idx})">حذف</button>
+          </div>
+        </div>
+      `).join("");
+
+      const totalAmount = cartItems.reduce((sum, i) => sum + (i.unitPrice * i.qty), 0);
 
       openVisitorModal(`
         <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
@@ -6275,8 +6063,8 @@
           <button class="admin-btn-danger" onclick="closeModal('visitorModal')">✕</button>
         </div>
         ${rowsHtml}
-        <div style="font-size:16px;font-weight:900;color:var(--gold-1);margin:12px 0;">الإجمالي: ${total.toLocaleString()} ج.م</div>
-        <button class="admin-btn" style="width:100%;font-size:15px;" onclick="submitOrderFromCart(${total})">تأكيد الطلب</button>
+        <div style="margin:12px 0;font-size:16px;font-weight:900;color:var(--gold-1);">الإجمالي: ${formatEgp(totalAmount)}</div>
+        <button class="admin-btn" style="width:100%;font-size:15px;" onclick="checkoutCart()">إتمام الطلب</button>
       `);
     }
 
@@ -6294,28 +6082,27 @@
       openCartModal();
     }
 
-    function submitOrderFromCart(total) {
-      if (!Array.isArray(siteConfig.salesRecords)) siteConfig.salesRecords = [];
-      siteConfig.salesRecords.push({ id: "ord_" + Date.now(), total, itemsCount: cartItems.length, dateStr: "الآن" });
-      cartItems.forEach(item => recordCustomerCartAndOrder(item, true));
+    function checkoutCart() {
+      const totalAmount = cartItems.reduce((sum, i) => sum + (i.unitPrice * i.qty), 0);
+      const summaryText = cartItems.map(i => `${i.title} (${i.qty})`).join(" - ");
+
+      cartItems.forEach(item => {
+        recordCustomerCartAndOrder(item, true);
+      });
+
+      siteConfig.salesRecords.unshift({
+        id: "ord_" + Date.now(),
+        items: summaryText,
+        total: totalAmount,
+        status: "جديد",
+        dateStr: "الآن"
+      });
+
       cartItems = [];
       updateCartBadge();
       persistConfig();
       closeModal("visitorModal");
-      showToast("تم تسجيل طلبك بنجاح");
-    }
-
-    function openSupportModal() {
-      openVisitorModal(`
-        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
-          <h3 style="color:var(--gold-1);font-size:19px;font-weight:900;">خدمة العملاء</h3>
-          <button class="admin-btn-danger" onclick="closeModal('visitorModal')">✕</button>
-        </div>
-        <p style="font-size:14px;font-weight:700;margin-bottom:8px;">📞 الهاتف: <strong style="color:var(--gold-1);">${siteConfig.supportPhone}</strong></p>
-        <p style="font-size:14px;font-weight:700;margin-bottom:8px;">✉️ البريد: <strong style="color:var(--gold-1);">${siteConfig.supportEmail}</strong></p>
-        <p style="font-size:14px;font-weight:700;margin-bottom:12px;">🌙 المواعيد: <strong style="color:var(--gold-1);">${siteConfig.supportHours}</strong></p>
-        <button class="admin-btn" style="width:100%;" onclick="closeModal('visitorModal'); openContactAdminModal();">✉️ إرسال رسالة للإدارة</button>
-      `);
+      showToast("تم تسجيل الطلب بنجاح");
     }
 
     function openInfoModal(title, desc) {
@@ -6324,20 +6111,42 @@
           <h3 style="color:var(--gold-1);font-size:19px;font-weight:900;">${title}</h3>
           <button class="admin-btn-danger" onclick="closeModal('visitorModal')">✕</button>
         </div>
-        <p style="font-size:14px;line-height:1.7;color:#e8edf7;">${desc}</p>
+        <p style="font-size:14px;color:#e6ecf8;line-height:1.7;margin-bottom:14px;">${desc}</p>
+        <button class="admin-btn" onclick="closeModal('visitorModal')">حسناً</button>
       `);
+    }
+
+    function openSupportModal() {
+      openVisitorModal(`
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+          <h3 style="color:var(--gold-1);font-size:19px;font-weight:900;">خدمة العملاء</h3>
+          <button class="admin-btn-danger" onclick="closeModal('visitorModal')">✕</button>
+        </div>
+        <p style="font-size:14px;color:#fff;margin-bottom:6px;">📞 الخط الساخن: <strong>${siteConfig.supportPhone}</strong></p>
+        <p style="font-size:14px;color:#fff;margin-bottom:6px;">✉️ البريد الإلكتروني: <strong>${siteConfig.supportEmail}</strong></p>
+        <p style="font-size:14px;color:#fff;margin-bottom:14px;">🌙 ساعات العمل: <strong>${siteConfig.supportHours}</strong></p>
+        <button class="admin-btn" onclick="closeModal('visitorModal')">إغلاق</button>
+      `);
+    }
+
+    function openVisitorModal(htmlContent) {
+      document.getElementById("visitorModalBox").innerHTML = htmlContent;
+      document.getElementById("visitorModal").classList.add("open");
+    }
+
+    function closeModal(id) {
+      document.getElementById(id).classList.remove("open");
     }
 
     function openAdminLoginModal() {
       document.getElementById("adminPassInput").value = "";
       document.getElementById("adminLoginModal").classList.add("open");
-      setTimeout(() => document.getElementById("adminPassInput").focus(), 60);
+      setTimeout(() => document.getElementById("adminPassInput").focus(), 80);
     }
 
     function verifyAdminLogin() {
-      const entered = document.getElementById("adminPassInput").value.trim();
-      const expected = (siteConfig.adminPassword || "1234").trim();
-      if (entered === expected) {
+      const val = document.getElementById("adminPassInput").value.trim();
+      if (val === (siteConfig.adminPassword || "1234")) {
         closeModal("adminLoginModal");
         openAdminDashboard();
       } else {
@@ -6352,94 +6161,98 @@
 
     function switchAdminTab(tab) {
       ["catalog", "demand", "complaints", "messages", "general", "accounts"].forEach(t => {
+        document.getElementById("adminTab" + t.charAt(0).toUpperCase() + t.slice(1)).classList.toggle("active", t === tab);
         const cap = t.charAt(0).toUpperCase() + t.slice(1);
-        document.getElementById("admTab" + cap).classList.toggle("active", t === tab);
-        document.getElementById("adminTabContent" + cap).style.display = (t === tab) ? "block" : "none";
+        const contentEl = document.getElementById("adminTabContent" + cap);
+        if (contentEl) contentEl.style.display = t === tab ? "block" : "none";
       });
 
-      if (tab === "catalog") renderAdminCatalogLists();
-      if (tab === "demand") renderAdminDemandTab();
-      if (tab === "complaints") renderAdminComplaintsTab();
-      if (tab === "messages") renderAdminContactMessagesTab();
-      if (tab === "general") renderAdminGeneralTab();
-      if (tab === "accounts") renderAdminAccountsTab();
+      populateCategorySelects();
+      renderAdminCategoriesList();
+      renderAdminProductsLists();
+      renderAdminTopDemandedList();
+      renderAdminComplaintsAndSuggestions();
+      renderAdminContactMessagesList();
+      fillAdminGeneralInputs();
+      renderAdminBannerAdsList();
+      renderAdminBarControls();
+      renderAdminMerchantAccountsList();
     }
 
-    function renderAdminDemandTab() {
-      const clicksObj = siteConfig.contactClicks || {};
-      const sorted = Object.values(clicksObj).sort((a, b) => (b.total || 0) - (a.total || 0));
+    function renderAdminTopDemandedList() {
+      const clicksMap = siteConfig.contactClicks || {};
+      const entries = Object.values(clicksMap).sort((a, b) => (b.total || 0) - (a.total || 0));
       const el = document.getElementById("adminTopDemandedProductsList");
 
-      if (!sorted.length) {
-        el.innerHTML = `<p style="color:#cbd5e1;font-size:13px;">لا توجد ضغطات اتصال أو واتساب مسجلة على المنتجات بعد.</p>`;
+      if (!entries.length) {
+        el.innerHTML = `<p style="font-size:13px;color:#cbd5e1;">لم يتم تسجيل ضغطات على أزرار الاتصال أو الواتساب بعد.</p>`;
         return;
       }
 
-      el.innerHTML = sorted.map((item, idx) => `
+      el.innerHTML = entries.map((item, idx) => `
         <div class="admin-list-item">
           <div>
-            <strong style="color:var(--gold-1);">#${idx + 1} ${item.title}</strong>
-            <div style="font-size:12px;color:#e6ecf8;">البائع: ${item.sellerName || "-"}</div>
+            <strong style="color:var(--gold-1);">#${idx + 1} ${item.title}</strong><br/>
+            <span style="font-size:12px;color:#cbd5e1;">البائع: ${item.sellerName || siteConfig.brandName}</span>
           </div>
           <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
             <span class="fb-meta-pill">📞 اتصال: <strong>${item.calls || 0}</strong></span>
             <span class="fb-meta-pill">💬 واتساب: <strong>${item.whatsapp || 0}</strong></span>
-            <span class="fb-meta-pill" style="background:rgba(229,184,75,0.22);color:var(--gold-1);">الإجمالي: <strong>${item.total || 0}</strong></span>
+            <span class="fb-meta-pill" style="background:rgba(229,184,75,0.24);">الإجمالي: <strong>${item.total || 0}</strong></span>
           </div>
         </div>
       `).join("");
     }
 
-    function renderAdminComplaintsTab() {
-      const items = siteConfig.complaintsSuggestions || [];
-      const complaints = items.filter(x => x.type === "شكوى");
-      const suggestions = items.filter(x => x.type !== "شكوى");
+    function renderAdminComplaintsAndSuggestions() {
+      const list = siteConfig.complaintsSuggestions || [];
+      const complaints = list.filter(x => x.type === "شكوى");
+      const suggestions = list.filter(x => x.type !== "شكوى");
 
       document.getElementById("adminComplaintsList").innerHTML = complaints.length
         ? complaints.map(c => `
             <div class="admin-list-item">
               <div>
-                <strong style="color:var(--gold-1);">${c.name}</strong> (${c.email} | ${c.phone})
-                <div style="color:#fff;margin-top:3px;">${c.message}</div>
+                <strong style="color:var(--gold-1);">${c.name}</strong> (${c.email} | ${c.phone})<br/>
+                <span>${c.message}</span>
               </div>
-              <button class="admin-btn-danger" onclick="deleteComplaintSuggestion('${c.id}')">حذف</button>
+              <button class="admin-btn-danger" onclick="deleteComplaintSuggestionById('${c.id}')">حذف</button>
             </div>
           `).join("")
-        : `<p style="color:#cbd5e1;font-size:13px;">لا توجد شكاوى.</p>`;
+        : `<p style="font-size:12.5px;color:#cbd5e1;">لا توجد شكاوى حالياً.</p>`;
 
       document.getElementById("adminSuggestionsList").innerHTML = suggestions.length
         ? suggestions.map(s => `
             <div class="admin-list-item">
               <div>
-                <strong style="color:var(--gold-1);">${s.name}</strong> (${s.email} | ${s.phone})
-                <div style="color:#fff;margin-top:3px;">${s.message}</div>
+                <strong style="color:var(--gold-1);">${s.name}</strong> (${s.email} | ${s.phone})<br/>
+                <span>${s.message}</span>
               </div>
-              <button class="admin-btn-danger" onclick="deleteComplaintSuggestion('${s.id}')">حذف</button>
+              <button class="admin-btn-danger" onclick="deleteComplaintSuggestionById('${s.id}')">حذف</button>
             </div>
           `).join("")
-        : `<p style="color:#cbd5e1;font-size:13px;">لا توجد اقتراحات.</p>`;
+        : `<p style="font-size:12.5px;color:#cbd5e1;">لا توجد اقتراحات حالياً.</p>`;
     }
 
-    function deleteComplaintSuggestion(id) {
+    function deleteComplaintSuggestionById(id) {
       siteConfig.complaintsSuggestions = (siteConfig.complaintsSuggestions || []).filter(x => x.id !== id);
       persistConfig();
-      renderAdminComplaintsTab();
-      renderComplaintsSuggestionsPage();
+      renderAdminComplaintsAndSuggestions();
     }
 
-    function renderAdminContactMessagesTab() {
+    function renderAdminContactMessagesList() {
       const msgs = siteConfig.contactMessages || [];
       const el = document.getElementById("adminContactMessagesList");
       if (!msgs.length) {
-        el.innerHTML = `<p style="color:#cbd5e1;font-size:13px;">لا توجد رسائل مرسلة إلى الإدارة بعد.</p>`;
+        el.innerHTML = `<p style="font-size:13px;color:#cbd5e1;">لا توجد رسائل واردة إلى الإدارة حالياً.</p>`;
         return;
       }
       el.innerHTML = msgs.map(m => `
         <div class="admin-list-item">
           <div>
-            <strong style="color:var(--gold-1);">${m.name}</strong> — <span style="color:#86efac;">${m.subject}</span>
-            <div style="font-size:12px;color:#cbd5e1;">✉️ ${m.email} | 📱 ${m.phone}</div>
-            <div style="color:#fff;margin-top:4px;">${m.message}</div>
+            <strong style="color:var(--gold-1);">${m.name}</strong> - ${m.subject || "رسالة"}<br/>
+            <span style="font-size:12px;color:#cbd5e1;">✉️ ${m.email} | 📱 ${m.phone}</span><br/>
+            <span>${m.message}</span>
           </div>
           <button class="admin-btn-danger" onclick="deleteAdminContactMessage('${m.id}')">حذف</button>
         </div>
@@ -6449,64 +6262,7 @@
     function deleteAdminContactMessage(id) {
       siteConfig.contactMessages = (siteConfig.contactMessages || []).filter(m => m.id !== id);
       persistConfig();
-      renderAdminContactMessagesTab();
-    }
-
-    function renderAdminCatalogLists() {
-      populateCategorySelects();
-      document.getElementById("adminCategoriesList").innerHTML = siteConfig.categories.map((c, i) => `
-        <div class="admin-list-item">
-          <div style="display:flex;align-items:center;gap:8px;">
-            <img src="${c.img}" alt="${c.name}" style="width:32px;height:32px;border-radius:6px;object-fit:cover;border:1px solid var(--gold-2);" />
-            <span>${c.name}</span>
-          </div>
-          <button class="admin-btn-danger" onclick="deleteCategoryItem(${i})">حذف</button>
-        </div>
-      `).join("");
-
-      document.getElementById("adminDealsList").innerHTML = siteConfig.dealProducts.map((p, i) => `
-        <div class="admin-list-item">
-          <span>${p.title} (${p.newPrice})</span>
-          <button class="admin-btn-danger" onclick="deleteDealProduct(${i})">حذف</button>
-        </div>
-      `).join("");
-
-      document.getElementById("adminBestList").innerHTML = siteConfig.bestSellers.map((p, i) => `
-        <div class="admin-list-item">
-          <span>${p.title} (${p.price})</span>
-          <button class="admin-btn-danger" onclick="deleteBestProduct(${i})">حذف</button>
-        </div>
-      `).join("");
-
-      const allEntities = [
-        ...(siteConfig.userStores || []).map((s, sIdx) => ({ s, sIdx, kind: "store", label: "محل" })),
-        ...(siteConfig.userMerchants || []).map((s, sIdx) => ({ s, sIdx, kind: "merchant", label: "تاجر" }))
-      ];
-      const entityProdRows = [];
-      allEntities.forEach(({ s, sIdx, kind, label }) => {
-        (s.products || []).forEach((p, pIdx) => {
-          entityProdRows.push(`
-            <div class="admin-list-item">
-              <span>${p.title} (${p.price}) — [${label}: ${s.name}]</span>
-              <button class="admin-btn-danger" onclick="deleteEntityProductAdmin('${kind}', ${sIdx}, ${pIdx})">حذف</button>
-            </div>
-          `);
-        });
-      });
-      document.getElementById("adminEntitiesProductsList").innerHTML = entityProdRows.length
-        ? entityProdRows.join("")
-        : `<p style="color:#cbd5e1;font-size:13px;">لا توجد منتجات منشورة في المحلات أو التجار.</p>`;
-    }
-
-    function deleteEntityProductAdmin(kind, sIdx, pIdx) {
-      const list = kind === "merchant" ? siteConfig.userMerchants : siteConfig.userStores;
-      if (!list[sIdx] || !list[sIdx].products[pIdx]) return;
-      const deletedTitle = list[sIdx].products[pIdx].title;
-      list[sIdx].products.splice(pIdx, 1);
-      siteConfig.bestSellers = siteConfig.bestSellers.filter(p => p.title !== deletedTitle);
-      siteConfig.dealProducts = siteConfig.dealProducts.filter(p => p.title !== deletedTitle);
-      persistConfig();
-      renderAdminCatalogLists();
+      renderAdminContactMessagesList();
     }
 
     function handleNewCategoryFileSelect(e) {
@@ -6514,49 +6270,59 @@
       if (!file) return;
       readImageFileResized(file, 360, (dataUrl) => {
         pendingNewCategoryImageDataUrl = dataUrl;
-        const wrap = document.getElementById("newCatPreviewWrap");
-        const prevImg = document.getElementById("newCatPreviewImg");
-        if (prevImg) prevImg.src = dataUrl;
-        if (wrap) wrap.style.display = "flex";
+        document.getElementById("newCatPreviewWrap").style.display = "flex";
+        document.getElementById("newCatPreviewImg").src = dataUrl;
       });
     }
 
-    function handleAdminProdFileSelect(e) {
-      const file = e.target.files[0];
-      if (!file) return;
-      readImageFileResized(file, 480, (dataUrl) => {
-        pendingAdminProdImageDataUrl = dataUrl;
-      });
+    function renderAdminCategoriesList() {
+      const el = document.getElementById("adminCategoriesList");
+      el.innerHTML = siteConfig.categories.map((c, idx) => `
+        <div class="admin-list-item">
+          <div style="display:flex;align-items:center;gap:8px;">
+            <img src="${c.img}" alt="${c.name}" style="width:32px;height:32px;border-radius:6px;object-fit:cover;" />
+            <span>${c.name}</span>
+          </div>
+          <button class="admin-btn-danger" onclick="deleteCategoryItem(${idx})">حذف</button>
+        </div>
+      `).join("");
     }
 
     function addCategoryItem() {
       const name = document.getElementById("newCatName").value.trim();
       const urlImg = document.getElementById("newCatImg").value.trim();
-      const img = pendingNewCategoryImageDataUrl || urlImg || "https://images.unsplash.com/photo-1513885535751-8b9238bd345a?auto=format&fit=crop&w=300&q=80";
-      if (!name) return showToast("اكتب اسم القسم");
+      const img = pendingNewCategoryImageDataUrl || urlImg || "https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&w=300&q=80";
+      if (!name) return showToast("اكتب اسم القسم أولاً");
       siteConfig.categories.push({ name, img });
+      pendingNewCategoryImageDataUrl = "";
       document.getElementById("newCatName").value = "";
       document.getElementById("newCatImg").value = "";
-      if (document.getElementById("newCatFileInp")) document.getElementById("newCatFileInp").value = "";
-      pendingNewCategoryImageDataUrl = "";
-      const wrap = document.getElementById("newCatPreviewWrap");
-      if (wrap) wrap.style.display = "none";
+      document.getElementById("newCatFileInp").value = "";
+      document.getElementById("newCatPreviewWrap").style.display = "none";
       persistConfig();
-      renderAdminCatalogLists();
-      showToast("تم إضافة القسم بنجاح");
+      populateCategorySelects();
+      renderAdminCategoriesList();
+      showToast("تمت إضافة القسم");
     }
 
     function deleteCategoryItem(idx) {
       siteConfig.categories.splice(idx, 1);
       persistConfig();
-      renderAdminCatalogLists();
-      showToast("تم حذف القسم");
+      populateCategorySelects();
+      renderAdminCategoriesList();
+    }
+
+    function handleAdminProdFileSelect(e) {
+      const file = e.target.files[0];
+      if (!file) return;
+      readImageFileResized(file, 450, (dataUrl) => {
+        pendingAdminProdImageDataUrl = dataUrl;
+      });
     }
 
     function addProductFromAdmin() {
       const title = document.getElementById("newProdTitle").value.trim();
       if (!title) return showToast("اكتب اسم المنتج أولاً");
-
       const condition = document.getElementById("newProdCondition").value || "جديدة";
       const category = document.getElementById("newProdCategory").value || (siteConfig.categories[0] && siteConfig.categories[0].name) || "الإلكترونيات";
       const rawPrice = parseFloat(document.getElementById("newProdPrice").value);
@@ -6566,90 +6332,117 @@
       const urlImg = document.getElementById("newProdImg").value.trim();
       const img = pendingAdminProdImageDataUrl || urlImg || "https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&w=400&q=80";
 
-      requestDisclaimerThenPublish(() => {
-        publishNewProductToHomepage({
-          title,
-          condition,
-          category,
-          specs: `الحالة: ${condition} | القسم: ${category} | ${siteConfig.brandName}`,
-          sellerName: siteConfig.brandName,
-          sellerAvatar: BLANK_AVATAR_SVG,
-          sellerPhone: siteConfig.supportPhone,
-          sellerEmail: siteConfig.supportEmail,
-          sellerAddress: "سقارة - الجيزة",
-          priceNum,
-          rawDiscount,
-          afterDiscountNum,
-          img,
-          forceAsOffer: false
-        });
-
-        document.getElementById("newProdTitle").value = "";
-        document.getElementById("newProdPrice").value = "";
-        document.getElementById("newProdDiscount").value = "";
-        document.getElementById("newProdAfterDiscount").value = "";
-        document.getElementById("newProdImg").value = "";
-        if (document.getElementById("newProdFileInp")) document.getElementById("newProdFileInp").value = "";
-        pendingAdminProdImageDataUrl = "";
-        persistConfig();
-        renderAdminCatalogLists();
-        showToast("تم نشر المنتج بنجاح");
+      const specs = `الحالة: ${condition} | القسم: ${category} | ${siteConfig.brandName}`;
+      publishNewProductToHomepage({
+        title,
+        condition,
+        category,
+        specs,
+        sellerName: siteConfig.brandName,
+        sellerAvatar: BLANK_AVATAR_SVG,
+        sellerPhone: siteConfig.supportPhone,
+        sellerEmail: siteConfig.supportEmail,
+        sellerAddress: "سقارة - الجيزة",
+        priceNum,
+        rawDiscount,
+        afterDiscountNum,
+        img,
+        forceAsOffer: false
       });
+
+      pendingAdminProdImageDataUrl = "";
+      document.getElementById("newProdTitle").value = "";
+      document.getElementById("newProdPrice").value = "";
+      document.getElementById("newProdDiscount").value = "";
+      document.getElementById("newProdAfterDiscount").value = "";
+      document.getElementById("newProdImg").value = "";
+      document.getElementById("newProdFileInp").value = "";
+      persistConfig();
+      renderAdminProductsLists();
+      showToast("تم نشر المنتج");
     }
 
-    function deleteDealProduct(idx) {
+    function renderAdminProductsLists() {
+      document.getElementById("adminDealsList").innerHTML = siteConfig.dealProducts.map((p, idx) => `
+        <div class="admin-list-item">
+          <span>${p.title} (${p.newPrice})</span>
+          <button class="admin-btn-danger" onclick="deleteDealProd(${idx})">حذف</button>
+        </div>
+      `).join("");
+
+      document.getElementById("adminBestList").innerHTML = siteConfig.bestSellers.map((p, idx) => `
+        <div class="admin-list-item">
+          <span>${p.title} (${p.price})</span>
+          <button class="admin-btn-danger" onclick="deleteBestProd(${idx})">حذف</button>
+        </div>
+      `).join("");
+
+      const allEntities = [
+        ...(siteConfig.userStores || []).map((s, sIdx) => ({ s, sIdx, kind: "store", tag: "محل" })),
+        ...(siteConfig.userMerchants || []).map((s, sIdx) => ({ s, sIdx, kind: "merchant", tag: "تاجر" }))
+      ];
+
+      const entRows = [];
+      allEntities.forEach(({ s, sIdx, kind, tag }) => {
+        (s.products || []).forEach((p, pIdx) => {
+          entRows.push(`
+            <div class="admin-list-item">
+              <span><strong>[${tag}: ${s.name}]</strong> ${p.title} (${p.price})</span>
+              <button class="admin-btn-danger" onclick="deleteEntityProductAdmin('${kind}', ${sIdx}, ${pIdx})">حذف المنتج</button>
+            </div>
+          `);
+        });
+      });
+
+      document.getElementById("adminEntitiesProductsList").innerHTML = entRows.length
+        ? entRows.join("")
+        : `<p style="font-size:12.5px;color:#cbd5e1;">لا توجد منتجات منشورة عبر المحلات أو التجار حالياً.</p>`;
+    }
+
+    function deleteDealProd(idx) {
       siteConfig.dealProducts.splice(idx, 1);
       persistConfig();
-      renderAdminCatalogLists();
+      renderAdminProductsLists();
     }
 
-    function deleteBestProduct(idx) {
+    function deleteBestProd(idx) {
       siteConfig.bestSellers.splice(idx, 1);
       persistConfig();
-      renderAdminCatalogLists();
+      renderAdminProductsLists();
     }
 
-    function renderAdminGeneralTab() {
+    function deleteEntityProductAdmin(kind, sIdx, pIdx) {
+      const list = kind === "merchant" ? siteConfig.userMerchants : siteConfig.userStores;
+      if (!list || !list[sIdx] || !list[sIdx].products || !list[sIdx].products[pIdx]) return;
+      const deletedTitle = list[sIdx].products[pIdx].title;
+      list[sIdx].products.splice(pIdx, 1);
+      siteConfig.bestSellers = siteConfig.bestSellers.filter(p => p.title !== deletedTitle);
+      siteConfig.dealProducts = siteConfig.dealProducts.filter(p => p.title !== deletedTitle);
+      persistConfig();
+      renderAdminProductsLists();
+      showToast("تم حذف المنتج");
+    }
+
+    function fillAdminGeneralInputs() {
       document.getElementById("cfgBrandName").value = siteConfig.brandName;
       document.getElementById("cfgSubtitle").value = siteConfig.subtitle;
       document.getElementById("cfgHeroIntervalSec").value = siteConfig.heroAutoSlideSec || 20;
       document.getElementById("cfgDiscount").value = siteConfig.discountPercent;
       document.getElementById("cfgPhone").value = siteConfig.supportPhone;
       document.getElementById("cfgAdminPass").value = siteConfig.adminPassword;
-      document.getElementById("cfgShowSearch").checked = siteConfig.showSearch;
-      document.getElementById("cfgShowCart").checked = siteConfig.showCart;
-
-      renderAdminBannerAdsList();
-
-      const navListEl = document.getElementById("adminNavItemsList");
-      navListEl.innerHTML = siteConfig.navLinks.map((item, idx) => `
-        <div class="admin-list-item">
-          <span>${item.label}</span>
-          <div style="display:flex;gap:6px;align-items:center;">
-            <label style="font-size:12px;"><input type="checkbox" id="navVis_${idx}" ${item.visible ? "checked" : ""} /> ظاهر</label>
-            <button class="admin-btn" onclick="moveNavItem(${idx}, -1)">⬆</button>
-            <button class="admin-btn" onclick="moveNavItem(${idx}, 1)">⬇</button>
-          </div>
-        </div>
-      `).join("");
     }
 
-    function renderAdminBannerAdsList() {
-      const ads = siteConfig.bannerAds || [];
-      const el = document.getElementById("adminBannerAdsList");
-      if (!ads.length) {
-        el.innerHTML = `<p style="color:#cbd5e1;font-size:12.5px;">يعرض البانر حالياً الشرائح الافتراضية.</p>`;
-        return;
-      }
-      el.innerHTML = ads.map((ad, idx) => `
-        <div class="admin-list-item">
-          <div>
-            <strong style="color:var(--gold-1);">${ad.title || "إعلان"}</strong>
-            <div style="font-size:12px;color:#cbd5e1;">${ad.sub || ""}</div>
-          </div>
-          <button class="admin-btn-danger" onclick="deleteHeroBannerAd(${idx})">حذف</button>
-        </div>
-      `).join("");
+    function saveGeneralSettings() {
+      const secVal = parseInt(document.getElementById("cfgHeroIntervalSec").value, 10);
+      siteConfig.brandName = document.getElementById("cfgBrandName").value.trim() || "سقارة أونلاين";
+      siteConfig.subtitle = document.getElementById("cfgSubtitle").value.trim() || "كل ما تحتاجه .. في مكان واحد";
+      siteConfig.heroAutoSlideSec = (!isNaN(secVal) && secVal >= 2) ? secVal : 20;
+      siteConfig.discountPercent = document.getElementById("cfgDiscount").value.trim() || "70%";
+      siteConfig.supportPhone = document.getElementById("cfgPhone").value.trim() || "15678";
+      const newPass = document.getElementById("cfgAdminPass").value.trim();
+      if (newPass) siteConfig.adminPassword = newPass;
+      persistConfig();
+      showToast("تم حفظ الإعدادات");
     }
 
     function handleBannerAdGallery(e) {
@@ -6657,7 +6450,6 @@
       if (!file) return;
       readImageFileResized(file, 960, (dataUrl) => {
         pendingBannerAdImageDataUrl = dataUrl;
-        showToast("تم تجهيز صورة الإعلان");
       });
     }
 
@@ -6666,20 +6458,40 @@
       const sub = document.getElementById("newBannerSubInp").value.trim() || siteConfig.subtitle;
       const urlImg = document.getElementById("newBannerImgUrlInp").value.trim();
       const img = pendingBannerAdImageDataUrl || urlImg || "";
-
       if (!Array.isArray(siteConfig.bannerAds)) siteConfig.bannerAds = [];
       siteConfig.bannerAds.push({ title, sub, disc: siteConfig.discountPercent, img });
-
+      pendingBannerAdImageDataUrl = "";
       document.getElementById("newBannerTitleInp").value = "";
       document.getElementById("newBannerSubInp").value = "";
       document.getElementById("newBannerImgUrlInp").value = "";
       document.getElementById("newBannerFileInp").value = "";
-      pendingBannerAdImageDataUrl = "";
       currentSlide = siteConfig.bannerAds.length - 1;
-
       persistConfig();
       renderAdminBannerAdsList();
-      showToast("تم إضافة الإعلان إلى البانر");
+      showToast("تمت إضافة إعلان البانر");
+    }
+
+    function restoreDefaultHeroBanner() {
+      siteConfig.bannerAds = [];
+      currentSlide = 0;
+      persistConfig();
+      renderAdminBannerAdsList();
+      showToast("تمت استعادة الوضع الافتراضي للبانر");
+    }
+
+    function renderAdminBannerAdsList() {
+      const el = document.getElementById("adminBannerAdsList");
+      const ads = siteConfig.bannerAds || [];
+      if (!ads.length) {
+        el.innerHTML = `<p style="font-size:12px;color:#cbd5e1;">يعرض البانر حالياً الوضع الافتراضي.</p>`;
+        return;
+      }
+      el.innerHTML = ads.map((ad, idx) => `
+        <div class="admin-list-item">
+          <span>${ad.title} — ${ad.sub}</span>
+          <button class="admin-btn-danger" onclick="deleteHeroBannerAd(${idx})">حذف</button>
+        </div>
+      `).join("");
     }
 
     function deleteHeroBannerAd(idx) {
@@ -6687,47 +6499,28 @@
       currentSlide = 0;
       persistConfig();
       renderAdminBannerAdsList();
-      showToast("تم حذف الإعلان");
     }
 
-    function restoreDefaultHeroBanner() {
-      siteConfig.bannerAds = [];
-      pendingBannerAdImageDataUrl = "";
-      currentSlide = 0;
-      persistConfig();
-      renderAdminBannerAdsList();
-      showToast("تمت استعادة الوضع الافتراضي للبانر");
-    }
-
-    function saveGeneralSettings() {
-      siteConfig.brandName = document.getElementById("cfgBrandName").value.trim() || "سقارة أونلاين";
-      siteConfig.subtitle = document.getElementById("cfgSubtitle").value.trim() || "كل ما تحتاجه .. في مكان واحد";
-      const intervalSec = parseInt(document.getElementById("cfgHeroIntervalSec").value, 10);
-      siteConfig.heroAutoSlideSec = (!isNaN(intervalSec) && intervalSec >= 2) ? intervalSec : 20;
-      siteConfig.discountPercent = document.getElementById("cfgDiscount").value.trim() || "70%";
-      siteConfig.supportPhone = document.getElementById("cfgPhone").value.trim() || "15678";
-      const newPass = document.getElementById("cfgAdminPass").value.trim();
-      if (newPass) siteConfig.adminPassword = newPass;
-      persistConfig();
-      showToast("تم حفظ الإعدادات بنجاح");
-    }
-
-    function moveNavItem(idx, dir) {
-      const target = idx + dir;
-      if (target < 0 || target >= siteConfig.navLinks.length) return;
-      const temp = siteConfig.navLinks[idx];
-      siteConfig.navLinks[idx] = siteConfig.navLinks[target];
-      siteConfig.navLinks[target] = temp;
-      persistConfig();
-      renderAdminGeneralTab();
+    function renderAdminBarControls() {
+      document.getElementById("cfgShowSearch").checked = siteConfig.showSearch !== false;
+      document.getElementById("cfgShowCart").checked = siteConfig.showCart !== false;
+      const el = document.getElementById("adminNavItemsList");
+      el.innerHTML = siteConfig.navLinks.map((lnk, idx) => `
+        <div class="admin-list-item">
+          <label style="display:flex;align-items:center;gap:8px;">
+            <input type="checkbox" data-nav-idx="${idx}" ${lnk.visible ? "checked" : ""} />
+            <span>${lnk.label}</span>
+          </label>
+        </div>
+      `).join("");
     }
 
     function saveBarSettings() {
       siteConfig.showSearch = document.getElementById("cfgShowSearch").checked;
       siteConfig.showCart = document.getElementById("cfgShowCart").checked;
-      siteConfig.navLinks.forEach((item, idx) => {
-        const chk = document.getElementById("navVis_" + idx);
-        if (chk) item.visible = chk.checked;
+      document.querySelectorAll("#adminNavItemsList input[type='checkbox']").forEach(cb => {
+        const idx = parseInt(cb.getAttribute("data-nav-idx"), 10);
+        if (siteConfig.navLinks[idx]) siteConfig.navLinks[idx].visible = cb.checked;
       });
       persistConfig();
       showToast("تم حفظ إعدادات البار");
@@ -6737,25 +6530,73 @@
       document.getElementById("navLinksContainer").scrollBy({ left: delta, behavior: "smooth" });
     }
 
-    function renderAdminAccountsTab() {
+    function renderAdminMerchantAccountsList() {
       const accs = siteConfig.merchantAccounts || [];
+      const stores = siteConfig.userStores || [];
+      const merchants = siteConfig.userMerchants || [];
       const el = document.getElementById("adminMerchantAccountsList");
-      el.innerHTML = accs.map((a, idx) => `
-        <div class="admin-list-item">
-          <div>
-            <strong style="color:var(--gold-1);">${a.displayName || a.ownerName}</strong> — <span>${a.email}</span>
-            <div style="font-size:12px;color:#cbd5e1;">📱 ${a.phone} | 📍 ${a.address || "-"}</div>
+
+      let html = "";
+
+      if (accs.length) {
+        html += `<div style="font-size:13px;font-weight:900;color:var(--gold-1);margin-bottom:6px;">الأعضاء المسجلون (${accs.length}):</div>`;
+        html += accs.map((a, idx) => `
+          <div class="admin-list-item">
+            <div>
+              <strong>${a.displayName || a.ownerName}</strong> | ✉️ ${a.email} | 📱 ${a.phone}
+            </div>
+            <button class="admin-btn-danger" onclick="deleteMerchantAccount(${idx})">حذف الحساب</button>
           </div>
-          <button class="admin-btn-danger" onclick="deleteMerchantAccount(${idx})">حذف</button>
-        </div>
-      `).join("");
+        `).join("");
+      }
+
+      if (stores.length) {
+        html += `<div style="font-size:13px;font-weight:900;color:var(--gold-1);margin:10px 0 6px;">محلات سقارة (${stores.length}):</div>`;
+        html += stores.map((s, idx) => `
+          <div class="admin-list-item">
+            <div>
+              <strong>🏪 ${s.name}</strong> | المسؤول: ${s.ownerName || s.name} | 📱 ${s.phone || "-"} | المنتجات: ${(s.products || []).length}
+            </div>
+            <button class="admin-btn-danger" onclick="deleteDirectoryEntityAdmin('store', ${idx})">حذف المحل</button>
+          </div>
+        `).join("");
+      }
+
+      if (merchants.length) {
+        html += `<div style="font-size:13px;font-weight:900;color:var(--gold-1);margin:10px 0 6px;">تجار سقارة (${merchants.length}):</div>`;
+        html += merchants.map((m, idx) => `
+          <div class="admin-list-item">
+            <div>
+              <strong>🤝 ${m.name}</strong> | المسؤول: ${m.ownerName || m.name} | 📱 ${m.phone || "-"} | المنتجات: ${(m.products || []).length}
+            </div>
+            <button class="admin-btn-danger" onclick="deleteDirectoryEntityAdmin('merchant', ${idx})">حذف التاجر</button>
+          </div>
+        `).join("");
+      }
+
+      el.innerHTML = html || `<p style="font-size:13px;color:#cbd5e1;">لا توجد حسابات أو محلات أو تجار مسجلون بعد.</p>`;
     }
 
     function deleteMerchantAccount(idx) {
+      const removed = siteConfig.merchantAccounts[idx];
       siteConfig.merchantAccounts.splice(idx, 1);
+      if (removed && (siteConfig.activeMerchantEmail || "").toLowerCase() === (removed.email || "").toLowerCase()) {
+        siteConfig.activeMerchantEmail = "";
+      }
       persistConfig();
-      renderAdminAccountsTab();
-      renderCommunityStats();
+      renderAdminMerchantAccountsList();
+      showToast("تم حذف الحساب");
+    }
+
+    function deleteDirectoryEntityAdmin(kind, idx) {
+      if (kind === "merchant") {
+        siteConfig.userMerchants.splice(idx, 1);
+      } else {
+        siteConfig.userStores.splice(idx, 1);
+      }
+      persistConfig();
+      renderAdminMerchantAccountsList();
+      showToast(kind === "merchant" ? "تم حذف التاجر" : "تم حذف المحل");
     }
 
     function exportSiteConfig() {
@@ -6774,11 +6615,9 @@
       const reader = new FileReader();
       reader.onload = (ev) => {
         try {
-          const parsed = JSON.parse(ev.target.result);
-          siteConfig = normalizeRemoteConfig(parsed);
+          siteConfig = normalizeRemoteConfig(JSON.parse(ev.target.result));
           persistConfig();
-          renderAdminCatalogLists();
-          renderAdminGeneralTab();
+          openAdminDashboard();
           showToast("تم استيراد الإعدادات بنجاح");
         } catch (err) {
           showToast("ملف JSON غير صالح");
@@ -6788,25 +6627,311 @@
     }
 
     function resetSiteConfig() {
-      siteConfig = JSON.parse(JSON.stringify(DEFAULT_CONFIG));
-      siteConfig.visitorsCount = getLocalVisitorsCount();
-      try {
-        localStorage.removeItem(STORAGE_KEY);
-        sessionStorage.removeItem(STORAGE_KEY);
-        localStorage.removeItem(SESSION_EMAIL_KEY);
-        sessionStorage.removeItem(SESSION_EMAIL_KEY);
-      } catch (e) {}
+      siteConfig = normalizeRemoteConfig(JSON.parse(JSON.stringify(DEFAULT_CONFIG)));
       persistConfig();
-      renderAdminCatalogLists();
-      renderAdminGeneralTab();
+      openAdminDashboard();
       showToast("تمت استعادة الإعدادات الافتراضية");
     }
 
-    initHeroSwipe();
+    function applyHeroSlide(index) {
+      const slides = getActiveHeroSlides();
+      currentSlide = ((index % slides.length) + slides.length) % slides.length;
+      const s = slides[currentSlide];
+
+      document.getElementById("heroBrandTitle").textContent = s.title || siteConfig.brandName;
+      document.getElementById("heroSubtitle").textContent = s.sub || siteConfig.subtitle;
+      document.getElementById("heroDiscountVal").textContent = s.disc || siteConfig.discountPercent;
+      document.getElementById("dealsDiscountVal").textContent = s.disc || siteConfig.discountPercent;
+
+      const bgImg = document.getElementById("heroCustomBgImg");
+      if (s.img) {
+        bgImg.src = s.img;
+        bgImg.classList.add("active");
+      } else {
+        bgImg.classList.remove("active");
+        bgImg.src = "";
+      }
+
+      const dotsWrap = document.getElementById("heroDots");
+      dotsWrap.innerHTML = slides.map((_, i) => `
+        <span class="hero-dot ${i === currentSlide ? "active" : ""}" onclick="applyHeroSlide(${i})"></span>
+      `).join("");
+    }
+
+    function cycleHeroSlide(dir) {
+      applyHeroSlide(currentSlide + dir);
+      restartHeroAutoSlide();
+    }
+
+    function restartHeroAutoSlide() {
+      if (heroAutoTimer) clearInterval(heroAutoTimer);
+      const sec = Math.max(2, parseInt(siteConfig.heroAutoSlideSec, 10) || 20);
+      heroAutoTimer = setInterval(() => {
+        applyHeroSlide(currentSlide + 1);
+      }, sec * 1000);
+    }
+
+    (function enableHeroDragAndSwipe() {
+      const heroEl = document.getElementById("hero");
+      let startX = 0;
+      let isDragging = false;
+
+      heroEl.addEventListener("pointerdown", (e) => {
+        if (e.target.closest("button") || e.target.closest(".discount-ribbon-hero")) return;
+        startX = e.clientX;
+        isDragging = true;
+      });
+
+      window.addEventListener("pointerup", (e) => {
+        if (!isDragging) return;
+        isDragging = false;
+        const diff = e.clientX - startX;
+        if (Math.abs(diff) > 45) {
+          if (diff > 0) cycleHeroSlide(-1);
+          else cycleHeroSlide(1);
+        }
+      });
+    })();
+
+    function renderSite() {
+      ensureHeaderAndMessagesAlwaysVisible();
+      siteConfig.navLinks = sanitizeNavLinks(siteConfig.navLinks);
+
+      document.title = siteConfig.brandName + " - " + siteConfig.subtitle;
+      document.getElementById("headerLogoBrandText").textContent = siteConfig.brandName;
+      document.getElementById("footerLogoText").textContent = siteConfig.brandName;
+      document.getElementById("mascotBagText").innerHTML = siteConfig.brandName.replace(" ", "<br/>");
+      document.getElementById("footerPhoneVal").textContent = siteConfig.supportPhone;
+      document.getElementById("footerEmailVal").textContent = siteConfig.supportEmail;
+      document.getElementById("footerHoursVal").textContent = siteConfig.supportHours;
+      document.getElementById("copyrightText").textContent = "© 2025 " + siteConfig.brandName + " - جميع الحقوق محفوظة -";
+
+      const acc = getActiveMerchantAccount();
+      const accountNavVisual = document.getElementById("accountNavVisual");
+      const accountNavBtn = document.getElementById("accountNavBtn");
+
+      if (acc) {
+        const nameLabel = acc.displayName || acc.ownerName;
+        const avatarUrl = resolveAccountAvatar(acc);
+        const hasRealAvatar = avatarUrl && avatarUrl !== BLANK_AVATAR_SVG;
+        accountNavBtn.title = "حسابي: " + nameLabel;
+        if (hasRealAvatar) {
+          accountNavVisual.innerHTML = `<img src="${avatarUrl}" alt="${nameLabel}" class="account-nav-avatar" />`;
+        } else {
+          accountNavVisual.innerHTML = `<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"></circle><path d="M4 20c1.8-4 14.2-4 16 0"></path></svg>`;
+        }
+      } else {
+        accountNavBtn.title = "حسابي / تسجيل الدخول";
+        accountNavVisual.innerHTML = `<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"></circle><path d="M4 20c1.8-4 14.2-4 16 0"></path></svg>`;
+      }
+
+      document.getElementById("navSearchWrap").style.display = siteConfig.showSearch !== false ? "flex" : "none";
+      document.getElementById("navActionsWrap").style.display = siteConfig.showCart !== false ? "flex" : "none";
+
+      applyHeroSlide(currentSlide);
+
+      const navContainer = document.getElementById("navLinksContainer");
+      navContainer.innerHTML = "";
+      siteConfig.navLinks.forEach(lnk => {
+        if (!lnk.visible) return;
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "nav-link";
+        if (lnk.href === "#hero") {
+          btn.id = "barHomeBtn";
+          btn.textContent = lnk.label || "الرئيسية";
+          btn.onclick = () => navigateToHomeTop();
+        } else if (lnk.href === "#stores") {
+          btn.id = "barStoresBtn";
+          btn.textContent = lnk.label || "محلات سقارة";
+          btn.onclick = () => switchToSaqqaraStoresPage("stores");
+        } else if (lnk.href === "#merchants") {
+          btn.id = "barMerchantsBtn";
+          btn.textContent = lnk.label || "تجار سقارة";
+          btn.onclick = () => switchToSaqqaraStoresPage("merchants");
+        } else if (lnk.isCategoriesDropdown || lnk.href === "#categories") {
+          btn.textContent = (lnk.label || "الأقسام") + " ▾";
+          btn.classList.add("cat-dropdown-trigger");
+          btn.onclick = (e) => toggleHeaderCategoriesDropdown(e);
+        } else {
+          btn.textContent = lnk.label;
+          btn.onclick = () => goToSection((lnk.href || "#hero").replace("#", ""));
+        }
+        navContainer.appendChild(btn);
+      });
+
+      const currentViewObj = pageHistoryStack[pageHistoryStack.length - 1] || { view: "home" };
+      syncBarActiveState(currentViewObj.view, currentViewObj.dirType || activeDirectoryType);
+
+      const catGrid = document.getElementById("categoriesGrid");
+      catGrid.innerHTML = siteConfig.categories.map((c, idx) => `
+        <div class="category-card" data-cat-idx="${idx}">
+          <div class="category-img-box"><img src="${c.img}" alt="${c.name}" /></div>
+          <div class="category-name">${c.name}</div>
+          <span class="category-cta">تسوق &rsaquo;</span>
+        </div>
+      `).join("");
+
+      catGrid.querySelectorAll(".category-card").forEach(cardEl => {
+        cardEl.onclick = () => {
+          const idx = parseInt(cardEl.getAttribute("data-cat-idx"), 10);
+          const catObj = siteConfig.categories[idx];
+          if (catObj) openCategoryFullPage(catObj.name);
+        };
+      });
+
+      const dealsGrid = document.getElementById("dealsProductsGrid");
+      dealsGrid.innerHTML = siteConfig.dealProducts.map((p, idx) => `
+        <div class="product-card" data-deal-idx="${idx}">
+          <span class="discount-tag">${p.discount || "-30%"}</span>
+          <div class="product-img-wrap"><img src="${p.img}" alt="${p.title}" /></div>
+          <span class="condition-tag">${p.condition || "جديدة"}</span>
+          <div class="product-title">${p.title}</div>
+          <div class="stars-row">★★★★★</div>
+          <div class="price-box">
+            <span class="old-price">${p.oldPrice || ""}</span>
+            <span class="new-price">${p.newPrice}</span>
+          </div>
+          <button class="add-cart-btn">أضف إلى السلة 🛒</button>
+        </div>
+      `).join("");
+
+      dealsGrid.querySelectorAll(".product-card").forEach(cardEl => {
+        const idx = parseInt(cardEl.getAttribute("data-deal-idx"), 10);
+        const item = siteConfig.dealProducts[idx];
+        cardEl.onclick = () => openProductFullPage({
+          title: item.title,
+          condition: item.condition || "جديدة",
+          category: item.category || "العروض",
+          specs: item.specs || "عرض خاص - سقارة أونلاين",
+          sellerName: item.sellerName || siteConfig.brandName,
+          sellerAvatar: resolveSellerAvatar(item),
+          sellerPhone: item.sellerPhone || siteConfig.supportPhone,
+          sellerEmail: item.sellerEmail || "",
+          sellerAddress: item.sellerAddress || "سقارة - الجيزة",
+          price: item.newPrice,
+          oldPrice: item.oldPrice || "",
+          discount: item.discount || "",
+          img: item.img
+        });
+        cardEl.querySelector(".add-cart-btn").onclick = (ev) => {
+          ev.stopPropagation();
+          addToCart(item.title, item.newPrice, item.img, item.sellerEmail || "", item.sellerName || siteConfig.brandName);
+        };
+      });
+
+      const bestGrid = document.getElementById("bestsellersGrid");
+      bestGrid.innerHTML = siteConfig.bestSellers.map((p, idx) => `
+        <div class="product-card" data-best-idx="${idx}">
+          <div class="product-img-wrap"><img src="${p.img}" alt="${p.title}" /></div>
+          <span class="condition-tag">${p.condition || "جديدة"}</span>
+          <div class="product-title">${p.title}</div>
+          <div class="stars-row">★★★★★ <span class="rating-val">${p.rating || "4.8"}</span></div>
+          <div class="price-box">
+            <span class="new-price gold-price">${p.price}</span>
+          </div>
+          <button class="add-cart-btn">أضف إلى السلة 🛒</button>
+        </div>
+      `).join("");
+
+      bestGrid.querySelectorAll(".product-card").forEach(cardEl => {
+        const idx = parseInt(cardEl.getAttribute("data-best-idx"), 10);
+        const item = siteConfig.bestSellers[idx];
+        cardEl.onclick = () => openProductFullPage({
+          title: item.title,
+          condition: item.condition || "جديدة",
+          category: item.category || "الأكثر مبيعاً",
+          specs: item.specs || "من الأكثر مبيعاً - سقارة أونلاين",
+          sellerName: item.sellerName || siteConfig.brandName,
+          sellerAvatar: resolveSellerAvatar(item),
+          sellerPhone: item.sellerPhone || siteConfig.supportPhone,
+          sellerEmail: item.sellerEmail || "",
+          sellerAddress: item.sellerAddress || "سقارة - الجيزة",
+          price: item.price,
+          img: item.img
+        });
+        cardEl.querySelector(".add-cart-btn").onclick = (ev) => {
+          ev.stopPropagation();
+          addToCart(item.title, item.price, item.img, item.sellerEmail || "", item.sellerName || siteConfig.brandName);
+        };
+      });
+
+      const usedGrid = document.getElementById("usedProductsGrid");
+      const usedList = getUsedProductsList();
+      if (usedGrid) {
+        usedGrid.innerHTML = usedList.length
+          ? usedList.map((p, idx) => {
+              const pr = p.newPrice || p.price;
+              return `
+                <div class="product-card" data-used-idx="${idx}">
+                  ${p.discount ? `<span class="discount-tag">${p.discount}</span>` : ""}
+                  <div class="product-img-wrap"><img src="${p.img}" alt="${p.title}" /></div>
+                  <span class="condition-tag">${p.condition || "مستعملة"}</span>
+                  <div class="product-title">${p.title}</div>
+                  <div class="stars-row">★★★★★</div>
+                  <div class="price-box">
+                    ${p.oldPrice ? `<span class="old-price">${p.oldPrice}</span>` : ""}
+                    <span class="new-price ${p.oldPrice ? "" : "gold-price"}">${pr}</span>
+                  </div>
+                  <button class="add-cart-btn">أضف إلى السلة 🛒</button>
+                </div>
+              `;
+            }).join("")
+          : `<p style="color:#cbd5e1;font-size:13.5px;font-weight:800;padding:12px;">لا توجد منتجات مستعملة مضافة حالياً.</p>`;
+
+        usedGrid.querySelectorAll(".product-card").forEach((cardEl, idx) => {
+          const item = usedList[idx];
+          const pr = item.newPrice || item.price;
+          cardEl.onclick = () => openProductFullPage({
+            title: item.title,
+            condition: item.condition || "مستعملة",
+            category: item.category || "المستعمل",
+            specs: item.specs || "منتج مستعمل - سقارة أونلاين",
+            sellerName: item.sellerName || siteConfig.brandName,
+            sellerAvatar: resolveSellerAvatar(item),
+            sellerPhone: item.sellerPhone || siteConfig.supportPhone,
+            sellerEmail: item.sellerEmail || "",
+            sellerAddress: item.sellerAddress || "سقارة - الجيزة",
+            price: pr,
+            oldPrice: item.oldPrice || "",
+            discount: item.discount || "",
+            img: item.img
+          });
+          cardEl.querySelector(".add-cart-btn").onclick = (ev) => {
+            ev.stopPropagation();
+            addToCart(item.title, pr, item.img, item.sellerEmail || "", item.sellerName || siteConfig.brandName);
+          };
+        });
+      }
+
+      document.getElementById("statMembersNum").textContent = ((siteConfig.merchantAccounts || []).length + (siteConfig.userStores || []).length + (siteConfig.userMerchants || []).length).toLocaleString();
+      document.getElementById("statSalesNum").textContent = (siteConfig.salesRecords || []).length.toLocaleString();
+      document.getElementById("statVisitorsNum").textContent = Math.max(Number(siteConfig.visitorsCount || 0), getLocalVisitorsCount()).toLocaleString();
+
+      if (document.getElementById("saqqaraStoresPage").classList.contains("open")) renderSaqqaraStoresDirectory();
+      if (document.getElementById("singleStoreProfilePage").classList.contains("open")) renderSingleStorePage();
+      if (document.getElementById("complaintsSuggestionsFullPage").classList.contains("open")) renderComplaintsSuggestionsPage();
+      if (isDockOpen) renderDockedMessengerContent();
+      if (document.getElementById("saqqaraSideDrawer").classList.contains("open")) renderSideDrawerContent();
+
+      updateUnreadMessagesBadge();
+    }
+
+    let totalSeconds = 2 * 3600 + 47 * 60 + 36;
+    setInterval(() => {
+      if (totalSeconds > 0) totalSeconds--;
+      const hrs = Math.floor(totalSeconds / 3600);
+      const mins = Math.floor((totalSeconds % 3600) / 60);
+      const secs = totalSeconds % 60;
+      document.getElementById("hrVal").textContent = String(hrs).padStart(2, "0");
+      document.getElementById("minVal").textContent = String(mins).padStart(2, "0");
+      document.getElementById("secVal").textContent = String(secs).padStart(2, "0");
+    }, 1000);
+
+    try { history.replaceState({ saqqaraView: { view: "home" } }, ""); } catch (e) {}
     renderSite();
     restartHeroAutoSlide();
     syncFromFirebase(false);
-    try { history.replaceState({ saqqaraView: { view: "home" } }, ""); } catch (e) {}
   </script>
 </body>
 </html>
